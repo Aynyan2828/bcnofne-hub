@@ -1,5 +1,9 @@
 # CHANGELOG — bcnofne-hub
 
+## 2026-12-02 — Hakobune のポリシー 6. に購入記録の削除の頼み方（ブランチ fix/hakobune-privacy-deletion・未公開）
+
+- `src/pages/hakobune/privacy/index.astro`（日英）：「データを持たんので削除の手続きは不要」をやめ、購入の記録・問い合わせの削除は問い合わせ用の番号を添えて頼めば RevenueCat 側も消す、に。Sorotte の検品（TASK-b3cc59 #2）と同じ直し。最終更新日は公開する時に合わせる
+
 ## 2026-12-01 — 1 字ずつ出る文をコピーすると二重に貼られるのを直す（ブランチ fix/textfx-copy-dup・未公開）
 
 - `src/components/TextFx.astro`：読み上げ用に置いとる元の文 1 本（`.tfx-sr`）に `user-select: none`。見える 1 字ずつ（aria-hidden）と両方がコピーに入って「BCNOFNeBCNOFNe は「 は「…」になっとった。DOM・見た目・読み上げは変えとらん（演出の後に元の文へ戻す案は、折り返しが変わって語が次の行へ跳ねたけん不採用）。TASK-f9d185
