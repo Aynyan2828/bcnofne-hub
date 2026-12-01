@@ -1,5 +1,9 @@
 # CHANGELOG — bcnofne-hub
 
+## 2026-12-02 — Sorotte のプライバシーポリシーを App Store の申告と揃える（ブランチ fix/sorotte-privacy-revenuecat・未公開）
+
+- `src/pages/sorotte/privacy/index.astro`（日英）：RevenueCat に送る物（購入履歴・匿名の利用者 ID）を「お名前・メールと結びつけん・トラッキングに使わん」と明記、目的に「売上の集計」、購入の記録は RevenueCat が保持、を追記。最終更新日は公開する日に合わせ直す。Hakobune の書き方と同じ。TASK-b3cc59
+
 ## 2026-12-01 — 1 字ずつ出る文をコピーすると二重に貼られるのを直す（ブランチ fix/textfx-copy-dup・未公開）
 
 - `src/components/TextFx.astro`：読み上げ用に置いとる元の文 1 本（`.tfx-sr`）に `user-select: none`。見える 1 字ずつ（aria-hidden）と両方がコピーに入って「BCNOFNeBCNOFNe は「 は「…」になっとった。DOM・見た目・読み上げは変えとらん（演出の後に元の文へ戻す案は、折り返しが変わって語が次の行へ跳ねたけん不採用）。TASK-f9d185
