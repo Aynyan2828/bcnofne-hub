@@ -64,6 +64,10 @@
       const base = Number(el.dataset.typeDelay || 0);
       const CAP = 2200;          // 長文でも 2.2 秒で書き終わる
       let n = 0;
+      // ★flex / grid の箱（カードの「配信で聴く →」の行）は、割った1字ずつが
+      //   箱の子になって gap が字の間にも入り「で 見 る」と離れとった。
+      //   元のテキストノードと同じく1つの塊に包んで、gap は矢印の前だけにする。
+      const boxy = /flex|grid/.test(getComputedStyle(el).display);
 
       const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
       const nodes = [];
@@ -140,7 +144,14 @@
             last = c;
           }
         }
-        node.parentNode.replaceChild(frag, node);
+        if (boxy) {
+          const g = document.createElement('span');
+          g.className = 'tfx-g';
+          g.appendChild(frag);
+          node.parentNode.replaceChild(g, node);
+        } else {
+          node.parentNode.replaceChild(frag, node);
+        }
       }
       el.classList.add('is-typed');
       return n;
