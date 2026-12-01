@@ -15,6 +15,11 @@
  *   バラすけん、リンクも太字もそのまま効く。
  * ★英単語は途中で折り返さんよう、単語ごとに1つの塊にまとめとる。
  * ★読み上げ: バラした文字は aria-hidden。元の文は見えん所に1本置いとる。
+ * ★コピー: その読み上げ用の1本は選べんようにしとる（user-select: none）。
+ *   前は見える字と両方がコピーに入って、「BCNOFNeBCNOFNe は「 は「…」と
+ *   二重に貼られた（2026-12-01）。演出の後に元の文へ戻す手も試したが、
+ *   ばらした字と素の文字で折り返しが変わって、書き終わった瞬間に
+ *   語が次の行へ跳ねる所が出たけん、DOM はそのままにして選ばせん方にした。
  *
  * ★progressive enhancement:
  *   ・伏せるのは `html.reveal-on`（演出を動かせる確証がある時）だけ
@@ -245,6 +250,10 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+    /* 選んでコピーした時に、見えとる字と二重にならんよう選ばせん。
+       読み上げには効かん（user-select は選択とコピーだけの話） */
+    -webkit-user-select: none;
+    user-select: none;
   }
   .tfx-w { display: inline-block; white-space: nowrap; }
   .tfx-c {
