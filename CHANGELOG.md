@@ -1,5 +1,9 @@
 # CHANGELOG — bcnofne-hub
 
+## 2026-12-01 — 1 字ずつ出る文をコピーすると二重に貼られるのを直す（ブランチ fix/textfx-copy-dup・未公開）
+
+- `src/components/TextFx.astro`：読み上げ用に置いとる元の文 1 本（`.tfx-sr`）に `user-select: none`。見える 1 字ずつ（aria-hidden）と両方がコピーに入って「BCNOFNeBCNOFNe は「 は「…」になっとった。DOM・見た目・読み上げは変えとらん（演出の後に元の文へ戻す案は、折り返しが変わって語が次の行へ跳ねたけん不採用）。TASK-f9d185
+
 ## 2026-11-22 — シングル棚に G04「狐火」「星喰いの夜」（ブランチ feat/single-g04・未公開）
 
 - `src/content/music/single-kitsunebi.md`・`single-hoshikui-no-yoru.md`（released: 2026-11-22・同じ日なので order 1/2 で狐火が左）とジャケ webp 600px。日本語曲なので英語ページの棚には出さん。`/new` は初雪リフレインのまま
