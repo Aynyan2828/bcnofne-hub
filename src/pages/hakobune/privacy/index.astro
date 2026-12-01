@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Footer from '../../../components/Footer.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<BaseLayout title="Hakobune プライバシーポリシー / Privacy Policy" description="iPhone と Mac で写真・ファイル・コピーを送り合うアプリ Hakobune が扱う情報（日本語・English）。">
+  <main id="main" class="section">
+    <div class="container paper" style="max-width: 720px;">
+      <div class="section-head section-head--left" style="text-align:left">
+        <span class="eyebrow">Privacy</span>
+        <h2>Hakobune プライバシーポリシー</h2>
+      </div>
+      <p>最終更新：2026-12-01（初版）<br /><a href="#en">English version below</a></p>
+        <h3>1. 本ポリシーの対象</h3>
+        <p>このポリシーは、BCNOFNe（運営者：aynyan）が提供するアプリ「Hakobune」に適用されます。対象は、iPhone・iPad 向けのアプリと、その共有メニュー・コントロールセンターのボタン・ショートカット、および Mac 向けのアプリ（メニューバーと共有メニュー）です。</p>
+        <h3>2. 本アプリの概要</h3>
+        <p>Hakobune は、同じローカルネットワーク（主に同じ Wi-Fi）につながった iPhone と Mac のあいだで、写真・ファイル・文・コピーしたもの（クリップボードの文・URL・画像）を、ご自身の操作で送り合うアプリです（iPhone のアプリを開いている間は、Mac から置かれた物を自動で受け取ります）。iPhone と Mac は、最初に Mac に出る QR コードを読んでつなぎます（ペアリング）。基本無料で、1 日に送れる回数に上限があります。「Hakobune Pro」（買い切りのアプリ内課金）で回数の上限とおしらせ枠がなくなります。アカウントの登録はありません。</p>
+        <h3>3. 取り扱う情報</h3>
+        <ul>
+          <li><strong>送り合う中身</strong>：ご自身が選んで送った写真・ファイル・文・コピーしたもの。Safari から共有した時は、そのページの題名・URL・表示されている本文の文字。PDF を 1 つ共有した時は、その中の文字。</li>
+          <li><strong>iPhone の中だけにある情報</strong>：つないだ Mac の名前とつなぐための鍵、その日に送った回数の控え、Pro の購入状態の印（ここまでキーチェーンに保存）、送り待ちの物、届いた物の一覧（直近 30 件。文は先頭 40 字を名前として表示）、設定（受け取る写真の形など）。</li>
+          <li><strong>Mac の中だけにある情報</strong>：つなぐための鍵（アプリの保存領域の中の、本人だけが読めるファイル）、iPhone へ送る物を受け取られるまで置く「送り棚」、受け取った・渡したファイルの名前・大きさ・時刻と保存先、受け取った文の文字数、接続の状態やエラーの内容の記録（ファイルや文の中身は記録しません）。</li>
+          <li><strong>課金のために外部へ送る情報</strong>：匿名の利用者 ID、購入した商品、購入日時、端末の種類と OS の版数（8. を参照）。</li>
+          <li><strong>お問い合わせの情報</strong>：お問い合わせいただいた時の内容と、返信のための連絡先。</li>
+        </ul>
+        <p>アプリが、氏名・メールアドレス・位置情報・連絡先アプリのデータ・写真ライブラリ全体などを取得することはありません（お問い合わせの際にいただく連絡先を除きます）。写真に含まれる撮影日時・撮影場所などの情報は、写真ファイルの一部として元のまま送ります。アプリがその内容を読み取って利用することはありません。</p>
+        <h3>4. 取得方法</h3>
+        <ul>
+          <li>共有メニューで Hakobune を選んだ時、またはファイル・写真を選んだ時に、ご自身が選んだものだけを受け取ります。Mac の写真の選択画面では、ご自身が選んだ写真だけが渡ります。</li>
+          <li>クリップボード：iPhone では、本体の「ペースト」ボタン、コントロールセンターの「Mac へ送る」、ショートカット（アクションボタン・背面タップなどから呼ぶ「コピーした物を Mac へ送る」）、ペアリングの「コードを貼る」を使った時だけ読みます（iPhone の設定によっては「ペーストを許可」の確認が出ます）。Mac では、メニューの「クリップを iPhone へ」を押した時だけ読みます。これらを使っていない時に読むことはありません。</li>
+          <li>カメラ：Mac に出る QR コードを読む時だけ使います。映像は保存しません。</li>
+          <li>ローカルネットワーク：同じネットワークの Mac を見つけて送るために使います。</li>
+          <li>写真：Mac から届いた写真・動画を写真アプリに追加する時だけ使います（追加の許可だけを使い、写真ライブラリは読みません）。</li>
+          <li>購入状態の確認と購入の手続き（App Store と RevenueCat を通します。アプリを開いた時にも購入状態を確認します）。</li>
+        </ul>
+        <h3>5. 利用目的</h3>
+        <ul>
+          <li>選んだ写真・ファイル・文・コピーしたものを、つないだ Mac（または iPhone）へ届けるため。</li>
+          <li>届いた文や画像を Mac（または iPhone）のクリップボードに入れ、そのまま貼れるようにするため。Mac では、ペアリングのコードをご自身の操作でクリップボードに写すこともできます（「コードを写す」）。</li>
+          <li>1 日の回数を数えるため。</li>
+          <li>届いたことや送れなかった理由を画面・通知でお知らせするため（Mac は届いたファイルの名前を通知に表示します）。</li>
+          <li>購入状態の確認と復元、売上の集計のため（RevenueCat）。</li>
+          <li>お問い合わせに回答するため。</li>
+        </ul>
+        <h3>6. 保存場所と外部送信</h3>
+        <ul>
+          <li>送り合う中身は、同じローカルネットワークの中で iPhone と Mac のあいだだけを、暗号化した接続で直接運びます。BCNOFNe のサーバーや外部のサービスを通りません。</li>
+          <li>届いたファイルは Mac の「ダウンロード」フォルダ、または iPhone の「ファイル」アプリ（Hakobune のフォルダ）に置きます。写真は写真アプリに、文はクリップボードに入れます。</li>
+          <li>iPhone から届かなかった物は、iPhone の中の送り待ちに残し、次に Hakobune を開いた時に送ります（大きすぎるなど送れない物は止まり、一覧から消せます）。</li>
+          <li>Mac から iPhone へ送る物は、受け取られるまで Mac の中の「送り棚」に最長 7 日置き、受け取られたら消します。</li>
+          <li>iPhone では、アプリを削除すると送り待ち・一覧・設定が消えます。つなぐための鍵・回数の控え・Pro の印はキーチェーンに保存するため、残ることがあります。</li>
+          <li>Mac では、受け取ったファイルは「ダウンロード」に残ります。鍵と記録はアプリの保存領域に残ることがあります。鍵は「iPhone とつなぐ」の「鍵を作り直す」で新しくでき、記録はその保存領域のフォルダを消すことで取り除けます。</li>
+          <li>端末の中の物と送り合う中身を BCNOFNe は持っていないため、削除の手続きは不要です。購入に関する記録は RevenueCat が保持します。</li>
+          <li>課金の通信では、通信の仕組み上、接続先のサーバーにお使いの IP アドレスが届きます。</li>
+        </ul>
+        <h3>7. 第三者提供</h3>
+        <p>次の場合を除き、取り扱う情報を第三者に提供しません。</p>
+        <ul>
+          <li>8. の外部サービスに、それぞれの目的の範囲で送る場合。</li>
+          <li>法令に基づく場合。</li>
+        </ul>
+        <h3>8. 外部サービス</h3>
+        <ul>
+          <li>Apple（App Store のアプリ内課金）：購入・支払い。支払い情報は Apple が処理し、BCNOFNe には渡りません。</li>
+          <li>RevenueCat（RevenueCat, Inc.）：購入状態の確認・復元と売上の集計。匿名の利用者 ID・購入した商品・購入日時・端末の種類と OS の版数が送られます。RevenueCat のプライバシーポリシー：<a href="https://www.revenuecat.com/privacy" rel="noopener">https://www.revenuecat.com/privacy</a></li>
+        </ul>
+        <p>おしらせ枠は、アプリに入れてある画像と文だけを表示し、外部と通信しません。押すと App Store か YouTube を開きます。アプリの利用状況を調べる解析の仕組み、外部の広告ネットワーク、トラッキングは入れていません（RevenueCat による購入・売上の集計だけがあります）。利用規約は Apple 標準の使用許諾契約（EULA）に従います。</p>
+        <h3>9. 安全管理</h3>
+        <ul>
+          <li>iPhone と Mac のあいだの通信は、ペアリングで共有した鍵による暗号化した接続（TLS）だけを使います。鍵を持たない端末とはつながりません。</li>
+          <li>つなぐための鍵は、iPhone ではキーチェーン、Mac ではアプリの保存領域の中の本人だけが読めるファイルに保存します。</li>
+          <li>Mac のアプリは、Apple のサンドボックス（アプリが触れる場所を限る仕組み）の中で動き、受け取ったファイルは「ダウンロード」フォルダにだけ置きます。</li>
+          <li>RevenueCat の公開用のキーのほかに、管理用の秘密の鍵はアプリに入れていません。</li>
+        </ul>
+        <h3>10. 未成年者の利用</h3>
+        <p>未成年の方がアプリ内課金を行う場合は、保護者の方の同意のうえでご利用ください。購入の制限は、iPhone の「スクリーンタイム」や「ファミリー共有」の「承認と購入のリクエスト」で設定できます。</p>
+        <h3>11. 本ポリシーの変更</h3>
+        <p>このポリシーを変える時は、このページを更新し、最終更新日を改めます。</p>
+        <h3>12. お問い合わせ</h3>
+        <p>ご質問は <a href={`${base}/#contact`}>お問い合わせ</a>からご連絡ください。</p>
+
+      <hr style="margin: 3rem 0; opacity: .3;" />
+
+      <div lang="en" id="en">
+        <div class="section-head section-head--left" style="text-align:left">
+          <span class="eyebrow">Privacy</span>
+          <h2>Hakobune Privacy Policy</h2>
+        </div>
+        <p>Last updated: December 1, 2026 (first version)</p>
+        <h3>1. Scope</h3>
+        <p>The app's screens are in Japanese; button names in this English version are translations of the Japanese labels.</p>
+        <p>This policy applies to "Hakobune", provided by BCNOFNe (operator: aynyan): the iPhone and iPad app, its share extension, Control Center button and Shortcuts action, and the Mac app (menu bar and share extension).</p>
+        <h3>2. About the app</h3>
+        <p>Hakobune lets you send photos, files, text and copied content (text, URLs and images on the clipboard) between an iPhone and a Mac on the same local network (usually the same Wi‑Fi) when you choose to send them (while the iPhone app is open, it automatically picks up items the Mac has queued for it). You pair them once by scanning a QR code shown on the Mac. The app is free to download with a daily sending limit. "Hakobune Pro" (a one-time in-app purchase) removes the limit and the notice area. No account is required.</p>
+        <h3>3. Information we handle</h3>
+        <ul>
+          <li><strong>Content you send</strong>: photos, files, text and copied content you choose to send. When you share from Safari, the page's title, URL and visible text. When you share a single PDF, the text inside it.</li>
+          <li><strong>Information kept only on your iPhone</strong>: the paired Mac's name and the pairing key, your daily send count, and your Pro purchase flag (these three in the Keychain); items waiting to be sent; the list of received items (the latest 30; for text, the first 40 characters are shown as its name); and settings.</li>
+          <li><strong>Information kept only on your Mac</strong>: the pairing key (a file in the app's container that only you can read); the "shelf" holding items for your iPhone until they are picked up; names, sizes, times and save locations of files received or handed over; the length of received text; and connection status and error records (not the content of files or text).</li>
+          <li><strong>Information sent for purchases</strong>: an anonymous user ID, purchased products, purchase dates, device model and OS version (see 8).</li>
+          <li><strong>Inquiries</strong>: the content of your inquiry and the contact details you give us for replying.</li>
+        </ul>
+        <p>The app does not collect your name, email address, location, Contacts data or your whole photo library (except contact details you give us when you contact us). Information embedded in photos, such as when and where they were taken, is sent unchanged as part of the photo file; the app does not read or use it.</p>
+        <h3>4. How we obtain it</h3>
+        <ul>
+          <li>When you choose Hakobune in the share sheet, or pick files or photos, the app receives only what you chose. On the Mac, the photo picker passes only the photos you select.</li>
+          <li>Clipboard: on iPhone, read only when you use the in-app Paste button, the "Send to Mac" Control Center button, the "Send copied item to Mac" Shortcuts action (including from the Action button or Back Tap), or "Paste code" during pairing (iOS may ask you to allow pasting). On Mac, read only when you choose "Send clipboard to iPhone" in the menu. Hakobune never reads the clipboard otherwise.</li>
+          <li>Camera: used only to scan the QR code shown on the Mac. Images are not saved.</li>
+          <li>Local network: used to find your Mac on the same network and send items.</li>
+          <li>Photos: used only to add photos and videos received from the Mac (add-only access; the library is not read).</li>
+          <li>Purchase status and purchases go through the App Store and RevenueCat. The app also checks your purchase status when it opens.</li>
+        </ul>
+        <h3>5. Purposes</h3>
+        <ul>
+          <li>To deliver the photos, files, text and copied content you choose to your paired Mac (or iPhone).</li>
+          <li>To put received text or images on the clipboard so you can paste them right away. On Mac, you can also copy the pairing code to the clipboard yourself ("Copy code").</li>
+          <li>To count your daily sends.</li>
+          <li>To show on screen or in notifications that items arrived or why they could not be sent (the Mac shows received file names in notifications).</li>
+          <li>To check and restore purchases and to total sales (RevenueCat).</li>
+          <li>To answer inquiries.</li>
+        </ul>
+        <h3>6. Storage and transmission</h3>
+        <ul>
+          <li>Content travels directly between your iPhone and Mac over an encrypted connection on your local network. It never passes through BCNOFNe servers or other external services.</li>
+          <li>Received files are saved to the Mac's Downloads folder or to the Hakobune folder in the iPhone Files app. Photos go to the Photos app and text goes to the clipboard.</li>
+          <li>Items the iPhone could not deliver stay in its queue and are sent the next time you open Hakobune (items that cannot be sent, such as ones that are too large, stop and can be removed from the list).</li>
+          <li>Items the Mac sends to your iPhone stay on the Mac's "shelf" for up to 7 days until picked up, then are removed.</li>
+          <li>On iPhone, deleting the app removes the queue, the list and settings. The pairing key, daily count and Pro flag are stored in the Keychain and may remain.</li>
+          <li>On Mac, received files stay in Downloads. The pairing key and records may remain in the app's container. You can replace the key with "Reset key" under "Pair with iPhone", and remove the records by deleting that container folder.</li>
+          <li>BCNOFNe does not hold the data on your devices or the content you send, so no deletion request is needed. Purchase records are kept by RevenueCat.</li>
+          <li>For purchase-related communication, your IP address reaches the destination server as part of how networks work.</li>
+        </ul>
+        <h3>7. Sharing with third parties</h3>
+        <p>We do not share information with third parties except:</p>
+        <ul>
+          <li>sending it to the external services in section 8 within their purposes, or</li>
+          <li>when required by law.</li>
+        </ul>
+        <h3>8. External services</h3>
+        <ul>
+          <li>Apple (App Store in-app purchases): purchases and payment. Payment details are handled by Apple and are not passed to BCNOFNe.</li>
+          <li>RevenueCat (RevenueCat, Inc.): checking and restoring purchases and totaling sales. An anonymous user ID, purchased products, purchase dates, device model and OS version are sent. RevenueCat privacy policy: <a href="https://www.revenuecat.com/privacy" rel="noopener">https://www.revenuecat.com/privacy</a></li>
+        </ul>
+        <p>The notice area shows only images and text bundled in the app and does not communicate externally. Tapping it opens the App Store or YouTube. The app contains no usage analytics, ad networks or tracking (only purchase and sales totals through RevenueCat). The terms of use follow Apple's standard End User License Agreement (EULA).</p>
+        <h3>9. Security</h3>
+        <ul>
+          <li>The iPhone and Mac communicate only over an encrypted connection (TLS) using a key shared at pairing. Devices without the key cannot connect.</li>
+          <li>The pairing key is stored in the Keychain on iPhone, and in a file in the app's container that only you can read on Mac.</li>
+          <li>The Mac app runs inside Apple's App Sandbox and saves received files only to the Downloads folder.</li>
+          <li>Apart from RevenueCat's public key, no administrative secret keys are embedded in the app.</li>
+        </ul>
+        <h3>10. Use by minors</h3>
+        <p>Minors should get a parent's or guardian's consent before making in-app purchases. Purchases can be restricted with Screen Time or Ask to Buy in Family Sharing.</p>
+        <h3>11. Changes to this policy</h3>
+        <p>When we change this policy, we will update this page and its last-updated date.</p>
+        <h3>12. Contact</h3>
+        <p>Please contact us through the <a href={`${base}/#contact`}>contact form</a>.</p>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
