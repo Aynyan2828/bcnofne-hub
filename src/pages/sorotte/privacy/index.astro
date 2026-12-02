@@ -10,7 +10,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <span class="eyebrow">Privacy</span>
         <h2>Sorotte プライバシーポリシー</h2>
       </div>
-      <p>最終更新：2026-10-19（着せ替えセットの作者名と端末の印・AI で一括着せ替えの書き方を追記）<br /><a href="#en">English version below</a></p>
+      <p>最終更新：2026-12-02（課金のために送る情報の書き方を App Store の申告と揃えました）<br /><a href="#en">English version below</a></p>
 
       <h3>1. 本ポリシーの対象</h3>
       <p>このポリシーは、BCNOFNe（運営者：aynyan）が提供する iPhone・iPad 向けアプリ「Sorotte（ソロッテ）」と、そのウィジェット・ロック画面の表示・ショートカットに適用されます。</p>
@@ -43,7 +43,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <li>アイコンの並べ替え・ウィジェット・ロック画面・充電アニメの表示など、アプリの機能を動かすため。</li>
         <li>アプリのアイコン画像を取得するため（Apple の公開検索）。</li>
         <li>受け取ったセットに作った人の名前を表示するため、また自分の端末で作ったセットを自分のホーム画面に使う時に Sorotte Pro が必要かを判断するため（端末の印）。</li>
-        <li>購入状態の確認と復元のため。</li>
+        <li>購入状態の確認と復元、売上の集計のため（RevenueCat）。</li>
         <li>お問い合わせに回答するため。</li>
       </ul>
       <p>写真から人物や物の形を切り抜く処理（下絵の取り込み・写真を動かす）は、iPhone の中の機能（Vision）で行い、写真を外部に送りません。</p>
@@ -55,7 +55,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <li>「一式を人に渡す」「セットを作って配る」で作るファイルは、ご自身で選んだ送り先（AirDrop・LINE・ファイル・ご自身の BOOTH や Google ドライブなど）にだけ渡ります。中には選んだ設定・アイコン・絵・写真・動画と、セット名・作者名・SNS のハンドル・端末の印が入ります。BCNOFNe を経由せず、Sorotte がファイルを預かることもありません。告知の画像はご自身が保存・共有を選んだ時だけ書き出します。</li>
         <li>端末の印は iPhone のキーチェーンに保存するため、アプリを削除しても残ります。iCloud キーチェーンをお使いの場合は、同じ Apple ID の端末どうしで Apple により同期されます。BCNOFNe のサーバーには送りません。</li>
         <li>「AI で一括着せ替え」では、アイコンを並べたシートをご自身の操作で写真アプリに保存し、描いてほしい絵のプロンプトをコピーできます。それらを ChatGPT などに貼るかどうかはご自身の操作で、Sorotte がそのサービスに送ることはありません。貼った内容はそのサービスの規約に従います。</li>
-        <li>アプリを削除すると、iPhone の中のデータは消えます（写真アプリに保存した物と、キーチェーンの端末の印は残ります）。BCNOFNe はデータを持っていないため、削除の手続きは不要です。</li>
+        <li>アプリを削除すると、iPhone の中のデータは消えます（写真アプリに保存した物と、キーチェーンの端末の印は残ります）。iPhone の中のデータを BCNOFNe は持っていません。購入に関する記録は RevenueCat が保持します。購入の記録やお問い合わせの削除を希望する時は、サポート用 ID（設定の「サポート」）を添えてお問い合わせください（RevenueCat 側の記録もあわせて消します）。</li>
         <li>月額・年額プランの解約は、iPhone の「設定 ＞ 自分の名前 ＞ サブスクリプション」から行えます。</li>
       </ul>
       <p>どの通信でも、通信の仕組み上、接続先のサーバーにお使いの IP アドレスが届きます。</p>
@@ -72,9 +72,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <ul>
         <li><strong>Apple（iTunes Search API・App Store の画像配信）</strong>：アプリ名の検索とアイコン画像の取得。送るのは入力したアプリ名と国のコード、またはバンドル ID です。<a href="https://www.apple.com/legal/privacy/" rel="noopener" target="_blank">Apple のプライバシーポリシー</a></li>
         <li><strong>Apple（App Store のアプリ内課金）</strong>：購入・支払い。支払い情報は Apple が処理し、BCNOFNe には渡りません。</li>
-        <li><strong>RevenueCat（RevenueCat, Inc.）</strong>：購入状態の確認と復元。匿名の利用者 ID・購入した商品・購入日時・端末の種類と OS の版数が送られます。<a href="https://www.revenuecat.com/privacy" rel="noopener" target="_blank">RevenueCat のプライバシーポリシー</a></li>
+        <li><strong>RevenueCat（RevenueCat, Inc.）</strong>：購入状態の確認・復元と売上の集計。匿名の利用者 ID・購入した商品・購入日時・端末の種類と OS の版数が送られます。匿名の利用者 ID はアプリが自動で作る番号です。アプリからお名前やメールアドレスを送ることはなく、こちらから結びつけることもありません。お問い合わせでこの ID（サポート用 ID）を知らせていただいた時だけ、その対応に使います。トラッキング（ほかの会社のアプリやサイトをまたいだ追跡・広告）には使いません。<a href="https://www.revenuecat.com/privacy" rel="noopener" target="_blank">RevenueCat のプライバシーポリシー</a></li>
       </ul>
-      <p>アクセス解析・広告・トラッキングの仕組みは入れていません。利用規約は <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener" target="_blank">Apple 標準の使用許諾契約（EULA）</a>に従います。</p>
+      <p>利用状況を調べるアクセス解析・広告・トラッキングは入れていません（RevenueCat による購入・売上の集計だけがあります）。利用規約は <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener" target="_blank">Apple 標準の使用許諾契約（EULA）</a>に従います。</p>
 
       <h3>9. 安全管理</h3>
       <ul>
@@ -100,7 +100,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <span class="eyebrow">Privacy</span>
           <h2>Sorotte Privacy Policy</h2>
         </div>
-        <p>Last updated: October 19, 2026 (added the creator name and device ID in sets, and clarified "Customize all with AI")</p>
+        <p>Last updated: December 2, 2026 (aligned the description of information sent for purchases with the App Store privacy details)</p>
 
         <h3>1. Scope</h3>
         <p>This policy applies to "Sorotte", the iPhone and iPad app provided by BCNOFNe (operator: aynyan), including its widgets, Lock Screen displays and Shortcuts.</p>
@@ -133,7 +133,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>To run the app's features, such as arranging icons and showing widgets, Lock Screen displays and charging animations.</li>
           <li>To fetch app icon images (Apple's public search).</li>
           <li>To show the creator's name on sets you receive, and to determine whether Sorotte Pro is needed when you apply a set made on your own device to your own Home Screen (device ID).</li>
-          <li>To confirm and restore purchases.</li>
+          <li>To confirm and restore purchases and to total sales (RevenueCat).</li>
           <li>To answer your inquiries.</li>
         </ul>
         <p>Cutting out people or objects from your photos (importing a guide picture, making a photo move) is done with on-device features (Vision); your photos are not sent anywhere.</p>
@@ -145,7 +145,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>Files made with "Share the Whole Set" or "Make and share a set" go only to the destination you choose (AirDrop, LINE, Files, or your own storage such as BOOTH or Google Drive). They contain the settings, icons, art, photos and videos you selected, plus the set name, creator name, social handle and device ID. They do not pass through BCNOFNe, and Sorotte never hosts your files. A promo image is exported only when you choose to save or share it.</li>
           <li>Because the device ID is stored in your iPhone's Keychain, it remains after you delete the app. If you use iCloud Keychain, Apple syncs it between devices signed in to the same Apple ID. It is never sent to BCNOFNe's servers.</li>
           <li>With "Customize all with AI", you can save a sheet of your icons to the Photos app and copy a prompt describing the art you want. Whether you paste them into ChatGPT or similar services is your own action. Sorotte does not send anything to those services, and what you paste is subject to their terms.</li>
-          <li>Deleting the app removes its data from your iPhone (items saved to the Photos app and the device ID in the Keychain remain). BCNOFNe holds none of your data, so no deletion request is needed.</li>
+          <li>Deleting the app removes its data from your iPhone (items saved to the Photos app and the device ID in the Keychain remain). BCNOFNe does not hold the data on your iPhone. Purchase records are kept by RevenueCat. If you would like your purchase records or inquiries deleted, please contact us with your Support ID (under "Support" in Settings); we will also delete the records held by RevenueCat.</li>
           <li>You can cancel the monthly or yearly plan in your iPhone's Settings › your name › Subscriptions.</li>
         </ul>
         <p>As with any internet connection, the servers you connect to receive your IP address.</p>
@@ -162,9 +162,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <ul>
           <li><strong>Apple (iTunes Search API and App Store image delivery)</strong>: searching app names and fetching icon images. Only the app name you type and your country code, or a bundle ID, are sent. <a href="https://www.apple.com/legal/privacy/" rel="noopener" target="_blank">Apple Privacy Policy</a></li>
           <li><strong>Apple (App Store in-app purchases)</strong>: purchases and payments. Payment details are processed by Apple and are not shared with BCNOFNe.</li>
-          <li><strong>RevenueCat (RevenueCat, Inc.)</strong>: confirming and restoring purchases. It receives an anonymous user ID, the product purchased, the purchase date, and your device model and OS version. <a href="https://www.revenuecat.com/privacy" rel="noopener" target="_blank">RevenueCat Privacy Policy</a></li>
+          <li><strong>RevenueCat (RevenueCat, Inc.)</strong>: confirming and restoring purchases and totaling sales. It receives an anonymous user ID, the product purchased, the purchase date, and your device model and OS version. The anonymous user ID is a number the app creates automatically. The app never sends your name or email address, and we do not link the ID to you on our side. We use it only to handle an inquiry when you share this ID (your Support ID) with us. It is never used for tracking (following you across other companies' apps or websites, or for advertising). <a href="https://www.revenuecat.com/privacy" rel="noopener" target="_blank">RevenueCat Privacy Policy</a></li>
         </ul>
-        <p>The app contains no analytics, advertising or tracking. The <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener" target="_blank">Apple Standard EULA</a> applies as the terms of use.</p>
+        <p>The app contains no usage analytics, advertising or tracking (only purchase and sales totals through RevenueCat). The <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener" target="_blank">Apple Standard EULA</a> applies as the terms of use.</p>
 
         <h3>9. Security</h3>
         <ul>
