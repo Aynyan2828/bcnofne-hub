@@ -1,6 +1,6 @@
 # CHANGELOG — bcnofne-hub
 
-## 2026-12-02 — Sorotte のプライバシーポリシーを App Store の申告と揃える（ブランチ fix/sorotte-privacy-revenuecat・未公開）
+## 2026-12-02 — Sorotte のプライバシーポリシーを App Store の申告と揃える（公開 2026-12-02・マスター OK）（旧：ブランチ fix/sorotte-privacy-revenuecat・未公開 〜2026-12-02）
 
 - `src/pages/sorotte/privacy/index.astro`（日英）：RevenueCat に送る物（購入履歴・匿名の利用者 ID）を「お名前・メールと結びつけん・トラッキングに使わん」と明記、目的に「売上の集計」、購入の記録は RevenueCat が保持、を追記。最終更新日は公開する日に合わせ直す。Hakobune の書き方と同じ。TASK-b3cc59
 - 検品の直し（同日）：8. の ID の説明を「アプリから送らん・こちらから結びつけん・問い合わせで知らせてもらった時だけ使う」に、6. に「購入の記録・問い合わせの削除はサポート用 ID を添えて頼めば RevenueCat 側も消す」、8. の解析を「利用状況を調べるアクセス解析…は入れていません」に（日英）
