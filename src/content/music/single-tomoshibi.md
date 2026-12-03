@@ -9,7 +9,7 @@ cta: 配信で聴く
 image: ../../assets/covers/tomoshibi.webp
 released: 2026-12-03
 lang: en
-summaryEn: "A frozen road, a blizzard, and one small window light. The warm counterpart to Kitsunebi — not the fire that leads you astray, but the one that brings you home."
+summaryEn: "A frozen road, a blizzard, and one small window light. Not the fox-fire that leads you astray, but the warm light that brings you home."
 status: active
 moods:
   - night
