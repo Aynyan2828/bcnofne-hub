@@ -1,0 +1,76 @@
+---
+// Hakobune「外から送る」の案内ページ（日本語・English）。アプリの「やり方を見る」・Mac の窓とメニュー・ストア画像の QR から飛ぶ。
+// 2026-12-06：作成。表記は法務部の文案（2026-12-06）どおり：名前は文字だけ・ロゴなし・Tailscale の色や書体を真似ん・安全や速さを保証せん。
+// 書かん物：ホスト名・Tailscale の住所（100. で始まる数字）・ポート・tailnet の名前。
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Footer from '../../../components/Footer.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<BaseLayout title="Hakobune 外から送る（Tailscale）のはじめ方 / Send from anywhere" description="Hakobune の「外から送る」（Pro・Hakobune Fleet）を、ご自身で設定した Tailscale のネットワークで使うはじめ方（日本語・English）。">
+  <main id="main" class="section">
+    <div class="container paper" style="max-width: 720px;">
+      <div class="section-head section-head--left" style="text-align:left">
+        <span class="eyebrow">Hakobune</span>
+        <h2>外から送る（Pro・Hakobune Fleet）</h2>
+      </div>
+      <p><a href="#en">English below</a> ・ <a href={`${base}/hakobune/`}>Hakobune のページ</a></p>
+
+      <p>「外から送る」（Pro・Hakobune Fleet）は、別途ご自身で設定した Tailscale のネットワーク経由で、外出先から Mac に送れます。<br />ご利用には Tailscale のアカウント（無料プランあり）とアプリが別途必要です。</p>
+      <p>家の Wi-Fi では今までどおり同じ Wi-Fi で送ります。同じ Wi-Fi が無い所でだけ、Tailscale のネットワークを使います。送る中身は iPhone と Mac のあいだで暗号化して運び、BCNOFNe のサーバーは通りません。</p>
+
+      <h3>はじめ方</h3>
+      <ol>
+        <li>iPhone と Mac に Tailscale のアプリを入れます（App Store から）。</li>
+        <li>両方で同じアカウントにサインインして、Tailscale をオンにします。</li>
+        <li>Mac で、メニューバーの Hakobune のマークから「外からの道を iPhone に渡す（QR）…」を選びます（Hakobune の窓の「外から送る」欄からも出せます）。</li>
+        <li>iPhone の Hakobune の「外から送る」カードで「道の QR を読む」を押して、Mac の QR を読みます。</li>
+        <li>iPhone の Wi-Fi を切って「試しに 1 行送る」を押します。「外から（Tailscale の道で）届いたよ」と出たら準備完了です。</li>
+      </ol>
+      <p>QR が読めない時は、iPhone の「手で入れる」に、Mac の Tailscale アプリに表示されているこの Mac の名前（〜.ts.net）を入れてください。</p>
+
+      <h3>つながらない時</h3>
+      <ul>
+        <li>iPhone と Mac の両方で Tailscale がオンになっているか</li>
+        <li>Mac がスリープしていないか（スリープ中は届きません。iPhone の送り待ちに残り、次に Hakobune を開いた時に送ります）</li>
+        <li>ほかの VPN を同時に使っていないか（ぶつかることがあります）</li>
+        <li>Mac の Hakobune の窓に「Tailscale が見つからんよ」と出ていないか</li>
+      </ul>
+      <p>大きいファイルの速さは、お使いの回線（特にモバイル回線の上り）によって変わります。</p>
+
+      <h3>注意</h3>
+      <p>Tailscale は Tailscale Inc. の商標です。Hakobune は Tailscale Inc. とは提携しておらず、公認も受けていません。Tailscale の使い方・料金・規約は Tailscale の公式の案内をご覧ください。</p>
+
+      <hr style="margin: 3rem 0; opacity: .3;" />
+
+      <div lang="en" id="en">
+        <h2>Send from anywhere (Pro / Hakobune Fleet)</h2>
+        <p><a href={`${base}/hakobune/#en`}>About Hakobune</a></p>
+        <p>Send from anywhere (Pro / Hakobune Fleet) works over your own Tailscale network, which you set up separately. It works when Tailscale is on.<br />Requires a separate Tailscale account and app.</p>
+        <p>At home, Hakobune still sends over your shared Wi-Fi. It uses your Tailscale network only when there is no shared Wi-Fi. What you send is encrypted between your iPhone and your Mac and never passes through BCNOFNe servers.</p>
+
+        <h3>Getting started</h3>
+        <ol>
+          <li>Install the Tailscale app on your iPhone and your Mac (from the App Store).</li>
+          <li>Sign in to the same account on both and turn Tailscale on.</li>
+          <li>On your Mac, choose "Give the remote route to iPhone (QR)…" from the Hakobune icon in the menu bar (also available in the Send from anywhere section of the Hakobune window).</li>
+          <li>On your iPhone, in the Send from anywhere card in Hakobune, tap "Scan route QR" and scan the code on your Mac.</li>
+          <li>Turn off Wi-Fi on your iPhone and tap "Send a test line". When it says it arrived over Tailscale, you are ready.</li>
+        </ol>
+        <p>If you cannot scan the QR code, tap "Enter manually" on your iPhone and type your Mac's name (ending in .ts.net) as shown in the Tailscale app on your Mac.</p>
+
+        <h3>If it does not connect</h3>
+        <ul>
+          <li>Check that Tailscale is on, on both your iPhone and your Mac.</li>
+          <li>Check that your Mac is awake. Items wait in your iPhone's Outbox and are sent the next time you open Hakobune.</li>
+          <li>Another VPN running at the same time can conflict.</li>
+          <li>Check that the Hakobune window on your Mac does not say Tailscale was not found.</li>
+        </ul>
+        <p>Speed for large files depends on your connection, especially mobile upload speed.</p>
+
+        <h3>Note</h3>
+        <p>Tailscale is a trademark of Tailscale Inc. Hakobune is an independent app and is not affiliated with, endorsed by, or sponsored by Tailscale Inc. See Tailscale's official documentation for how to use it, its pricing and its terms.</p>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,132 @@
+---
+// Hakobune の紹介・サポートページ（App Store の「マーケティング URL」「サポート URL」に使う予定）。日本語・英語を 1 枚に。
+// 2026-12-06：作成（配信前＝ストアへのリンクはまだ置かん。配信が始まったら App Store のリンク・スマートバナーを足す）
+// Tailscale の表記は法務部の文案（2026-12-06）どおり。ロゴ・色・書体は使わん、名前は文字だけ。
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Footer from '../../components/Footer.astro';
+import icon from '../../assets/app-hakobune-icon.png';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pageUrl = new URL(`${base}/hakobune/`, Astro.site).href;
+
+const FAQ_JA = [
+  ['iPhone でコピーした文を Mac に送れますか？', 'はい。iPhone の Hakobune の「ペースト」ボタン、コントロールセンターの「Mac へ送る」、共有メニューのどれかを押すと、つないだ Mac に届き、Mac のクリップボードに入ります。押して送る作りで、勝手に同期はしません。'],
+  ['写真やファイルも送れますか？', 'はい。写真・動画・PDF などのファイルを、共有メニューから元のまま送れます。Mac からは、メニューで選んだファイルや写真を iPhone に渡せます。'],
+  ['インターネットやサーバーを通りますか？', '通りません。送る中身は、同じ Wi-Fi の中で iPhone と Mac のあいだだけを暗号化して運びます。外出先から送る時（Pro・Hakobune Fleet）は、ご自身で設定した Tailscale のネットワークを通ります。どちらも BCNOFNe のサーバーは通りません。'],
+  ['AirDrop とどう違いますか？', 'Hakobune は AirDrop とは別の独自の仕組みです。コピーした文をそのまま Mac のクリップボードに入れられること、Mac から置いた物を iPhone が開いた時に受け取れることが特徴です。'],
+  ['料金は？', '基本無料（1 日に送れる回数に上限あり・パソコンは 1 台まで）です。Hakobune Pro（買い切り）で回数の上限がなくなり、Hakobune Fleet（年額・月額・買い切り）でパソコンを何台でもつなげます。'],
+];
+const FAQ_EN = [
+  ['Can I send text I copied on my iPhone to my Mac?', 'Yes. Tap Paste in Hakobune, use "Send to Mac" in Control Center, or use the share sheet. The text arrives on your paired Mac and goes on its clipboard. You send it with a tap; nothing syncs on its own.'],
+  ['Can I send photos and files too?', 'Yes. Send photos, videos, PDFs and other files from the share sheet in their original form. From the Mac, you can hand files or photos you pick in the menu to your iPhone.'],
+  ['Does it go through the internet or a server?', 'No. On the same Wi-Fi, what you send travels encrypted directly between your iPhone and your Mac. When you send from anywhere (Pro / Hakobune Fleet), it goes over your own Tailscale network. Either way, it never passes through BCNOFNe servers.'],
+  ['How is it different from AirDrop?', 'Hakobune uses its own method, separate from AirDrop. Copied text lands straight on your Mac clipboard, and items you leave on the Mac are picked up when you open Hakobune on your iPhone.'],
+  ['How much does it cost?', 'Free to start, with a daily send limit and one computer. Hakobune Pro (one-time purchase) removes the limit. Hakobune Fleet (yearly, monthly or lifetime) lets you pair any number of computers.'],
+];
+const jsonLd = [
+  {
+    '@type': 'MobileApplication',
+    '@id': pageUrl + '#app',
+    name: 'Hakobune',
+    alternateName: ['ハコブネ', 'Hakobune: Clipboard & Files'],
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'iOS, macOS',
+    inLanguage: ['ja', 'en'],
+    url: pageUrl,
+    description: 'iPhone と Mac のあいだで、写真・ファイル・コピーした文を押して送り合うアプリ。 / Send photos, files and copied text between your iPhone and Mac with a tap.',
+    featureList: ['Send copied text to the Mac clipboard', 'Send photos and files in their original form', 'Mac to iPhone hand-off', 'Control Center and Shortcuts', 'Send from anywhere over your own Tailscale network (Pro / Hakobune Fleet)'],
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY', description: '基本無料・Hakobune Pro／Hakobune Fleet はアプリ内課金 / Free with optional in-app purchases' },
+    author: { '@type': 'Person', '@id': new URL(`${base}/`, Astro.site).href + '#owner', name: 'あゆにゃん', url: 'https://x.com/Aynyann' },
+    publisher: { '@type': 'Organization', name: 'BCNOFNe〜ボクのフネ〜', url: new URL(`${base}/`, Astro.site).href },
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': pageUrl + '#faq',
+    mainEntity: [...FAQ_JA, ...FAQ_EN].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+];
+---
+<BaseLayout title="Hakobune（ハコブネ）｜iPhone と Mac で写真もコピーも送る / Send between iPhone and Mac" description="iPhone と Mac のあいだで、写真・ファイル・コピーした文を押して送り合うアプリ Hakobune。同じ Wi-Fi で直接、外出先からも（Pro・Hakobune Fleet）。基本無料。" extraJsonLd={jsonLd}>
+  <main id="main" class="section">
+    <div class="container paper" style="max-width: 720px;">
+      <div style="display:flex; align-items:center; gap:16px; margin-bottom: 1.5rem;">
+        <Image src={icon} alt="Hakobune のアイコン" width={88} height={88} style="border-radius: 20px;" />
+        <div>
+          <span class="eyebrow">iPhone・Mac App ・ 基本無料 ・ 近日公開</span>
+          <h1 style="margin:0; font-size: clamp(1.6rem, 5vw, 2.2rem);">Hakobune（ハコブネ）</h1>
+        </div>
+      </div>
+      <p><a href="#en">English below</a></p>
+
+      <p>Hakobune は、iPhone と Mac のあいだで、写真・ファイル・コピーしたもの（文・URL・画像）を、押して送り合うアプリです。</p>
+
+      <h3>できること</h3>
+      <ul>
+        <li><strong>コピーした文を Mac へ</strong>：「ペースト」ボタン・コントロールセンターの「Mac へ送る」・共有メニューから。届いた文は Mac のクリップボードに入り、そのまま貼れます。</li>
+        <li><strong>写真・ファイルを元のまま</strong>：写真・動画・PDF などを共有メニューから送ります。</li>
+        <li><strong>Mac から iPhone へ</strong>：Mac のメニューで選んだファイル・写真・コピーした物を置いておくと、iPhone の Hakobune を開いた時に受け取ります。</li>
+        <li><strong>押して送る</strong>：自動で同期はしません。送るのは、自分で押した物だけです。</li>
+        <li><strong>外から送る（Pro・Hakobune Fleet）</strong>：「外から送る」（Pro・Hakobune Fleet）は、別途ご自身で設定した Tailscale のネットワーク経由で、外出先から Mac に送れます。<a href={`${base}/hakobune/tailscale/`}>はじめ方</a></li>
+      </ul>
+      <p>送る中身は、同じ Wi-Fi の中で iPhone と Mac のあいだだけを暗号化して運び、BCNOFNe のサーバーは通りません。アカウント登録も広告もありません。Hakobune は AirDrop とは別の独自の仕組みです。</p>
+
+      <h3>料金</h3>
+      <ul>
+        <li><strong>無料</strong>：1 日に送れる回数に上限あり・パソコンは 1 台まで。</li>
+        <li><strong>Hakobune Pro</strong>（買い切り）：回数の上限とおしらせ枠がなくなります。パソコンは 1 台。</li>
+        <li><strong>Hakobune Fleet</strong>（年額・月額・買い切り）：Pro の全部に加えて、パソコンを何台でもつなげます。</li>
+      </ul>
+
+      <h3>よくある質問</h3>
+      <dl class="faq">
+        {FAQ_JA.map(([q, a]) => (<><dt>{q}</dt><dd>{a}</dd></>))}
+      </dl>
+
+      <h3>お問い合わせ</h3>
+      <p>不具合・ご要望は <a href={`${base}/#contact`}>お問い合わせ</a>からご連絡ください。</p>
+      <p><a href={`${base}/hakobune/privacy/`}>プライバシーポリシー</a> ・ <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">利用規約（Apple 標準 EULA）</a></p>
+      <p class="note">iPhone・Mac・AirDrop は Apple Inc. の商標です。本アプリは Apple 社の製品ではありません。Tailscale は Tailscale Inc. の商標です。Hakobune は Tailscale Inc. とは提携しておらず、公認も受けていません。</p>
+
+      <hr style="margin: 3rem 0; opacity: .3;" />
+
+      <div lang="en" id="en">
+        <h2>Hakobune — Send between iPhone and Mac</h2>
+        <p>Hakobune lets you send photos, files and things you copied (text, URLs, images) between your iPhone and your Mac with a tap. Coming soon.</p>
+
+        <h3>What it does</h3>
+        <ul>
+          <li><strong>Copied text to your Mac</strong>: use Paste in the app, "Send to Mac" in Control Center, or the share sheet. The text lands on your Mac clipboard, ready to paste.</li>
+          <li><strong>Photos and files, untouched</strong>: send photos, videos, PDFs and more from the share sheet in their original form.</li>
+          <li><strong>From Mac to iPhone</strong>: leave files, photos or copied items from the Mac menu, and your iPhone picks them up when you open Hakobune.</li>
+          <li><strong>You choose what to send</strong>: nothing syncs on its own. Only what you tap is sent.</li>
+          <li><strong>Send from anywhere (Pro / Hakobune Fleet)</strong>: Send from anywhere (Pro / Hakobune Fleet) works over your own Tailscale network, which you set up separately. <a href={`${base}/hakobune/tailscale/#en`}>Getting started</a></li>
+        </ul>
+        <p>On the same Wi-Fi, what you send is encrypted and travels only between your iPhone and your Mac, never through BCNOFNe servers. No account, no ads. Hakobune uses its own method, separate from AirDrop.</p>
+
+        <h3>Pricing</h3>
+        <ul>
+          <li><strong>Free</strong>: a daily send limit and one computer.</li>
+          <li><strong>Hakobune Pro</strong> (one-time purchase): no daily limit and no banner. One computer.</li>
+          <li><strong>Hakobune Fleet</strong> (yearly, monthly or lifetime): everything in Pro, plus any number of computers.</li>
+        </ul>
+
+        <h3>FAQ</h3>
+        <dl class="faq">
+          {FAQ_EN.map(([q, a]) => (<><dt>{q}</dt><dd>{a}</dd></>))}
+        </dl>
+
+        <h3>Contact</h3>
+        <p>For bug reports or requests, please use the <a href={`${base}/#contact`}>contact form</a>.</p>
+        <p><a href={`${base}/hakobune/privacy/#en`}>Privacy Policy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (Apple Standard EULA)</a></p>
+        <p class="note">iPhone, Mac and AirDrop are trademarks of Apple Inc. This app is not an Apple product. Tailscale is a trademark of Tailscale Inc. Hakobune is an independent app and is not affiliated with, endorsed by, or sponsored by Tailscale Inc.</p>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .faq dt { font-weight: 700; margin-top: 1.1rem; }
+  .faq dd { margin: 0.35rem 0 0; opacity: 0.9; }
+  .note { font-size: 0.85rem; opacity: 0.75; margin-top: 1.5rem; }
+</style>
