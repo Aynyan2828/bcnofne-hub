@@ -10,7 +10,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <span class="eyebrow">Privacy</span>
         <h2>Hakobune プライバシーポリシー</h2>
       </div>
-      <p>最終更新：2026-12-02（6. に購入記録・問い合わせの削除の頼み方を追記）<br /><a href="#en">English version below</a></p>
+      <p>最終更新：2026-12-06（6. に「外から送る」の運び方を追記。旧：2026-12-02 購入記録・問い合わせの削除の頼み方を追記）<br /><a href="#en">English version below</a></p>
         <h3>1. 本ポリシーの対象</h3>
         <p>このポリシーは、BCNOFNe（運営者：aynyan）が提供するアプリ「Hakobune」に適用されます。対象は、iPhone・iPad 向けのアプリと、その共有メニュー・コントロールセンターのボタン・ショートカット、および Mac 向けのアプリ（メニューバーと共有メニュー）です。</p>
         <h3>2. 本アプリの概要</h3>
@@ -44,7 +44,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </ul>
         <h3>6. 保存場所と外部送信</h3>
         <ul>
-          <li>送り合う中身は、同じローカルネットワークの中で iPhone と Mac のあいだだけを、暗号化した接続で直接運びます。BCNOFNe のサーバーや外部のサービスを通りません。</li>
+          <li>送り合う中身は、iPhone と Mac のあいだだけを、暗号化した接続で運びます。同じローカルネットワークの中では直接運び、BCNOFNe のサーバーは通りません。</li>
+          <li>「外から送る」（Pro・Hakobune Fleet）を使う時は、ご自身で設定した Tailscale のネットワークを通って iPhone と Mac のあいだを運びます。つながり方によっては Tailscale の中継を通ることがありますが、中身は Hakobune の暗号化のままで、BCNOFNe のサーバーは通りません。Hakobune から Tailscale Inc. に送る情報はありません。Tailscale の利用には Tailscale Inc. のプライバシーポリシーが適用されます。</li>
           <li>届いたファイルは Mac の「ダウンロード」フォルダ、または iPhone の「ファイル」アプリ（Hakobune のフォルダ）に置きます。写真は写真アプリに、文はクリップボードに入れます。</li>
           <li>iPhone から届かなかった物は、iPhone の中の送り待ちに残し、次に Hakobune を開いた時に送ります（大きすぎるなど送れない物は止まり、一覧から消せます）。</li>
           <li>Mac から iPhone へ送る物は、受け取られるまで Mac の中の「送り棚」に最長 7 日置き、受け取られたら消します。</li>
@@ -86,7 +87,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <span class="eyebrow">Privacy</span>
           <h2>Hakobune Privacy Policy</h2>
         </div>
-        <p>Last updated: December 2, 2026 (added how to request deletion of purchase records and inquiries in section 6)</p>
+        <p>Last updated: December 6, 2026 (added how Send from anywhere carries content in section 6; previously December 2, 2026: added how to request deletion of purchase records and inquiries)</p>
         <h3>1. Scope</h3>
         <p>The app's screens are in Japanese; button names in this English version are translations of the Japanese labels.</p>
         <p>This policy applies to "Hakobune", provided by BCNOFNe (operator: aynyan): the iPhone and iPad app, its share extension, Control Center button and Shortcuts action, and the Mac app (menu bar and share extension).</p>
@@ -121,7 +122,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </ul>
         <h3>6. Storage and transmission</h3>
         <ul>
-          <li>Content travels directly between your iPhone and Mac over an encrypted connection on your local network. It never passes through BCNOFNe servers or other external services.</li>
+          <li>Content travels only between your iPhone and Mac over an encrypted connection. On your local network it travels directly and never passes through BCNOFNe servers.</li>
+          <li>When you use Send from anywhere (Pro / Hakobune Fleet), content travels between your iPhone and Mac over your own Tailscale network, which you set up separately. Depending on the connection, it may pass through a Tailscale relay, but it stays encrypted by Hakobune and never passes through BCNOFNe servers. Hakobune itself sends no information to Tailscale Inc. Your use of Tailscale is governed by Tailscale Inc.'s privacy policy.</li>
           <li>Received files are saved to the Mac's Downloads folder or to the Hakobune folder in the iPhone Files app. Photos go to the Photos app and text goes to the clipboard.</li>
           <li>Items the iPhone could not deliver stay in its queue and are sent the next time you open Hakobune (items that cannot be sent, such as ones that are too large, stop and can be removed from the list).</li>
           <li>Items the Mac sends to your iPhone stay on the Mac's "shelf" for up to 7 days until picked up, then are removed.</li>

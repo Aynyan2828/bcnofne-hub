@@ -12,16 +12,16 @@ const pageUrl = new URL(`${base}/hakobune/`, Astro.site).href;
 const FAQ_JA = [
   ['iPhone でコピーした文を Mac に送れますか？', 'はい。iPhone の Hakobune の「ペースト」ボタン、コントロールセンターの「Mac へ送る」、共有メニューのどれかを押すと、つないだ Mac に届き、Mac のクリップボードに入ります。押して送る作りで、勝手に同期はしません。'],
   ['写真やファイルも送れますか？', 'はい。写真・動画・PDF などのファイルを、共有メニューから元のまま送れます。Mac からは、メニューで選んだファイルや写真を iPhone に渡せます。'],
-  ['インターネットやサーバーを通りますか？', '通りません。送る中身は、同じ Wi-Fi の中で iPhone と Mac のあいだだけを暗号化して運びます。外出先から送る時（Pro・Hakobune Fleet）は、ご自身で設定した Tailscale のネットワークを通ります。どちらも BCNOFNe のサーバーは通りません。'],
+  ['BCNOFNe のサーバーを通りますか？', '通りません。同じ Wi-Fi の中では、iPhone と Mac のあいだを暗号化して直接運びます。外出先から送る時（Pro・Hakobune Fleet）は、ご自身で設定した Tailscale のネットワーク（インターネット越し）を通りますが、中身は暗号化したままで、BCNOFNe のサーバーは通りません。'],
   ['AirDrop とどう違いますか？', 'Hakobune は AirDrop とは別の独自の仕組みです。コピーした文をそのまま Mac のクリップボードに入れられること、Mac から置いた物を iPhone が開いた時に受け取れることが特徴です。'],
   ['料金は？', '基本無料（1 日に送れる回数に上限あり・パソコンは 1 台まで）です。Hakobune Pro（買い切り）で回数の上限がなくなり、Hakobune Fleet（年額・月額・買い切り）でパソコンを何台でもつなげます。'],
 ];
 const FAQ_EN = [
   ['Can I send text I copied on my iPhone to my Mac?', 'Yes. Tap Paste in Hakobune, use "Send to Mac" in Control Center, or use the share sheet. The text arrives on your paired Mac and goes on its clipboard. You send it with a tap; nothing syncs on its own.'],
   ['Can I send photos and files too?', 'Yes. Send photos, videos, PDFs and other files from the share sheet in their original form. From the Mac, you can hand files or photos you pick in the menu to your iPhone.'],
-  ['Does it go through the internet or a server?', 'No. On the same Wi-Fi, what you send travels encrypted directly between your iPhone and your Mac. When you send from anywhere (Pro / Hakobune Fleet), it goes over your own Tailscale network. Either way, it never passes through BCNOFNe servers.'],
+  ['Does it go through BCNOFNe servers?', 'No. On the same Wi-Fi, what you send travels encrypted directly between your iPhone and your Mac. When you send from anywhere (Pro / Hakobune Fleet), it goes over your own Tailscale network (across the internet), still encrypted, and never through BCNOFNe servers.'],
   ['How is it different from AirDrop?', 'Hakobune uses its own method, separate from AirDrop. Copied text lands straight on your Mac clipboard, and items you leave on the Mac are picked up when you open Hakobune on your iPhone.'],
-  ['How much does it cost?', 'Free to start, with a daily send limit and one computer. Hakobune Pro (one-time purchase) removes the limit. Hakobune Fleet (yearly, monthly or lifetime) lets you pair any number of computers.'],
+  ['How much does it cost?', 'Free to start, with a daily send limit and one computer. Hakobune Pro (one-time purchase) removes the daily limit. Hakobune Fleet (yearly, monthly or lifetime) lets you pair any number of computers.'],
 ];
 const jsonLd = [
   {
@@ -66,9 +66,9 @@ const jsonLd = [
         <li><strong>写真・ファイルを元のまま</strong>：写真・動画・PDF などを共有メニューから送ります。</li>
         <li><strong>Mac から iPhone へ</strong>：Mac のメニューで選んだファイル・写真・コピーした物を置いておくと、iPhone の Hakobune を開いた時に受け取ります。</li>
         <li><strong>押して送る</strong>：自動で同期はしません。送るのは、自分で押した物だけです。</li>
-        <li><strong>外から送る（Pro・Hakobune Fleet）</strong>：「外から送る」（Pro・Hakobune Fleet）は、別途ご自身で設定した Tailscale のネットワーク経由で、外出先から Mac に送れます。<a href={`${base}/hakobune/tailscale/`}>はじめ方</a></li>
+        <li><strong>外出先から</strong>：「外から送る」（Pro・Hakobune Fleet）は、別途ご自身で設定した Tailscale のネットワーク経由で、外出先から Mac に送れます。<a href={`${base}/hakobune/tailscale/`}>はじめ方</a></li>
       </ul>
-      <p>送る中身は、同じ Wi-Fi の中で iPhone と Mac のあいだだけを暗号化して運び、BCNOFNe のサーバーは通りません。アカウント登録も広告もありません。Hakobune は AirDrop とは別の独自の仕組みです。</p>
+      <p>送る中身は、同じ Wi-Fi の中で iPhone と Mac のあいだだけを暗号化して運び、BCNOFNe のサーバーは通りません。アカウント登録はいりません。第三者の広告や追跡はありません（無料版には自社アプリのおしらせ枠が出ます）。外に出るのは購入履歴だけで、課金の会社（RevenueCat）が持ちます。本人には結びつけません。Hakobune は AirDrop とは別の独自の仕組みです。</p>
 
       <h3>料金</h3>
       <ul>
@@ -99,14 +99,14 @@ const jsonLd = [
           <li><strong>Photos and files, untouched</strong>: send photos, videos, PDFs and more from the share sheet in their original form.</li>
           <li><strong>From Mac to iPhone</strong>: leave files, photos or copied items from the Mac menu, and your iPhone picks them up when you open Hakobune.</li>
           <li><strong>You choose what to send</strong>: nothing syncs on its own. Only what you tap is sent.</li>
-          <li><strong>Send from anywhere (Pro / Hakobune Fleet)</strong>: Send from anywhere (Pro / Hakobune Fleet) works over your own Tailscale network, which you set up separately. <a href={`${base}/hakobune/tailscale/#en`}>Getting started</a></li>
+          <li><strong>Away from home</strong>: Send from anywhere (Pro / Hakobune Fleet) works over your own Tailscale network, which you set up separately. <a href={`${base}/hakobune/tailscale/#en`}>Getting started</a></li>
         </ul>
-        <p>On the same Wi-Fi, what you send is encrypted and travels only between your iPhone and your Mac, never through BCNOFNe servers. No account, no ads. Hakobune uses its own method, separate from AirDrop.</p>
+        <p>On the same Wi-Fi, what you send is encrypted and travels only between your iPhone and your Mac, never through BCNOFNe servers. No account needed. No third-party ads or tracking (the free version shows a small promo banner for our own apps). Only your purchase history leaves your devices; it is kept by our payment provider (RevenueCat) and is not linked to your identity. Hakobune uses its own method, separate from AirDrop.</p>
 
         <h3>Pricing</h3>
         <ul>
           <li><strong>Free</strong>: a daily send limit and one computer.</li>
-          <li><strong>Hakobune Pro</strong> (one-time purchase): no daily limit and no banner. One computer.</li>
+          <li><strong>Hakobune Pro</strong> (one-time purchase): no daily limit and no promo banner. One computer.</li>
           <li><strong>Hakobune Fleet</strong> (yearly, monthly or lifetime): everything in Pro, plus any number of computers.</li>
         </ul>
 
