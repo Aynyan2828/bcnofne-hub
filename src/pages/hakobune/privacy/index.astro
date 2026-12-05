@@ -10,16 +10,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <span class="eyebrow">Privacy</span>
         <h2>Hakobune プライバシーポリシー</h2>
       </div>
-      <p>最終更新：2026-12-06（6. に「外から送る」の運び方を追記。旧：2026-12-02 購入記録・問い合わせの削除の頼み方を追記）<br /><a href="#en">English version below</a></p>
+      <p>最終更新：2026-12-06（2. に Hakobune Fleet、4. に Mac のプラン表示、6. に「外から送る」の運び方を追記。旧：2026-12-02 購入記録・問い合わせの削除の頼み方を追記）<br /><a href="#en">English version below</a></p>
         <h3>1. 本ポリシーの対象</h3>
         <p>このポリシーは、BCNOFNe（運営者：aynyan）が提供するアプリ「Hakobune」に適用されます。対象は、iPhone・iPad 向けのアプリと、その共有メニュー・コントロールセンターのボタン・ショートカット、および Mac 向けのアプリ（メニューバーと共有メニュー）です。</p>
         <h3>2. 本アプリの概要</h3>
-        <p>Hakobune は、同じローカルネットワーク（主に同じ Wi-Fi）につながった iPhone と Mac のあいだで、写真・ファイル・文・コピーしたもの（クリップボードの文・URL・画像）を、ご自身の操作で送り合うアプリです（iPhone のアプリを開いている間は、Mac から置かれた物を自動で受け取ります）。iPhone と Mac は、最初に Mac に出る QR コードを読んでつなぎます（ペアリング）。基本無料で、1 日に送れる回数に上限があります。「Hakobune Pro」（買い切りのアプリ内課金）で回数の上限とおしらせ枠がなくなります。Pro と「Hakobune Fleet」の「外から送る」では、ご自身で設定した Tailscale のネットワーク経由でも送れます（6. 参照）。アカウントの登録はありません。</p>
+        <p>Hakobune は、同じローカルネットワーク（主に同じ Wi-Fi）につながった iPhone と Mac のあいだで、写真・ファイル・文・コピーしたもの（クリップボードの文・URL・画像）を、ご自身の操作で送り合うアプリです（iPhone のアプリを開いている間は、Mac から置かれた物を自動で受け取ります）。iPhone と Mac は、最初に Mac に出る QR コードを読んでつなぎます（ペアリング）。基本無料で、1 日に送れる回数に上限があります。「Hakobune Pro」（買い切りのアプリ内課金）で回数の上限とおしらせ枠がなくなります。「Hakobune Fleet」（年額・月額の自動更新の定期購入、または買い切りのアプリ内課金）は、Pro の内容に加えて、つなぐパソコンを何台でも登録できます（年額・月額には最初の 2 週間の無料お試しがあります）。Pro と Hakobune Fleet の「外から送る」では、ご自身で設定した Tailscale のネットワーク経由でも送れます（6. 参照）。アカウントの登録はありません。</p>
         <h3>3. 取り扱う情報</h3>
         <ul>
           <li><strong>送り合う中身</strong>：ご自身が選んで送った写真・ファイル・文・コピーしたもの。Safari から共有した時は、そのページの題名・URL・表示されている本文の文字。PDF を 1 つ共有した時は、その中の文字。</li>
           <li><strong>iPhone の中だけにある情報</strong>：つないだ Mac の名前とつなぐための鍵、その日に送った回数の控え、Pro の購入状態の印（ここまでキーチェーンに保存）、送り待ちの物、届いた物の一覧（直近 30 件。文は先頭 40 字を名前として表示）、設定（受け取る写真の形など）。</li>
-          <li><strong>Mac の中だけにある情報</strong>：つなぐための鍵（アプリの保存領域の中の、本人だけが読めるファイル）、iPhone へ送る物を受け取られるまで置く「送り棚」、受け取った・渡したファイルの名前・大きさ・時刻と保存先、受け取った文の文字数、接続の状態やエラーの内容の記録（ファイルや文の中身は記録しません）。</li>
+          <li><strong>Mac の中だけにある情報</strong>：つなぐための鍵（アプリの保存領域の中の、本人だけが読めるファイル）、iPhone へ送る物を受け取られるまで置く「送り棚」、受け取った・渡したファイルの名前・大きさ・時刻と保存先、受け取った文の文字数、接続の状態やエラーの内容の記録（ファイルや文の中身は記録しません）、今のプラン（無料・Pro・Hakobune Fleet）の記録。</li>
           <li><strong>課金のために外部へ送る情報</strong>：匿名の利用者 ID、購入した商品、購入日時、端末の種類と OS の版数（8. を参照）。</li>
           <li><strong>お問い合わせの情報</strong>：お問い合わせいただいた時の内容と、返信のための連絡先。</li>
         </ul>
@@ -31,7 +31,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>カメラ：Mac に出る QR コードを読む時だけ使います。映像は保存しません。</li>
           <li>ローカルネットワーク：同じネットワークの Mac を見つけて送るために使います。「外から送る」では、ご自身で設定した Tailscale のネットワークを通して Mac に送ります（6. 参照）。</li>
           <li>写真：Mac から届いた写真・動画を写真アプリに追加する時だけ使います（追加の許可だけを使い、写真ライブラリは読みません）。</li>
-          <li>購入状態の確認と購入の手続き（App Store と RevenueCat を通します。アプリを開いた時にも購入状態を確認します）。</li>
+          <li>購入状態の確認と購入の手続き（iPhone では App Store と RevenueCat を通します。アプリを開いた時にも購入状態を確認します）。Mac のアプリは、購入の手続きを行わず、その Mac の App Store の購入記録（同じ Apple アカウントで iPhone で購入したものを含みます）を読んで、今のプランを表示するだけです。Mac から RevenueCat や BCNOFNe へ購入の情報を送ることはありません（「購入を復元」を押した時は、Apple の App Store と記録を合わせます）。</li>
         </ul>
         <h3>5. 利用目的</h3>
         <ul>
@@ -88,17 +88,17 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <span class="eyebrow">Privacy</span>
           <h2>Hakobune Privacy Policy</h2>
         </div>
-        <p>Last updated: December 6, 2026 (added how Send from anywhere carries content in section 6; previously December 2, 2026: added how to request deletion of purchase records and inquiries)</p>
+        <p>Last updated: December 6, 2026 (added Hakobune Fleet in section 2, the Mac app's plan display in section 4, and how Send from anywhere carries content in section 6; previously December 2, 2026: added how to request deletion of purchase records and inquiries)</p>
         <h3>1. Scope</h3>
         <p>The app is shown in English when your device language is English, and in Japanese otherwise.</p>
         <p>This policy applies to "Hakobune", provided by BCNOFNe (operator: aynyan): the iPhone and iPad app, its share extension, Control Center button and Shortcuts action, and the Mac app (menu bar and share extension).</p>
         <h3>2. About the app</h3>
-        <p>Hakobune lets you send photos, files, text and copied content (text, URLs and images on the clipboard) between an iPhone and a Mac on the same local network (usually the same Wi‑Fi) when you choose to send them (while the iPhone app is open, it automatically picks up items the Mac has queued for it). You pair them once by scanning a QR code shown on the Mac. The app is free to download with a daily sending limit. "Hakobune Pro" (a one-time in-app purchase) removes the limit and the notice area. With Send from anywhere in Pro and "Hakobune Fleet", you can also send over your own Tailscale network that you set up separately (see section 6). No account is required.</p>
+        <p>Hakobune lets you send photos, files, text and copied content (text, URLs and images on the clipboard) between an iPhone and a Mac on the same local network (usually the same Wi‑Fi) when you choose to send them (while the iPhone app is open, it automatically picks up items the Mac has queued for it). You pair them once by scanning a QR code shown on the Mac. The app is free to download with a daily sending limit. "Hakobune Pro" (a one-time in-app purchase) removes the limit and the notice area. "Hakobune Fleet" (an auto-renewing yearly or monthly subscription, or a one-time in-app purchase) includes everything in Pro and lets you register as many computers as you like (the yearly and monthly plans start with a 2-week free trial). With Send from anywhere in Pro and Hakobune Fleet, you can also send over your own Tailscale network that you set up separately (see section 6). No account is required.</p>
         <h3>3. Information we handle</h3>
         <ul>
           <li><strong>Content you send</strong>: photos, files, text and copied content you choose to send. When you share from Safari, the page's title, URL and visible text. When you share a single PDF, the text inside it.</li>
           <li><strong>Information kept only on your iPhone</strong>: the paired Mac's name and the pairing key, your daily send count, and your Pro purchase flag (these three in the Keychain); items waiting to be sent; the list of received items (the latest 30; for text, the first 40 characters are shown as its name); and settings.</li>
-          <li><strong>Information kept only on your Mac</strong>: the pairing key (a file in the app's container that only you can read); the "shelf" holding items for your iPhone until they are picked up; names, sizes, times and save locations of files received or handed over; the length of received text; and connection status and error records (not the content of files or text).</li>
+          <li><strong>Information kept only on your Mac</strong>: the pairing key (a file in the app's container that only you can read); the "shelf" holding items for your iPhone until they are picked up; names, sizes, times and save locations of files received or handed over; the length of received text; and connection status and error records (not the content of files or text); and your current plan (Free, Pro or Hakobune Fleet).</li>
           <li><strong>Information sent for purchases</strong>: an anonymous user ID, purchased products, purchase dates, device model and OS version (see 8).</li>
           <li><strong>Inquiries</strong>: the content of your inquiry and the contact details you give us for replying.</li>
         </ul>
@@ -110,7 +110,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>Camera: used only to scan the QR code shown on the Mac. Images are not saved.</li>
           <li>Local network: used to find your Mac on the same network and send items. With Send from anywhere, items are sent to your Mac over your own Tailscale network (see section 6).</li>
           <li>Photos: used only to add photos and videos received from the Mac (add-only access; the library is not read).</li>
-          <li>Purchase status and purchases go through the App Store and RevenueCat. The app also checks your purchase status when it opens.</li>
+          <li>On iPhone, purchase status and purchases go through the App Store and RevenueCat, and the app also checks your purchase status when it opens. The Mac app does not make purchases: it only reads the App Store purchase records on that Mac (including purchases made on iPhone with the same Apple Account) to show your current plan. The Mac app does not send purchase information to RevenueCat or BCNOFNe ("Restore Purchases" syncs with Apple's App Store).</li>
         </ul>
         <h3>5. Purposes</h3>
         <ul>
