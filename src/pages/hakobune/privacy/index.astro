@@ -14,7 +14,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <h3>1. 本ポリシーの対象</h3>
         <p>このポリシーは、BCNOFNe（運営者：aynyan）が提供するアプリ「Hakobune」に適用されます。対象は、iPhone・iPad 向けのアプリと、その共有メニュー・コントロールセンターのボタン・ショートカット、および Mac 向けのアプリ（メニューバーと共有メニュー）です。</p>
         <h3>2. 本アプリの概要</h3>
-        <p>Hakobune は、同じローカルネットワーク（主に同じ Wi-Fi）につながった iPhone と Mac のあいだで、写真・ファイル・文・コピーしたもの（クリップボードの文・URL・画像）を、ご自身の操作で送り合うアプリです（iPhone のアプリを開いている間は、Mac から置かれた物を自動で受け取ります）。iPhone と Mac は、最初に Mac に出る QR コードを読んでつなぎます（ペアリング）。基本無料で、1 日に送れる回数に上限があります。「Hakobune Pro」（買い切りのアプリ内課金）で回数の上限とおしらせ枠がなくなります。アカウントの登録はありません。</p>
+        <p>Hakobune は、同じローカルネットワーク（主に同じ Wi-Fi）につながった iPhone と Mac のあいだで、写真・ファイル・文・コピーしたもの（クリップボードの文・URL・画像）を、ご自身の操作で送り合うアプリです（iPhone のアプリを開いている間は、Mac から置かれた物を自動で受け取ります）。iPhone と Mac は、最初に Mac に出る QR コードを読んでつなぎます（ペアリング）。基本無料で、1 日に送れる回数に上限があります。「Hakobune Pro」（買い切りのアプリ内課金）で回数の上限とおしらせ枠がなくなります。Pro と「Hakobune Fleet」の「外から送る」では、ご自身で設定した Tailscale のネットワーク経由でも送れます（6. 参照）。アカウントの登録はありません。</p>
         <h3>3. 取り扱う情報</h3>
         <ul>
           <li><strong>送り合う中身</strong>：ご自身が選んで送った写真・ファイル・文・コピーしたもの。Safari から共有した時は、そのページの題名・URL・表示されている本文の文字。PDF を 1 つ共有した時は、その中の文字。</li>
@@ -29,7 +29,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>共有メニューで Hakobune を選んだ時、またはファイル・写真を選んだ時に、ご自身が選んだものだけを受け取ります。Mac の写真の選択画面では、ご自身が選んだ写真だけが渡ります。</li>
           <li>クリップボード：iPhone では、本体の「ペースト」ボタン、コントロールセンターの「Mac へ送る」、ショートカット（アクションボタン・背面タップなどから呼ぶ「コピーした物を Mac へ送る」）、ペアリングの「コードを貼る」を使った時だけ読みます（iPhone の設定によっては「ペーストを許可」の確認が出ます）。Mac では、メニューの「クリップを iPhone へ」を押した時だけ読みます。これらを使っていない時に読むことはありません。</li>
           <li>カメラ：Mac に出る QR コードを読む時だけ使います。映像は保存しません。</li>
-          <li>ローカルネットワーク：同じネットワークの Mac を見つけて送るために使います。</li>
+          <li>ローカルネットワーク：同じネットワークの Mac を見つけて送るために使います。「外から送る」では、ご自身で設定した Tailscale のネットワークを通して Mac に送ります（6. 参照）。</li>
           <li>写真：Mac から届いた写真・動画を写真アプリに追加する時だけ使います（追加の許可だけを使い、写真ライブラリは読みません）。</li>
           <li>購入状態の確認と購入の手続き（App Store と RevenueCat を通します。アプリを開いた時にも購入状態を確認します）。</li>
         </ul>
@@ -45,7 +45,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <h3>6. 保存場所と外部送信</h3>
         <ul>
           <li>送り合う中身は、iPhone と Mac のあいだだけを、暗号化した接続で運びます。同じローカルネットワークの中では直接運び、BCNOFNe のサーバーは通りません。</li>
-          <li>「外から送る」（Pro・Hakobune Fleet）を使う時は、ご自身で設定した Tailscale のネットワークを通って iPhone と Mac のあいだを運びます。つながり方によっては Tailscale の中継を通ることがありますが、中身は Hakobune の暗号化のままで、BCNOFNe のサーバーは通りません。Hakobune から Tailscale Inc. に送る情報はありません。Tailscale の利用には Tailscale Inc. のプライバシーポリシーが適用されます。</li>
+          <li>「外から送る」（Pro・Hakobune Fleet）を使う時は、ご自身で設定した Tailscale のネットワークを通って iPhone と Mac のあいだを運びます。つながり方によっては Tailscale の中継を通ることがありますが、中身は Hakobune の暗号化のままで、BCNOFNe のサーバーは通りません。Hakobune から Tailscale Inc. に送る情報はありません。</li>
+          <li>Tailscale のネットワークの接続にかかわる情報は、Tailscale Inc. のプライバシーポリシーに従って扱われます。Tailscale のプライバシーポリシー：<a href="https://tailscale.com/privacy-policy" rel="noopener">https://tailscale.com/privacy-policy</a></li>
           <li>届いたファイルは Mac の「ダウンロード」フォルダ、または iPhone の「ファイル」アプリ（Hakobune のフォルダ）に置きます。写真は写真アプリに、文はクリップボードに入れます。</li>
           <li>iPhone から届かなかった物は、iPhone の中の送り待ちに残し、次に Hakobune を開いた時に送ります（大きすぎるなど送れない物は止まり、一覧から消せます）。</li>
           <li>Mac から iPhone へ送る物は、受け取られるまで Mac の中の「送り棚」に最長 7 日置き、受け取られたら消します。</li>
@@ -92,7 +93,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <p>The app's screens are in Japanese; button names in this English version are translations of the Japanese labels.</p>
         <p>This policy applies to "Hakobune", provided by BCNOFNe (operator: aynyan): the iPhone and iPad app, its share extension, Control Center button and Shortcuts action, and the Mac app (menu bar and share extension).</p>
         <h3>2. About the app</h3>
-        <p>Hakobune lets you send photos, files, text and copied content (text, URLs and images on the clipboard) between an iPhone and a Mac on the same local network (usually the same Wi‑Fi) when you choose to send them (while the iPhone app is open, it automatically picks up items the Mac has queued for it). You pair them once by scanning a QR code shown on the Mac. The app is free to download with a daily sending limit. "Hakobune Pro" (a one-time in-app purchase) removes the limit and the notice area. No account is required.</p>
+        <p>Hakobune lets you send photos, files, text and copied content (text, URLs and images on the clipboard) between an iPhone and a Mac on the same local network (usually the same Wi‑Fi) when you choose to send them (while the iPhone app is open, it automatically picks up items the Mac has queued for it). You pair them once by scanning a QR code shown on the Mac. The app is free to download with a daily sending limit. "Hakobune Pro" (a one-time in-app purchase) removes the limit and the notice area. With Send from anywhere in Pro and "Hakobune Fleet", you can also send over your own Tailscale network that you set up separately (see section 6). No account is required.</p>
         <h3>3. Information we handle</h3>
         <ul>
           <li><strong>Content you send</strong>: photos, files, text and copied content you choose to send. When you share from Safari, the page's title, URL and visible text. When you share a single PDF, the text inside it.</li>
@@ -107,7 +108,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>When you choose Hakobune in the share sheet, or pick files or photos, the app receives only what you chose. On the Mac, the photo picker passes only the photos you select.</li>
           <li>Clipboard: on iPhone, read only when you use the in-app Paste button, the "Send to Mac" Control Center button, the "Send copied item to Mac" Shortcuts action (including from the Action button or Back Tap), or "Paste code" during pairing (iOS may ask you to allow pasting). On Mac, read only when you choose "Send clipboard to iPhone" in the menu. Hakobune never reads the clipboard otherwise.</li>
           <li>Camera: used only to scan the QR code shown on the Mac. Images are not saved.</li>
-          <li>Local network: used to find your Mac on the same network and send items.</li>
+          <li>Local network: used to find your Mac on the same network and send items. With Send from anywhere, items are sent to your Mac over your own Tailscale network (see section 6).</li>
           <li>Photos: used only to add photos and videos received from the Mac (add-only access; the library is not read).</li>
           <li>Purchase status and purchases go through the App Store and RevenueCat. The app also checks your purchase status when it opens.</li>
         </ul>
@@ -123,7 +124,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <h3>6. Storage and transmission</h3>
         <ul>
           <li>Content travels only between your iPhone and Mac over an encrypted connection. On your local network it travels directly and never passes through BCNOFNe servers.</li>
-          <li>When you use Send from anywhere (Pro / Hakobune Fleet), content travels between your iPhone and Mac over your own Tailscale network, which you set up separately. Depending on the connection, it may pass through a Tailscale relay, but it stays encrypted by Hakobune and never passes through BCNOFNe servers. Hakobune itself sends no information to Tailscale Inc. Your use of Tailscale is governed by Tailscale Inc.'s privacy policy.</li>
+          <li>When you use Send from anywhere (Pro / Hakobune Fleet), content travels between your iPhone and Mac over your own Tailscale network, which you set up separately. Depending on the connection, it may pass through a Tailscale relay, but it stays encrypted by Hakobune and never passes through BCNOFNe servers. Hakobune itself sends no information to Tailscale Inc.</li>
+          <li>Information related to connections over your Tailscale network is handled under Tailscale Inc.'s privacy policy. Tailscale privacy policy: <a href="https://tailscale.com/privacy-policy" rel="noopener">https://tailscale.com/privacy-policy</a></li>
           <li>Received files are saved to the Mac's Downloads folder or to the Hakobune folder in the iPhone Files app. Photos go to the Photos app and text goes to the clipboard.</li>
           <li>Items the iPhone could not deliver stay in its queue and are sent the next time you open Hakobune (items that cannot be sent, such as ones that are too large, stop and can be removed from the list).</li>
           <li>Items the Mac sends to your iPhone stay on the Mac's "shelf" for up to 7 days until picked up, then are removed.</li>
