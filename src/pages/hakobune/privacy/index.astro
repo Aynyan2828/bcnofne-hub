@@ -12,15 +12,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </div>
       <p>最終更新：2026-12-06（2. に Hakobune Fleet、4. に Mac のプラン表示、6. に「外から送る」の運び方を追記。旧：2026-12-02 購入記録・問い合わせの削除の頼み方を追記）<br /><a href="#en">English version below</a></p>
         <h3>1. 本ポリシーの対象</h3>
-        <p>このポリシーは、BCNOFNe（運営者：aynyan）が提供するアプリ「Hakobune」に適用されます。対象は、iPhone・iPad 向けのアプリと、その共有メニュー・コントロールセンターのボタン・ショートカット、および Mac 向けのアプリ（メニューバーと共有メニュー）です。</p>
+        <p>このポリシーは、BCNOFNe（運営者：aynyan）が提供するアプリ「Hakobune」に適用されます。対象は、iPhone・iPad 向けのアプリと、その共有メニュー・コントロールセンターのボタン・ショートカット、Mac 向けのアプリ（メニューバーと共有メニュー）、および Windows 版（Microsoft Store で無料配布。Windows 10・11 の 64 ビット）です。</p>
         <h3>2. 本アプリの概要</h3>
-        <p>Hakobune は、同じローカルネットワーク（主に同じ Wi-Fi）につながった iPhone と Mac のあいだで、写真・ファイル・文・コピーしたもの（クリップボードの文・URL・画像）を、ご自身の操作で送り合うアプリです（iPhone のアプリを開いている間は、Mac から置かれた物を自動で受け取ります）。iPhone と Mac は、最初に Mac に出る QR コードを読んでつなぎます（ペアリング）。基本無料で、1 日に送れる回数に上限があります。「Hakobune Pro」（買い切りのアプリ内課金）で回数の上限とおしらせ枠がなくなります。「Hakobune Fleet」（年額・月額の自動更新の定期購入、または買い切りのアプリ内課金）は、Pro の内容に加えて、つなぐパソコンを何台でも登録できます（年額・月額には最初の 2 週間の無料お試しがあります）。Pro と Hakobune Fleet の「外から送る」では、ご自身で設定した Tailscale のネットワーク経由でも送れます（6. 参照）。アカウントの登録はありません。</p>
+        <p>Hakobune は、同じローカルネットワーク（主に同じ Wi-Fi）につながった iPhone と Mac のあいだで、写真・ファイル・文・コピーしたもの（クリップボードの文・URL・画像）を、ご自身の操作で送り合うアプリです（iPhone のアプリを開いている間は、Mac から置かれた物を自動で受け取ります）。iPhone と Mac は、最初に Mac に出る QR コードを読んでつなぎます（ペアリング）。基本無料で、1 日に送れる回数に上限があります。「Hakobune Pro」（買い切りのアプリ内課金）で回数の上限とおしらせ枠がなくなります。「Hakobune Fleet」（年額・月額の自動更新の定期購入、または買い切りのアプリ内課金）は、Pro の内容に加えて、つなぐパソコンを何台でも登録できます（年額・月額には最初の 2 週間の無料お試しがあります）。Pro と Hakobune Fleet の「外から送る」では、ご自身で設定した Tailscale のネットワーク経由でも送れます（6. 参照）。Mac に加えて Windows のパソコンにも送れます。Windows 版は無料で、課金の機能はありません。有料プラン（Pro・Fleet）は iPhone の Hakobune でだけ購入し、Windows 版では購入できません。アカウントの登録はありません。</p>
         <h3>3. 取り扱う情報</h3>
         <ul>
           <li><strong>送り合う中身</strong>：ご自身が選んで送った写真・ファイル・文・コピーしたもの。Safari から共有した時は、そのページの題名・URL・表示されている本文の文字。PDF を 1 つ共有した時は、その中の文字。</li>
-          <li><strong>iPhone の中だけにある情報</strong>：つないだ Mac の名前とつなぐための鍵、その日に送った回数の控え、Pro の購入状態の印（ここまでキーチェーンに保存）、送り待ちの物、届いた物の一覧（直近 30 件。文は先頭 40 字を名前として表示）、設定（受け取る写真の形など）。</li>
-          <li><strong>Mac の中だけにある情報</strong>：つなぐための鍵（アプリの保存領域の中の、本人だけが読めるファイル）、iPhone へ送る物を受け取られるまで置く「送り棚」、受け取った・渡したファイルの名前・大きさ・時刻と保存先、受け取った文の文字数、接続の状態やエラーの内容の記録（ファイルや文の中身は記録しません）、今のプラン（無料・Pro・Hakobune Fleet）の記録。</li>
-          <li><strong>課金のために外部へ送る情報</strong>：匿名の利用者 ID、購入した商品、購入日時、端末の種類と OS の版数（8. を参照）。</li>
+          <li><strong>iPhone の中だけにある情報</strong>：つないだパソコン（Mac・Windows）の名前とつなぐための鍵、その日に送った回数の控え、Pro の購入状態の印（ここまでキーチェーンに保存）、送り待ちの物、届いた物の一覧（直近 30 件。文は先頭 40 字を名前として表示）、設定（受け取る写真の形など）。</li>
+          <li><strong>パソコンの中だけにある情報</strong>：つないだ iPhone の一覧。一覧には、iPhone ごとの番号（アプリが作る乱数）、iPhone の名前（利用者が iPhone の Hakobune に自分で入れた名前。空なら「iPhone」）、その iPhone 用の鍵、つないだ日時、最後に通信した日時が入ります。端末名を自動で読み取ることはありません。あわせて、つなぐための鍵、送り棚（Mac のみ）、受け取った・渡したファイルの記録、接続状態の記録、今のプラン（Mac のみ）を端末の中に保存します。</li>
+          <li><strong>課金のために外部へ送る情報</strong>：匿名の利用者 ID、購入した商品、購入日時、端末の種類と OS の版数（8. を参照）。これは iPhone と Mac のアプリだけが RevenueCat に送ります。Windows 版は購入の機能を持たず、RevenueCat を含め外部へ何も送りません。</li>
           <li><strong>お問い合わせの情報</strong>：お問い合わせいただいた時の内容と、返信のための連絡先。</li>
         </ul>
         <p>アプリが、氏名・メールアドレス・位置情報・連絡先アプリのデータ・写真ライブラリ全体などを取得することはありません（お問い合わせの際にいただく連絡先を除きます）。写真に含まれる撮影日時・撮影場所などの情報は、写真ファイルの一部として元のまま送ります。アプリがその内容を読み取って利用することはありません。</p>
@@ -29,9 +29,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>共有メニューで Hakobune を選んだ時、またはファイル・写真を選んだ時に、ご自身が選んだものだけを受け取ります。Mac の写真の選択画面では、ご自身が選んだ写真だけが渡ります。</li>
           <li>クリップボード：iPhone では、本体の「ペースト」ボタン、コントロールセンターの「Mac へ送る」、ショートカット（アクションボタン・背面タップなどから呼ぶ「コピーした物を Mac へ送る」）、ペアリングの「コードを貼る」を使った時だけ読みます（iPhone の設定によっては「ペーストを許可」の確認が出ます）。Mac では、メニューの「クリップを iPhone へ」を押した時だけ読みます。これらを使っていない時に読むことはありません。</li>
           <li>カメラ：Mac に出る QR コードを読む時だけ使います。映像は保存しません。</li>
-          <li>ローカルネットワーク：同じネットワークの Mac を見つけて送るために使います。「外から送る」では、ご自身で設定した Tailscale のネットワークを通して Mac に送ります（6. 参照）。</li>
+          <li>ローカルネットワーク：同じネットワークの Mac を見つけて送るために使います。「外から送る」では、ご自身で設定した Tailscale のネットワークを通して Mac に送ります（6. 参照）。Windows 版は、同じ Wi-Fi 内の iPhone を見つけるために、ローカルネットワークの探索（mDNS）を使います。ファイアウォールの許可を求めることがあります。</li>
           <li>写真：Mac から届いた写真・動画を写真アプリに追加する時だけ使います（追加の許可だけを使い、写真ライブラリは読みません）。</li>
-          <li>購入状態の確認と購入の手続き（iPhone では App Store と RevenueCat を通します。アプリを開いた時にも購入状態を確認します）。Mac のアプリは、購入の手続きを行わず、その Mac の App Store の購入記録（同じ Apple アカウントで iPhone で購入したものを含みます）を読んで、今のプランを表示するだけです。Mac から RevenueCat や BCNOFNe へ購入の情報を送ることはありません（「購入を復元」を押した時は、Apple の App Store と記録を合わせます）。</li>
+          <li>購入状態の確認と購入の手続き（iPhone では App Store と RevenueCat を通します。アプリを開いた時にも購入状態を確認します）。Mac のアプリは、購入の手続きを行わず、その Mac の App Store の購入記録（同じ Apple アカウントで iPhone で購入したものを含みます）を読んで、今のプランを表示するだけです。Mac から RevenueCat や BCNOFNe へ購入の情報を送ることはありません（「購入を復元」を押した時は、Apple の App Store と記録を合わせます）。Windows 版は購入の手続きも購入記録の読み取りも行いません。</li>
         </ul>
         <h3>5. 利用目的</h3>
         <ul>
@@ -48,12 +48,17 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>「外から送る」（Pro・Hakobune Fleet）を使う時は、ご自身で設定した Tailscale のネットワークを通って iPhone と Mac のあいだを運びます。つながり方によっては Tailscale の中継を通ることがありますが、中身は Hakobune の暗号化のままで、BCNOFNe のサーバーは通りません。Hakobune から Tailscale Inc. に送る情報はありません。</li>
           <li>Tailscale のネットワークの接続にかかわる情報は、Tailscale Inc. のプライバシーポリシーに従って扱われます。Tailscale のプライバシーポリシー：<a href="https://tailscale.com/privacy-policy" rel="noopener">https://tailscale.com/privacy-policy</a></li>
           <li>届いたファイルは Mac で選んだフォルダ（最初は「ダウンロード」）、または iPhone の「ファイル」アプリ（Hakobune のフォルダ）に置きます。写真は写真アプリに、文はクリップボードに入れます。</li>
+          <li>Windows では、利用者が Windows 側で選んだフォルダ（最初は「ダウンロード」）に置きます。iPhone 側から置き場所を決めることはできません。</li>
           <li>iPhone から届かなかった物は、iPhone の中の送り待ちに残し、次に Hakobune を開いた時に送ります（大きすぎるなど送れない物は止まり、一覧から消せます）。</li>
           <li>Mac から iPhone へ送る物は、受け取られるまで Mac の中の「送り棚」に最長 7 日置き、受け取られたら消します。</li>
           <li>iPhone では、アプリを削除すると送り待ち・一覧・設定が消えます。つなぐための鍵・回数の控え・Pro の印はキーチェーンに保存するため、残ることがあります。</li>
-          <li>Mac では、受け取ったファイルは選んだフォルダ（最初は「ダウンロード」）に残ります。鍵と記録はアプリの保存領域に残ることがあります。鍵は「iPhone とつなぐ」の「鍵を作り直す」で新しくでき、記録はその保存領域のフォルダを消すことで取り除けます。</li>
+          <li>Mac では、受け取ったファイルは選んだフォルダ（最初は「ダウンロード」）に残ります。鍵と記録はアプリの保存領域に残ることがあります。つないだ iPhone の一覧も同じ場所に保存します。鍵は「iPhone とつなぐ」の「鍵を作り直す」で新しくでき、記録はその保存領域のフォルダを消すことで取り除けます。</li>
+          <li>Windows では、つないだ iPhone の一覧、鍵、設定、記録は、Windows 版の専用の保存領域（Microsoft Store 版では LocalState）に保存します。アプリをアンインストールすると、Windows がこれらをまとめて消します。受け取ったファイルは、選んだフォルダに残ります。</li>
+          <li>パソコンの Hakobune で iPhone を「外す」と、その iPhone の行が一覧から消えます。Mac では QR の鍵も作り直し、その iPhone 宛ての送り棚の物も消します。</li>
           <li>端末の中の物と送り合う中身を BCNOFNe は持っていません。購入に関する記録は RevenueCat が保持します。購入の記録やお問い合わせの削除を希望する時は、問い合わせ用の番号（Hakobune Pro の画面の「問い合わせ用の番号を写す」）を添えてお問い合わせください（RevenueCat 側の記録もあわせて消します）。</li>
           <li>課金の通信では、通信の仕組み上、接続先のサーバーにお使いの IP アドレスが届きます。</li>
+          <li>Windows 版は、通信と解析、クラッシュ報告、更新確認のための外部送信を行いません。通信は、同じネットワーク内の探索と、利用者の iPhone との暗号化した送受信だけです。「外から送る」を使う場合は、既存の説明（Tailscale 経由・BCNOFNe のサーバーは通らない）のとおりです。</li>
+          <li>Windows 版は Microsoft Store から入手します。入手に伴い Microsoft が扱う情報は、Microsoft のプライバシーに関する声明に従います。BCNOFNe は Microsoft Store の購入者・利用者の情報を受け取りません。</li>
         </ul>
         <h3>7. 第三者提供</h3>
         <p>次の場合を除き、取り扱う情報を第三者に提供しません。</p>
@@ -64,13 +69,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <h3>8. 外部サービス</h3>
         <ul>
           <li>Apple（App Store のアプリ内課金）：購入・支払い。支払い情報は Apple が処理し、BCNOFNe には渡りません。</li>
-          <li>RevenueCat（RevenueCat, Inc.）：購入状態の確認・復元と売上の集計。匿名の利用者 ID・購入した商品・購入日時・端末の種類と OS の版数が送られます。RevenueCat のプライバシーポリシー：<a href="https://www.revenuecat.com/privacy" rel="noopener">https://www.revenuecat.com/privacy</a></li>
+          <li>RevenueCat（RevenueCat, Inc.）：購入状態の確認・復元と売上の集計。匿名の利用者 ID・購入した商品・購入日時・端末の種類と OS の版数が送られます。Windows 版からは送られません。RevenueCat のプライバシーポリシー：<a href="https://www.revenuecat.com/privacy" rel="noopener">https://www.revenuecat.com/privacy</a></li>
+          <li>Microsoft（Microsoft Store）：Windows 版の配布に Microsoft Store を使います。</li>
         </ul>
         <p>おしらせ枠は、アプリに入れてある画像と文だけを表示し、外部と通信しません。押すと App Store か YouTube を開きます。アプリの利用状況を調べる解析の仕組み、外部の広告ネットワーク、トラッキングは入れていません（RevenueCat による購入・売上の集計だけがあります）。利用規約は Apple 標準の使用許諾契約（EULA）に従います。</p>
         <h3>9. 安全管理</h3>
         <ul>
-          <li>iPhone と Mac のあいだの通信は、ペアリングで共有した鍵による暗号化した接続（TLS）だけを使います。鍵を持たない端末とはつながりません。</li>
-          <li>つなぐための鍵は、iPhone ではキーチェーン、Mac ではアプリの保存領域の中の本人だけが読めるファイルに保存します。</li>
+          <li>iPhone とパソコン（Mac・Windows）のあいだの通信は、ペアリングで共有した鍵による暗号化した接続（TLS）だけを使います。鍵は iPhone ごとに別々です。</li>
+          <li>鍵は、iPhone ではキーチェーンに、Mac ではアプリのサンドボックス内の本人だけが読めるファイルに、Windows ではアプリの保存領域の中に Windows のユーザー保護（DPAPI）で包んで保存します。Mac の一覧ファイルはアプリでは暗号化しておらず、守りは Mac のログインとディスク暗号化（FileVault）に頼ります。</li>
           <li>Mac のアプリは、Apple のサンドボックス（アプリが触れる場所を限る仕組み）の中で動き、受け取ったファイルは選んだフォルダ（最初は「ダウンロード」）にだけ置きます。</li>
           <li>RevenueCat の公開用のキーのほかに、管理用の秘密の鍵はアプリに入れていません。</li>
         </ul>
@@ -91,15 +97,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <p>Last updated: December 6, 2026 (added Hakobune Fleet in section 2, the Mac app's plan display in section 4, and how Send from anywhere carries content in section 6; previously December 2, 2026: added how to request deletion of purchase records and inquiries)</p>
         <h3>1. Scope</h3>
         <p>The app is shown in English when your device language is English, and in Japanese otherwise.</p>
-        <p>This policy applies to "Hakobune", provided by BCNOFNe (operator: aynyan): the iPhone and iPad app, its share extension, Control Center button and Shortcuts action, and the Mac app (menu bar and share extension).</p>
+        <p>This policy applies to "Hakobune", provided by BCNOFNe (operator: aynyan): the iPhone and iPad app, its share extension, Control Center button and Shortcuts action, the Mac app (menu bar and share extension), and the Windows app (free on the Microsoft Store; 64-bit Windows 10 and 11).</p>
         <h3>2. About the app</h3>
-        <p>Hakobune lets you send photos, files, text and copied content (text, URLs and images on the clipboard) between an iPhone and a Mac on the same local network (usually the same Wi‑Fi) when you choose to send them (while the iPhone app is open, it automatically picks up items the Mac has queued for it). You pair them once by scanning a QR code shown on the Mac. The app is free to download with a daily sending limit. "Hakobune Pro" (a one-time in-app purchase) removes the limit and the notice area. "Hakobune Fleet" (an auto-renewing yearly or monthly subscription, or a one-time in-app purchase) includes everything in Pro and lets you register as many computers as you like (the yearly and monthly plans start with a 2-week free trial). With Send from anywhere in Pro and Hakobune Fleet, you can also send over your own Tailscale network that you set up separately (see section 6). No account is required.</p>
+        <p>Hakobune lets you send photos, files, text and copied content (text, URLs and images on the clipboard) between an iPhone and a Mac on the same local network (usually the same Wi‑Fi) when you choose to send them (while the iPhone app is open, it automatically picks up items the Mac has queued for it). You pair them once by scanning a QR code shown on the Mac. The app is free to download with a daily sending limit. "Hakobune Pro" (a one-time in-app purchase) removes the limit and the notice area. "Hakobune Fleet" (an auto-renewing yearly or monthly subscription, or a one-time in-app purchase) includes everything in Pro and lets you register as many computers as you like (the yearly and monthly plans start with a 2-week free trial). With Send from anywhere in Pro and Hakobune Fleet, you can also send over your own Tailscale network that you set up separately (see section 6). You can also send to a Windows PC. The Windows app is free and has no purchase features. Paid plans (Pro and Fleet) can be bought only in Hakobune on iPhone, not in the Windows app. No account is required.</p>
         <h3>3. Information we handle</h3>
         <ul>
           <li><strong>Content you send</strong>: photos, files, text and copied content you choose to send. When you share from Safari, the page's title, URL and visible text. When you share a single PDF, the text inside it.</li>
-          <li><strong>Information kept only on your iPhone</strong>: the paired Mac's name and the pairing key, your daily send count, and your Pro purchase flag (these three in the Keychain); items waiting to be sent; the list of received items (the latest 30; for text, the first 40 characters are shown as its name); and settings.</li>
-          <li><strong>Information kept only on your Mac</strong>: the pairing key (a file in the app's container that only you can read); the "shelf" holding items for your iPhone until they are picked up; names, sizes, times and save locations of files received or handed over; the length of received text; and connection status and error records (not the content of files or text); and your current plan (Free, Pro or Hakobune Fleet).</li>
-          <li><strong>Information sent for purchases</strong>: an anonymous user ID, purchased products, purchase dates, device model and OS version (see 8).</li>
+          <li><strong>Information kept only on your iPhone</strong>: the name and pairing key of each computer (Mac or Windows) you have connected, your daily send count, and your Pro purchase flag (these three in the Keychain); items waiting to be sent; the list of received items (the latest 30; for text, the first 40 characters are shown as its name); and settings.</li>
+          <li><strong>Information kept only on your computer</strong>: a list of the iPhones you have connected. Each entry holds a number for that iPhone (a random value the app creates), the iPhone's name (the name you typed in Hakobune on iPhone; "iPhone" if blank; Hakobune does not read the device name by itself), the key for that iPhone, the time it was connected, and the time of its last communication. The computer also stores the pairing key, the send shelf (Mac only), records of files received and sent, connection records, and the current plan (Mac only), all on the device.</li>
+          <li><strong>Information sent for purchases</strong>: an anonymous user ID, purchased products, purchase dates, device model and OS version (see 8). Only the iPhone and Mac apps send this to RevenueCat. The Windows app has no purchase feature and sends nothing to RevenueCat or any other outside service.</li>
           <li><strong>Inquiries</strong>: the content of your inquiry and the contact details you give us for replying.</li>
         </ul>
         <p>The app does not collect your name, email address, location, Contacts data or your whole photo library (except contact details you give us when you contact us). Information embedded in photos, such as when and where they were taken, is sent unchanged as part of the photo file; the app does not read or use it.</p>
@@ -108,9 +114,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>When you choose Hakobune in the share sheet, or pick files or photos, the app receives only what you chose. On the Mac, the photo picker passes only the photos you select.</li>
           <li>Clipboard: on iPhone, read only when you use the in-app Paste button, the "Send to Mac" Control Center button, the "Send copied item to Mac" Shortcuts action (including from the Action button or Back Tap), or "Paste code" during pairing (iOS may ask you to allow pasting). On Mac, read only when you choose "Send clipboard to iPhone" in the menu. Hakobune never reads the clipboard otherwise.</li>
           <li>Camera: used only to scan the QR code shown on the Mac. Images are not saved.</li>
-          <li>Local network: used to find your Mac on the same network and send items. With Send from anywhere, items are sent to your Mac over your own Tailscale network (see section 6).</li>
+          <li>Local network: used to find your Mac on the same network and send items. With Send from anywhere, items are sent to your Mac over your own Tailscale network (see section 6). The Windows app uses local network discovery (mDNS) to find your iPhone on the same Wi-Fi. Windows may ask you to allow it through the firewall.</li>
           <li>Photos: used only to add photos and videos received from the Mac (add-only access; the library is not read).</li>
-          <li>On iPhone, purchase status and purchases go through the App Store and RevenueCat, and the app also checks your purchase status when it opens. The Mac app does not make purchases: it only reads the App Store purchase records on that Mac (including purchases made on iPhone with the same Apple Account) to show your current plan. The Mac app does not send purchase information to RevenueCat or BCNOFNe ("Restore Purchases" syncs with Apple's App Store).</li>
+          <li>On iPhone, purchase status and purchases go through the App Store and RevenueCat, and the app also checks your purchase status when it opens. The Mac app does not make purchases: it only reads the App Store purchase records on that Mac (including purchases made on iPhone with the same Apple Account) to show your current plan. The Mac app does not send purchase information to RevenueCat or BCNOFNe ("Restore Purchases" syncs with Apple's App Store). The Windows app neither processes purchases nor reads purchase records.</li>
         </ul>
         <h3>5. Purposes</h3>
         <ul>
@@ -127,12 +133,17 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>When you use Send from anywhere (Pro / Hakobune Fleet), content travels between your iPhone and Mac over your own Tailscale network, which you set up separately. Depending on the connection, it may pass through a Tailscale relay, but it stays encrypted by Hakobune and never passes through BCNOFNe servers. Hakobune itself sends no information to Tailscale Inc.</li>
           <li>Information related to connections over your Tailscale network is handled under Tailscale Inc.'s privacy policy. Tailscale privacy policy: <a href="https://tailscale.com/privacy-policy" rel="noopener">https://tailscale.com/privacy-policy</a></li>
           <li>Received files are saved to the folder you choose on the Mac (Downloads by default) or to the Hakobune folder in the iPhone Files app. Photos go to the Photos app and text goes to the clipboard.</li>
+          <li>On Windows, files are saved in a folder you choose on the Windows side (the Downloads folder at first). The iPhone cannot choose this location.</li>
           <li>Items the iPhone could not deliver stay in its queue and are sent the next time you open Hakobune (items that cannot be sent, such as ones that are too large, stop and can be removed from the list).</li>
           <li>Items the Mac sends to your iPhone stay on the Mac's "shelf" for up to 7 days until picked up, then are removed.</li>
           <li>On iPhone, deleting the app removes the queue, the list and settings. The pairing key, daily count and Pro flag are stored in the Keychain and may remain.</li>
-          <li>On Mac, received files stay in the folder you chose (Downloads by default). The pairing key and records may remain in the app's container. You can replace the key with "Reset key" under "Pair with iPhone", and remove the records by deleting that container folder.</li>
+          <li>On Mac, received files stay in the folder you chose (Downloads by default). The pairing key and records may remain in the app's container. The list of connected iPhones is stored in the same place. You can replace the key with "Reset key" under "Pair with iPhone", and remove the records by deleting that container folder.</li>
+          <li>On Windows, the list of connected iPhones, keys, settings and records are stored in the app's own storage area (LocalState for the Microsoft Store version). Uninstalling the app makes Windows remove all of these together. Files you received stay in the folder you chose.</li>
+          <li>When you remove an iPhone in Hakobune on your computer, its row is deleted from the list. On Mac, the QR key is also regenerated and items waiting on the shelf for that iPhone are deleted.</li>
           <li>BCNOFNe does not hold the data on your devices or the content you send. Purchase records are kept by RevenueCat. If you would like your purchase records or inquiries deleted, please contact us with your inquiry number (use "Copy inquiry number" on the Hakobune Pro screen); we will also delete the records held by RevenueCat.</li>
           <li>For purchase-related communication, your IP address reaches the destination server as part of how networks work.</li>
+          <li>The Windows app sends nothing outside for analytics, crash reports or update checks. It communicates only through discovery on your local network and encrypted transfers with your own iPhone. If you use 'Send from anywhere', the existing description applies (via Tailscale; BCNOFNe servers are not involved).</li>
+          <li>You get the Windows app from the Microsoft Store. Information Microsoft handles in providing the Store is governed by Microsoft's privacy statement. BCNOFNe does not receive information about Store purchasers or users.</li>
         </ul>
         <h3>7. Sharing with third parties</h3>
         <p>We do not share information with third parties except:</p>
@@ -143,13 +154,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <h3>8. External services</h3>
         <ul>
           <li>Apple (App Store in-app purchases): purchases and payment. Payment details are handled by Apple and are not passed to BCNOFNe.</li>
-          <li>RevenueCat (RevenueCat, Inc.): checking and restoring purchases and totaling sales. An anonymous user ID, purchased products, purchase dates, device model and OS version are sent. RevenueCat privacy policy: <a href="https://www.revenuecat.com/privacy" rel="noopener">https://www.revenuecat.com/privacy</a></li>
+          <li>RevenueCat (RevenueCat, Inc.): checking and restoring purchases and totaling sales. An anonymous user ID, purchased products, purchase dates, device model and OS version are sent. Nothing is sent from the Windows app. RevenueCat privacy policy: <a href="https://www.revenuecat.com/privacy" rel="noopener">https://www.revenuecat.com/privacy</a></li>
+          <li>Microsoft (Microsoft Store): We distribute the Windows app through the Microsoft Store.</li>
         </ul>
         <p>The notice area shows only images and text bundled in the app and does not communicate externally. Tapping it opens the App Store or YouTube. The app contains no usage analytics, ad networks or tracking (only purchase and sales totals through RevenueCat). The terms of use follow Apple's standard End User License Agreement (EULA).</p>
         <h3>9. Security</h3>
         <ul>
-          <li>The iPhone and Mac communicate only over an encrypted connection (TLS) using a key shared at pairing. Devices without the key cannot connect.</li>
-          <li>The pairing key is stored in the Keychain on iPhone, and in a file in the app's container that only you can read on Mac.</li>
+          <li>Communication between your iPhone and your computers (Mac or Windows) uses only encrypted connections (TLS) with keys shared at pairing. Each iPhone has its own key.</li>
+          <li>Keys are stored in the Keychain on iPhone; in a file readable only by you inside the app sandbox on Mac; and on Windows inside the app's storage area, wrapped with Windows user protection (DPAPI). The list file on Mac is not encrypted by the app and relies on your Mac login and disk encryption (FileVault).</li>
           <li>The Mac app runs inside Apple's App Sandbox and saves received files only to the folder you choose (Downloads by default).</li>
           <li>Apart from RevenueCat's public key, no administrative secret keys are embedded in the app.</li>
         </ul>
