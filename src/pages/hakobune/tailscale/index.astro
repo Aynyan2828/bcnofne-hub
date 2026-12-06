@@ -40,11 +40,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <ol>
         <li>iPhone と Windows のパソコンに Tailscale のアプリを入れます（iPhone は App Store から、Windows は Tailscale の公式サイトから）。</li>
         <li>両方で同じアカウントにサインインして、Tailscale をオンにします。</li>
-        <li>Windows で、タスクバーの右下にある Hakobune の帆船のマークを押し、「そのほか」→「外からの道を iPhone に渡す（QR）…」を選びます。帆船が見えない時は、右下の「^」を押すと出てきます。</li>
+        <li>Windows で、タスクバーの右下にある Hakobune の帆船のマークを押し、「そのほか」→「外からの道を iPhone に渡す（QR）…」を選びます。帆船が見えない時は、右下の「^」を押すと出てきます。「外からの道を iPhone に渡す（QR）…」が灰色で押せない時は、Windows の Tailscale がオンになっているか確かめてください。</li>
         <li>iPhone の Hakobune の「外から送る」カードで「道の QR を読む」を押して、パソコンの QR を読みます。</li>
         <li>iPhone の Wi-Fi を切って「試しに 1 行送る」を押します。「外から（Tailscale の道で）届いたよ」と出たら準備完了です。</li>
       </ol>
-      <p>Microsoft Store から入れた Hakobune は、受け取りに要る Windows のファイアウォールの許可（Hakobune だけ）を入れる時に自分で済ませます。ご自身で設定を足す必要はありません。{/* 要確認：MSIX 版で Tailscale から受け取れるかの実機試験の後に確定（2026-12-06 時点で未試験） */}</p>
+      <p>Microsoft Store から入れた Hakobune は、受け取りに要る Windows のファイアウォールの許可（Hakobune だけ）を、入れる時に自動で作ります。つながらない時は、お使いのセキュリティソフトの設定も見てください。{/* 要確認：MSIX 版で Tailscale から受け取れるかの実機試験の後に確定（2026-12-06 時点で未試験） */}</p>
       <p>QR が読めない時は、iPhone の「手で入れる」に、Windows の Tailscale アプリに表示されているこのパソコンの名前（〜.ts.net）を入れてください。</p>
         </section>
       </div>
@@ -54,7 +54,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <li>iPhone とパソコンの両方で Tailscale がオンになっているか</li>
         <li>パソコンがスリープしていないか（スリープ中は届きません。iPhone の送り待ちに残り、次に Hakobune を開いた時に送ります）</li>
         <li>ほかの VPN を同時に使っていないか（ぶつかることがあります）</li>
-        <li>Mac の Hakobune の窓に「Tailscale が見つからんよ」と出ていないか</li>
+        <li>Mac では、Hakobune の窓に「Tailscale が見つからんよ」と出ていないか。Windows では、「外からの道を iPhone に渡す（QR）…」が灰色になっていないか</li>
       </ul>
       <p>大きいファイルの速さは、お使いの回線（特にモバイル回線の上り）によって変わります。</p>
 
@@ -91,11 +91,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <ol>
           <li>Install the Tailscale app on your iPhone and your Windows PC (from the App Store on iPhone, and from Tailscale's official website on Windows).</li>
           <li>Sign in to the same account on both and turn Tailscale on.</li>
-          <li>On your PC, click the Hakobune sailboat icon at the bottom right of the taskbar, then choose "More" → "Give Remote Route to iPhone (QR)…". If you don't see the sailboat, click "^" at the bottom right to show hidden icons.</li>
+          <li>On your PC, click the Hakobune sailboat icon at the bottom right of the taskbar, then choose "More" → "Give Remote Route to iPhone (QR)…". If you don't see the sailboat, click "^" at the bottom right to show hidden icons. If "Give Remote Route to iPhone (QR)…" is grayed out, check that Tailscale is turned on on your PC.</li>
           <li>On your iPhone, in the Send from anywhere card in Hakobune, tap "Scan Route QR Code" and scan the code on your PC.</li>
           <li>Turn off Wi-Fi on your iPhone and tap "Send a Test Line". When it says it arrived over Tailscale, you are ready.</li>
         </ol>
-        <p>When installed from the Microsoft Store, Hakobune sets up the Windows Firewall permission it needs to receive (for Hakobune only) during installation. You don't need to add any settings yourself.</p>
+        <p>When installed from the Microsoft Store, Hakobune creates the Windows Firewall permission it needs to receive (for Hakobune only) automatically during installation. If it still cannot connect, also check the settings of your security software.{/* 要確認：MSIX 版で Tailscale から受け取れるかの実機試験の後に確定（2026-12-06 時点で未試験） */}</p>
         <p>If you cannot scan the QR code, tap "Enter Manually" on your iPhone and type your PC's name (ending in .ts.net) as shown in the Tailscale app on your PC.</p>
         </section>
       </div>
@@ -105,7 +105,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>Check that Tailscale is on, on both your iPhone and your computer.</li>
           <li>Check that your computer is awake. Items wait in your iPhone's Outbox and are sent the next time you open Hakobune.</li>
           <li>Another VPN running at the same time can conflict.</li>
-          <li>Check that the Hakobune window on your Mac does not say "Tailscale not found."</li>
+          <li>On Mac, check that the Hakobune window does not say "Tailscale not found." On Windows, check that "Give Remote Route to iPhone (QR)…" is not grayed out.</li>
         </ul>
         <p>Speed for large files depends on your connection, especially mobile upload speed.</p>
 
