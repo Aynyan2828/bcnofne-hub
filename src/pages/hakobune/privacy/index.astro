@@ -10,7 +10,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <span class="eyebrow">Privacy</span>
         <h2>Hakobune プライバシーポリシー</h2>
       </div>
-      <p>最終更新：2026-12-06（Windows 版を追記・Mac の鍵をキーチェーンに保存する形に更新。同日：2. に Hakobune Fleet、4. に Mac のプラン表示、6. に「外から送る」の運び方を追記。旧：2026-12-02 購入記録・問い合わせの削除の頼み方を追記）<br /><a href="#en">English version below</a></p>
+      <p>最終更新：2026-12-06（Windows 版を追記・Mac の鍵をキーチェーンに保存する形に更新。同日：2. に Hakobune Fleet、4. に Mac のプラン表示、6. に「外から送る」の運び方、3.・8. に RevenueCat へ送るのは iPhone のアプリだけであることを追記。旧：2026-12-02 購入記録・問い合わせの削除の頼み方を追記）<br /><a href="#en">English version below</a></p>
         <h3>1. 本ポリシーの対象</h3>
         <p>このポリシーは、BCNOFNe（運営者：aynyan）が提供するアプリ「Hakobune」に適用されます。対象は、iPhone・iPad 向けのアプリと、その共有メニュー・コントロールセンターのボタン・ショートカット、Mac 向けのアプリ（メニューバーと共有メニュー）、および Windows 版（Microsoft Store で無料配布。Windows 10・11 の 64 ビット）です。</p>
         <h3>2. 本アプリの概要</h3>
@@ -20,7 +20,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li><strong>送り合う中身</strong>：ご自身が選んで送った写真・ファイル・文・コピーしたもの。Safari から共有した時は、そのページの題名・URL・表示されている本文の文字。PDF を 1 つ共有した時は、その中の文字。</li>
           <li><strong>iPhone の中だけにある情報</strong>：つないだパソコン（Mac・Windows）の名前とつなぐための鍵、その日に送った回数の控え、Pro の購入状態の印（ここまでキーチェーンに保存）、送り待ちの物、届いた物の一覧（直近 30 件。文は先頭 40 字を名前として表示）、設定（受け取る写真の形など）。</li>
           <li><strong>パソコンの中だけにある情報</strong>：つないだ iPhone の一覧。一覧には、iPhone ごとの番号（アプリが作る乱数）、iPhone の名前（利用者が iPhone の Hakobune に自分で入れた名前。空なら「iPhone」）、つないだ日時、最後に通信した日時が入ります。端末名を自動で読み取ることはありません。その iPhone 用の鍵は、Mac ではキーチェーンに、Windows では一覧と同じ保存領域に保存します。あわせて、つなぐための鍵（Mac ではキーチェーン）、送り棚（Mac のみ）、受け取った・渡したファイルの記録、接続状態の記録、今のプラン（Mac のみ）を端末の中に保存します。</li>
-          <li><strong>課金のために外部へ送る情報</strong>：匿名の利用者 ID、購入した商品、購入日時、端末の種類と OS の版数（8. を参照）。これは iPhone と Mac のアプリだけが RevenueCat に送ります。Windows 版は購入の機能を持たず、RevenueCat を含め外部へ何も送りません。</li>
+          <li><strong>課金のために外部へ送る情報</strong>：匿名の利用者 ID、購入した商品、購入日時、端末の種類と OS の版数（8. を参照）。これは iPhone のアプリだけが RevenueCat に送ります。Mac のアプリは Apple から購入記録を直接読み、RevenueCat には送りません。Windows 版は購入の機能を持たず、RevenueCat を含め外部へ何も送りません。</li>
           <li><strong>お問い合わせの情報</strong>：お問い合わせいただいた時の内容と、返信のための連絡先。</li>
         </ul>
         <p>アプリが、氏名・メールアドレス・位置情報・連絡先アプリのデータ・写真ライブラリ全体などを取得することはありません（お問い合わせの際にいただく連絡先を除きます）。写真に含まれる撮影日時・撮影場所などの情報は、写真ファイルの一部として元のまま送ります。アプリがその内容を読み取って利用することはありません。</p>
@@ -39,7 +39,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>届いた文や画像を Mac（または iPhone）のクリップボードに入れ、そのまま貼れるようにするため。Mac では、ペアリングのコードをご自身の操作でクリップボードに写すこともできます（「コードを写す」）。</li>
           <li>1 日の回数を数えるため。</li>
           <li>届いたことや送れなかった理由を画面・通知でお知らせするため（Mac は届いたファイルの名前を通知に表示します）。</li>
-          <li>購入状態の確認と復元、売上の集計のため（RevenueCat）。</li>
+          <li>購入状態の確認と復元、売上の集計のため（iPhone のアプリと RevenueCat）。</li>
           <li>お問い合わせに回答するため。</li>
         </ul>
         <h3>6. 保存場所と外部送信</h3>
@@ -69,16 +69,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <h3>8. 外部サービス</h3>
         <ul>
           <li>Apple（App Store のアプリ内課金）：購入・支払い。支払い情報は Apple が処理し、BCNOFNe には渡りません。</li>
-          <li>RevenueCat（RevenueCat, Inc.）：購入状態の確認・復元と売上の集計。匿名の利用者 ID・購入した商品・購入日時・端末の種類と OS の版数が送られます。Windows 版からは送られません。RevenueCat のプライバシーポリシー：<a href="https://www.revenuecat.com/privacy" rel="noopener">https://www.revenuecat.com/privacy</a></li>
+          <li>RevenueCat（RevenueCat, Inc.）：購入状態の確認・復元と売上の集計。匿名の利用者 ID・購入した商品・購入日時・端末の種類と OS の版数が送られます。RevenueCat へ送るのは iPhone のアプリだけです（Mac・Windows 版からは送られません）。RevenueCat のプライバシーポリシー：<a href="https://www.revenuecat.com/privacy" rel="noopener">https://www.revenuecat.com/privacy</a></li>
           <li>Microsoft（Microsoft Store）：Windows 版の配布に Microsoft Store を使います。</li>
         </ul>
-        <p>おしらせ枠は、アプリに入れてある画像と文だけを表示し、外部と通信しません。押すと App Store か YouTube を開きます。アプリの利用状況を調べる解析の仕組み、外部の広告ネットワーク、トラッキングは入れていません（RevenueCat による購入・売上の集計だけがあります）。利用規約は Apple 標準の使用許諾契約（EULA）に従います。</p>
+        <p>おしらせ枠は、アプリに入れてある画像と文だけを表示し、外部と通信しません。押すと App Store か YouTube を開きます。アプリの利用状況を調べる解析の仕組み、外部の広告ネットワーク、トラッキングは入れていません（iPhone のアプリの RevenueCat による購入・売上の集計だけがあります）。利用規約は Apple 標準の使用許諾契約（EULA）に従います。</p>
         <h3>9. 安全管理</h3>
         <ul>
           <li>iPhone とパソコン（Mac・Windows）のあいだの通信は、ペアリングで共有した鍵による暗号化した接続（TLS）だけを使います。鍵は iPhone ごとに別々です。</li>
           <li>鍵は、iPhone ではキーチェーンに、Mac でもキーチェーン（その Mac だけ。iCloud には同期しません）に、Windows ではアプリの保存領域の中に Windows のユーザー保護（DPAPI）で包んで保存します。Mac の一覧ファイル（iPhone の番号・名前・日時）と設定ファイル（つなぐ時に使う名前だけ）には、ふだん鍵を入れません。これらのファイルはアプリでは暗号化しておらず、守りは Mac のログインとディスク暗号化（FileVault）に頼ります。iPhone ごとの鍵をキーチェーンに書けない時だけ、その鍵を一時的に一覧ファイルに残し、書けたらキーチェーンへ移してファイルから消します。ファイルにある間の鍵はアプリでは暗号化しておらず、守りは Mac のログインとディスク暗号化（FileVault）に頼ります。キーチェーンに書けない状態が続く間も、その鍵はファイルに残り、送り合いはそのまま使えます。QR の鍵は、キーチェーンに書けない時はファイルに置かず、その起動の間だけアプリの中に持ちます。</li>
           <li>Mac のアプリは、Apple のサンドボックス（アプリが触れる場所を限る仕組み）の中で動き、受け取ったファイルは選んだフォルダ（最初は「ダウンロード」）にだけ置きます。</li>
-          <li>RevenueCat の公開用のキーのほかに、管理用の秘密の鍵はアプリに入れていません。</li>
+          <li>管理用の秘密の鍵はアプリに入れていません（iPhone のアプリに入っているのは RevenueCat の公開用のキーだけです）。</li>
         </ul>
         <h3>10. 未成年者の利用</h3>
         <p>未成年の方がアプリ内課金を行う場合は、保護者の方の同意のうえでご利用ください。購入の制限は、iPhone の「スクリーンタイム」や「ファミリー共有」の「承認と購入のリクエスト」で設定できます。</p>
@@ -94,7 +94,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <span class="eyebrow">Privacy</span>
           <h2>Hakobune Privacy Policy</h2>
         </div>
-        <p>Last updated: December 6, 2026 (added the Windows app and updated Mac key storage to the Keychain; also on this date: added Hakobune Fleet in section 2, the Mac app's plan display in section 4, and how Send from anywhere carries content in section 6; previously December 2, 2026: added how to request deletion of purchase records and inquiries)</p>
+        <p>Last updated: December 6, 2026 (added the Windows app and updated Mac key storage to the Keychain; also on this date: added Hakobune Fleet in section 2, the Mac app's plan display in section 4, and how Send from anywhere carries content in section 6, and in sections 3 and 8 that only the iPhone app sends to RevenueCat; previously December 2, 2026: added how to request deletion of purchase records and inquiries)</p>
         <h3>1. Scope</h3>
         <p>The app is shown in English when your device language is English, and in Japanese otherwise.</p>
         <p>This policy applies to "Hakobune", provided by BCNOFNe (operator: aynyan): the iPhone and iPad app, its share extension, Control Center button and Shortcuts action, the Mac app (menu bar and share extension), and the Windows app (free on the Microsoft Store; 64-bit Windows 10 and 11).</p>
@@ -105,7 +105,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li><strong>Content you send</strong>: photos, files, text and copied content you choose to send. When you share from Safari, the page's title, URL and visible text. When you share a single PDF, the text inside it.</li>
           <li><strong>Information kept only on your iPhone</strong>: the name and pairing key of each computer (Mac or Windows) you have connected, your daily send count, and your Pro purchase flag (these three in the Keychain); items waiting to be sent; the list of received items (the latest 30; for text, the first 40 characters are shown as its name); and settings.</li>
           <li><strong>Information kept only on your computer</strong>: a list of the iPhones you have connected. Each entry holds a number for that iPhone (a random value the app creates), the iPhone's name (the name you typed in Hakobune on iPhone; "iPhone" if blank; Hakobune does not read the device name by itself), the time it was connected, and the time of its last communication. The key for that iPhone is stored in the Keychain on Mac, and in the same storage area as the list on Windows. The computer also stores the pairing key (in the Keychain on Mac), the send shelf (Mac only), records of files received and sent, connection records, and the current plan (Mac only), all on the device.</li>
-          <li><strong>Information sent for purchases</strong>: an anonymous user ID, purchased products, purchase dates, device model and OS version (see 8). Only the iPhone and Mac apps send this to RevenueCat. The Windows app has no purchase feature and sends nothing to RevenueCat or any other outside service.</li>
+          <li><strong>Information sent for purchases</strong>: an anonymous user ID, purchased products, purchase dates, device model and OS version (see 8). Only the iPhone app sends this to RevenueCat. The Mac app reads purchase records directly from Apple and does not send them to RevenueCat. The Windows app has no purchase feature and sends nothing to RevenueCat or any other outside service.</li>
           <li><strong>Inquiries</strong>: the content of your inquiry and the contact details you give us for replying.</li>
         </ul>
         <p>The app does not collect your name, email address, location, Contacts data or your whole photo library (except contact details you give us when you contact us). Information embedded in photos, such as when and where they were taken, is sent unchanged as part of the photo file; the app does not read or use it.</p>
@@ -124,7 +124,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>To put received text or images on the clipboard so you can paste them right away. On Mac, you can also copy the pairing code to the clipboard yourself ("Copy code").</li>
           <li>To count your daily sends.</li>
           <li>To show on screen or in notifications that items arrived or why they could not be sent (the Mac shows received file names in notifications).</li>
-          <li>To check and restore purchases and to total sales (RevenueCat).</li>
+          <li>To check and restore purchases and to total sales (the iPhone app and RevenueCat).</li>
           <li>To answer inquiries.</li>
         </ul>
         <h3>6. Storage and transmission</h3>
@@ -154,16 +154,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <h3>8. External services</h3>
         <ul>
           <li>Apple (App Store in-app purchases): purchases and payment. Payment details are handled by Apple and are not passed to BCNOFNe.</li>
-          <li>RevenueCat (RevenueCat, Inc.): checking and restoring purchases and totaling sales. An anonymous user ID, purchased products, purchase dates, device model and OS version are sent. Nothing is sent from the Windows app. RevenueCat privacy policy: <a href="https://www.revenuecat.com/privacy" rel="noopener">https://www.revenuecat.com/privacy</a></li>
+          <li>RevenueCat (RevenueCat, Inc.): checking and restoring purchases and totaling sales. An anonymous user ID, purchased products, purchase dates, device model and OS version are sent. Only the iPhone app sends to RevenueCat (nothing is sent from the Mac or Windows apps). RevenueCat privacy policy: <a href="https://www.revenuecat.com/privacy" rel="noopener">https://www.revenuecat.com/privacy</a></li>
           <li>Microsoft (Microsoft Store): We distribute the Windows app through the Microsoft Store.</li>
         </ul>
-        <p>The notice area shows only images and text bundled in the app and does not communicate externally. Tapping it opens the App Store or YouTube. The app contains no usage analytics, ad networks or tracking (only purchase and sales totals through RevenueCat). The terms of use follow Apple's standard End User License Agreement (EULA).</p>
+        <p>The notice area shows only images and text bundled in the app and does not communicate externally. Tapping it opens the App Store or YouTube. The app contains no usage analytics, ad networks or tracking (only purchase and sales totals through RevenueCat in the iPhone app). The terms of use follow Apple's standard End User License Agreement (EULA).</p>
         <h3>9. Security</h3>
         <ul>
           <li>Communication between your iPhone and your computers (Mac or Windows) uses only encrypted connections (TLS) with keys shared at pairing. Each iPhone has its own key.</li>
           <li>Keys are stored in the Keychain on iPhone; in the Keychain on Mac too (on that Mac only, not synced to iCloud); and on Windows inside the app's storage area, wrapped with Windows user protection (DPAPI). Normally, the list file on Mac (each iPhone's number, name and dates) and the settings file (only the name used for connecting) hold no keys. These files are not encrypted by the app and rely on your Mac login and disk encryption (FileVault). Only when a per-iPhone key cannot be written to the Keychain is it kept temporarily in the list file; once it can be written, it is moved to the Keychain and deleted from the file. While a key is in the file, it is not encrypted by the app and relies on your Mac login and disk encryption (FileVault). If the Keychain stays unwritable, that key stays in the file and sending keeps working. If the QR key cannot be written to the Keychain, it is not saved to a file; the app keeps it only while it is running.</li>
           <li>The Mac app runs inside Apple's App Sandbox and saves received files only to the folder you choose (Downloads by default).</li>
-          <li>Apart from RevenueCat's public key, no administrative secret keys are embedded in the app.</li>
+          <li>No administrative secret keys are embedded in the apps (the iPhone app contains only RevenueCat's public key).</li>
         </ul>
         <h3>10. Use by minors</h3>
         <p>Minors should get a parent's or guardian's consent before making in-app purchases. Purchases can be restricted with Screen Time or Ask to Buy in Family Sharing.</p>
