@@ -76,7 +76,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <h3>9. 安全管理</h3>
         <ul>
           <li>iPhone とパソコン（Mac・Windows）のあいだの通信は、ペアリングで共有した鍵による暗号化した接続（TLS）だけを使います。鍵は iPhone ごとに別々です。</li>
-          <li>鍵は、iPhone ではキーチェーンに、Mac でもキーチェーン（その Mac だけ。iCloud には同期しません）に、Windows ではアプリの保存領域の中に Windows のユーザー保護（DPAPI）で包んで保存します。Mac の一覧ファイル（iPhone の番号・名前・日時）と設定ファイルには鍵を入れません。これらのファイルはアプリでは暗号化しておらず、守りは Mac のログインとディスク暗号化（FileVault）に頼ります。キーチェーンに書き込めない時に限り、鍵を失わないよう一覧ファイルに一時的に残し、書き込めるようになった時にキーチェーンへ移します。</li>
+          <li>鍵は、iPhone ではキーチェーンに、Mac でもキーチェーン（その Mac だけ。iCloud には同期しません）に、Windows ではアプリの保存領域の中に Windows のユーザー保護（DPAPI）で包んで保存します。Mac の一覧ファイル（iPhone の番号・名前・日時）と設定ファイルには鍵を入れません。これらのファイルはアプリでは暗号化しておらず、守りは Mac のログインとディスク暗号化（FileVault）に頼ります。キーチェーンに書けない時だけ、鍵を一時的に一覧ファイルに残し、書けたらキーチェーンへ移してファイルから消します。ファイルにある間の鍵はアプリでは暗号化しておらず、守りは Mac のログインとディスク暗号化（FileVault）に頼ります。キーチェーンに書けない状態が続く間も、鍵はファイルに残り、送り合いはそのまま使えます。</li>
           <li>Mac のアプリは、Apple のサンドボックス（アプリが触れる場所を限る仕組み）の中で動き、受け取ったファイルは選んだフォルダ（最初は「ダウンロード」）にだけ置きます。</li>
           <li>RevenueCat の公開用のキーのほかに、管理用の秘密の鍵はアプリに入れていません。</li>
         </ul>
@@ -161,7 +161,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <h3>9. Security</h3>
         <ul>
           <li>Communication between your iPhone and your computers (Mac or Windows) uses only encrypted connections (TLS) with keys shared at pairing. Each iPhone has its own key.</li>
-          <li>Keys are stored in the Keychain on iPhone; in the Keychain on Mac too (on that Mac only, not synced to iCloud); and on Windows inside the app's storage area, wrapped with Windows user protection (DPAPI). The list file on Mac (each iPhone's number, name and dates) and the settings file hold no keys. These files are not encrypted by the app and rely on your Mac login and disk encryption (FileVault). Only when a key cannot be written to the Keychain is it kept temporarily in the list file so it is not lost, and it is moved to the Keychain once it can be written.</li>
+          <li>Keys are stored in the Keychain on iPhone; in the Keychain on Mac too (on that Mac only, not synced to iCloud); and on Windows inside the app's storage area, wrapped with Windows user protection (DPAPI). The list file on Mac (each iPhone's number, name and dates) and the settings file hold no keys. These files are not encrypted by the app and rely on your Mac login and disk encryption (FileVault). Only when a key cannot be written to the Keychain is it kept temporarily in the list file; once it can be written, it is moved to the Keychain and deleted from the file. While a key is in the file, it is not encrypted by the app and relies on your Mac login and disk encryption (FileVault). If the Keychain stays unwritable, the key stays in the file and sending keeps working.</li>
           <li>The Mac app runs inside Apple's App Sandbox and saves received files only to the folder you choose (Downloads by default).</li>
           <li>Apart from RevenueCat's public key, no administrative secret keys are embedded in the app.</li>
         </ul>
