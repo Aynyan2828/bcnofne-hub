@@ -47,11 +47,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>送り合う中身は、iPhone と Mac のあいだだけを、暗号化した接続で運びます。同じローカルネットワークの中では直接運び、BCNOFNe のサーバーは通りません。</li>
           <li>「外から送る」（Pro・Hakobune Fleet）を使う時は、ご自身で設定した Tailscale のネットワークを通って iPhone と Mac のあいだを運びます。つながり方によっては Tailscale の中継を通ることがありますが、中身は Hakobune の暗号化のままで、BCNOFNe のサーバーは通りません。Hakobune から Tailscale Inc. に送る情報はありません。</li>
           <li>Tailscale のネットワークの接続にかかわる情報は、Tailscale Inc. のプライバシーポリシーに従って扱われます。Tailscale のプライバシーポリシー：<a href="https://tailscale.com/privacy-policy" rel="noopener">https://tailscale.com/privacy-policy</a></li>
-          <li>届いたファイルは Mac の「ダウンロード」フォルダ、または iPhone の「ファイル」アプリ（Hakobune のフォルダ）に置きます。写真は写真アプリに、文はクリップボードに入れます。</li>
+          <li>届いたファイルは Mac で選んだフォルダ（最初は「ダウンロード」）、または iPhone の「ファイル」アプリ（Hakobune のフォルダ）に置きます。写真は写真アプリに、文はクリップボードに入れます。</li>
           <li>iPhone から届かなかった物は、iPhone の中の送り待ちに残し、次に Hakobune を開いた時に送ります（大きすぎるなど送れない物は止まり、一覧から消せます）。</li>
           <li>Mac から iPhone へ送る物は、受け取られるまで Mac の中の「送り棚」に最長 7 日置き、受け取られたら消します。</li>
           <li>iPhone では、アプリを削除すると送り待ち・一覧・設定が消えます。つなぐための鍵・回数の控え・Pro の印はキーチェーンに保存するため、残ることがあります。</li>
-          <li>Mac では、受け取ったファイルは「ダウンロード」に残ります。鍵と記録はアプリの保存領域に残ることがあります。鍵は「iPhone とつなぐ」の「鍵を作り直す」で新しくでき、記録はその保存領域のフォルダを消すことで取り除けます。</li>
+          <li>Mac では、受け取ったファイルは選んだフォルダ（最初は「ダウンロード」）に残ります。鍵と記録はアプリの保存領域に残ることがあります。鍵は「iPhone とつなぐ」の「鍵を作り直す」で新しくでき、記録はその保存領域のフォルダを消すことで取り除けます。</li>
           <li>端末の中の物と送り合う中身を BCNOFNe は持っていません。購入に関する記録は RevenueCat が保持します。購入の記録やお問い合わせの削除を希望する時は、問い合わせ用の番号（Hakobune Pro の画面の「問い合わせ用の番号を写す」）を添えてお問い合わせください（RevenueCat 側の記録もあわせて消します）。</li>
           <li>課金の通信では、通信の仕組み上、接続先のサーバーにお使いの IP アドレスが届きます。</li>
         </ul>
@@ -71,7 +71,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <ul>
           <li>iPhone と Mac のあいだの通信は、ペアリングで共有した鍵による暗号化した接続（TLS）だけを使います。鍵を持たない端末とはつながりません。</li>
           <li>つなぐための鍵は、iPhone ではキーチェーン、Mac ではアプリの保存領域の中の本人だけが読めるファイルに保存します。</li>
-          <li>Mac のアプリは、Apple のサンドボックス（アプリが触れる場所を限る仕組み）の中で動き、受け取ったファイルは「ダウンロード」フォルダにだけ置きます。</li>
+          <li>Mac のアプリは、Apple のサンドボックス（アプリが触れる場所を限る仕組み）の中で動き、受け取ったファイルは選んだフォルダ（最初は「ダウンロード」）にだけ置きます。</li>
           <li>RevenueCat の公開用のキーのほかに、管理用の秘密の鍵はアプリに入れていません。</li>
         </ul>
         <h3>10. 未成年者の利用</h3>
@@ -126,11 +126,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>Content travels only between your iPhone and Mac over an encrypted connection. On your local network it travels directly and never passes through BCNOFNe servers.</li>
           <li>When you use Send from anywhere (Pro / Hakobune Fleet), content travels between your iPhone and Mac over your own Tailscale network, which you set up separately. Depending on the connection, it may pass through a Tailscale relay, but it stays encrypted by Hakobune and never passes through BCNOFNe servers. Hakobune itself sends no information to Tailscale Inc.</li>
           <li>Information related to connections over your Tailscale network is handled under Tailscale Inc.'s privacy policy. Tailscale privacy policy: <a href="https://tailscale.com/privacy-policy" rel="noopener">https://tailscale.com/privacy-policy</a></li>
-          <li>Received files are saved to the Mac's Downloads folder or to the Hakobune folder in the iPhone Files app. Photos go to the Photos app and text goes to the clipboard.</li>
+          <li>Received files are saved to the folder you choose on the Mac (Downloads by default) or to the Hakobune folder in the iPhone Files app. Photos go to the Photos app and text goes to the clipboard.</li>
           <li>Items the iPhone could not deliver stay in its queue and are sent the next time you open Hakobune (items that cannot be sent, such as ones that are too large, stop and can be removed from the list).</li>
           <li>Items the Mac sends to your iPhone stay on the Mac's "shelf" for up to 7 days until picked up, then are removed.</li>
           <li>On iPhone, deleting the app removes the queue, the list and settings. The pairing key, daily count and Pro flag are stored in the Keychain and may remain.</li>
-          <li>On Mac, received files stay in Downloads. The pairing key and records may remain in the app's container. You can replace the key with "Reset key" under "Pair with iPhone", and remove the records by deleting that container folder.</li>
+          <li>On Mac, received files stay in the folder you chose (Downloads by default). The pairing key and records may remain in the app's container. You can replace the key with "Reset key" under "Pair with iPhone", and remove the records by deleting that container folder.</li>
           <li>BCNOFNe does not hold the data on your devices or the content you send. Purchase records are kept by RevenueCat. If you would like your purchase records or inquiries deleted, please contact us with your inquiry number (use "Copy inquiry number" on the Hakobune Pro screen); we will also delete the records held by RevenueCat.</li>
           <li>For purchase-related communication, your IP address reaches the destination server as part of how networks work.</li>
         </ul>
@@ -150,7 +150,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <ul>
           <li>The iPhone and Mac communicate only over an encrypted connection (TLS) using a key shared at pairing. Devices without the key cannot connect.</li>
           <li>The pairing key is stored in the Keychain on iPhone, and in a file in the app's container that only you can read on Mac.</li>
-          <li>The Mac app runs inside Apple's App Sandbox and saves received files only to the Downloads folder.</li>
+          <li>The Mac app runs inside Apple's App Sandbox and saves received files only to the folder you choose (Downloads by default).</li>
           <li>Apart from RevenueCat's public key, no administrative secret keys are embedded in the app.</li>
         </ul>
         <h3>10. Use by minors</h3>
