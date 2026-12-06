@@ -29,7 +29,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>共有メニューで Hakobune を選んだ時、またはファイル・写真を選んだ時に、ご自身が選んだものだけを受け取ります。Mac の写真の選択画面では、ご自身が選んだ写真だけが渡ります。</li>
           <li>クリップボード：iPhone では、本体の「ペースト」ボタン、コントロールセンターの「Mac へ送る」、ショートカット（アクションボタン・背面タップなどから呼ぶ「コピーした物を Mac へ送る」）、ペアリングの「コードを貼る」を使った時だけ読みます（iPhone の設定によっては「ペーストを許可」の確認が出ます）。Mac では、メニューの「クリップを iPhone へ」を押した時だけ読みます。これらを使っていない時に読むことはありません。</li>
           <li>カメラ：Mac に出る QR コードを読む時だけ使います。映像は保存しません。</li>
-          <li>ローカルネットワーク：同じネットワークの Mac を見つけて送るために使います。「外から送る」では、ご自身で設定した Tailscale のネットワークを通して Mac に送ります（6. 参照）。Windows 版は、同じ Wi-Fi 内の iPhone を見つけるために、ローカルネットワークの探索（mDNS）を使います。ファイアウォールの許可を求めることがあります。</li>
+          <li>ローカルネットワーク：同じネットワークの Mac を見つけて送るために使います。「外から送る」では、ご自身で設定した Tailscale のネットワークを通して Mac に送ります（6. 参照）。Windows 版は、同じ Wi-Fi 内の iPhone から見つけてもらうために、ローカルネットワークの探索（mDNS）を使います。ファイアウォールの許可を求めることがあります。</li>
           <li>写真：Mac から届いた写真・動画を写真アプリに追加する時だけ使います（追加の許可だけを使い、写真ライブラリは読みません）。</li>
           <li>購入状態の確認と購入の手続き（iPhone では App Store と RevenueCat を通します。アプリを開いた時にも購入状態を確認します）。Mac のアプリは、購入の手続きを行わず、その Mac の App Store の購入記録（同じ Apple アカウントで iPhone で購入したものを含みます）を読んで、今のプランを表示するだけです。Mac から RevenueCat や BCNOFNe へ購入の情報を送ることはありません（「購入を復元」を押した時は、Apple の App Store と記録を合わせます）。Windows 版は購入の手続きも購入記録の読み取りも行いません。</li>
         </ul>
@@ -54,10 +54,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>iPhone では、アプリを削除すると送り待ち・一覧・設定が消えます。つなぐための鍵・回数の控え・Pro の印はキーチェーンに保存するため、残ることがあります。</li>
           <li>Mac では、受け取ったファイルは選んだフォルダ（最初は「ダウンロード」）に残ります。鍵と記録はアプリの保存領域に残ることがあります。つないだ iPhone の一覧も同じ場所に保存します。鍵は「iPhone とつなぐ」の「鍵を作り直す」で新しくでき、記録はその保存領域のフォルダを消すことで取り除けます。</li>
           <li>Windows では、つないだ iPhone の一覧、鍵、設定、記録は、Windows 版の専用の保存領域（Microsoft Store 版では LocalState）に保存します。アプリをアンインストールすると、Windows がこれらをまとめて消します。受け取ったファイルは、選んだフォルダに残ります。</li>
-          <li>パソコンの Hakobune で iPhone を「外す」と、その iPhone の行が一覧から消えます。Mac では QR の鍵も作り直し、その iPhone 宛ての送り棚の物も消します。</li>
+          <li>パソコンの Hakobune で iPhone を「外す」と、その iPhone の行が一覧から消えます。パソコン（Mac・Windows）では QR の鍵も作り直します。Mac では、その iPhone 宛ての送り棚の物も消します。</li>
           <li>端末の中の物と送り合う中身を BCNOFNe は持っていません。購入に関する記録は RevenueCat が保持します。購入の記録やお問い合わせの削除を希望する時は、問い合わせ用の番号（Hakobune Pro の画面の「問い合わせ用の番号を写す」）を添えてお問い合わせください（RevenueCat 側の記録もあわせて消します）。</li>
           <li>課金の通信では、通信の仕組み上、接続先のサーバーにお使いの IP アドレスが届きます。</li>
-          <li>Windows 版は、通信と解析、クラッシュ報告、更新確認のための外部送信を行いません。通信は、同じネットワーク内の探索と、利用者の iPhone との暗号化した送受信だけです。「外から送る」を使う場合は、既存の説明（Tailscale 経由・BCNOFNe のサーバーは通らない）のとおりです。</li>
+          <li>Windows 版は、解析、クラッシュ報告、更新確認のための外部送信を行いません。通信は、同じネットワーク内の探索と、利用者の iPhone との暗号化した送受信だけです。「外から送る」を使う場合は、既存の説明（Tailscale 経由・BCNOFNe のサーバーは通らない）のとおりです。</li>
           <li>Windows 版は Microsoft Store から入手します。入手に伴い Microsoft が扱う情報は、Microsoft のプライバシーに関する声明に従います。BCNOFNe は Microsoft Store の購入者・利用者の情報を受け取りません。</li>
         </ul>
         <h3>7. 第三者提供</h3>
@@ -114,7 +114,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>When you choose Hakobune in the share sheet, or pick files or photos, the app receives only what you chose. On the Mac, the photo picker passes only the photos you select.</li>
           <li>Clipboard: on iPhone, read only when you use the in-app Paste button, the "Send to Mac" Control Center button, the "Send copied item to Mac" Shortcuts action (including from the Action button or Back Tap), or "Paste code" during pairing (iOS may ask you to allow pasting). On Mac, read only when you choose "Send clipboard to iPhone" in the menu. Hakobune never reads the clipboard otherwise.</li>
           <li>Camera: used only to scan the QR code shown on the Mac. Images are not saved.</li>
-          <li>Local network: used to find your Mac on the same network and send items. With Send from anywhere, items are sent to your Mac over your own Tailscale network (see section 6). The Windows app uses local network discovery (mDNS) to find your iPhone on the same Wi-Fi. Windows may ask you to allow it through the firewall.</li>
+          <li>Local network: used to find your Mac on the same network and send items. With Send from anywhere, items are sent to your Mac over your own Tailscale network (see section 6). The Windows app uses local network discovery (mDNS) so that your iPhone on the same Wi-Fi can find it. Windows may ask you to allow it through the firewall.</li>
           <li>Photos: used only to add photos and videos received from the Mac (add-only access; the library is not read).</li>
           <li>On iPhone, purchase status and purchases go through the App Store and RevenueCat, and the app also checks your purchase status when it opens. The Mac app does not make purchases: it only reads the App Store purchase records on that Mac (including purchases made on iPhone with the same Apple Account) to show your current plan. The Mac app does not send purchase information to RevenueCat or BCNOFNe ("Restore Purchases" syncs with Apple's App Store). The Windows app neither processes purchases nor reads purchase records.</li>
         </ul>
@@ -139,7 +139,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>On iPhone, deleting the app removes the queue, the list and settings. The pairing key, daily count and Pro flag are stored in the Keychain and may remain.</li>
           <li>On Mac, received files stay in the folder you chose (Downloads by default). The pairing key and records may remain in the app's container. The list of connected iPhones is stored in the same place. You can replace the key with "Reset key" under "Pair with iPhone", and remove the records by deleting that container folder.</li>
           <li>On Windows, the list of connected iPhones, keys, settings and records are stored in the app's own storage area (LocalState for the Microsoft Store version). Uninstalling the app makes Windows remove all of these together. Files you received stay in the folder you chose.</li>
-          <li>When you remove an iPhone in Hakobune on your computer, its row is deleted from the list. On Mac, the QR key is also regenerated and items waiting on the shelf for that iPhone are deleted.</li>
+          <li>When you remove an iPhone in Hakobune on your computer, its row is deleted from the list. On your computer (Mac or Windows), the QR key is also regenerated. On Mac, items waiting on the shelf for that iPhone are also deleted.</li>
           <li>BCNOFNe does not hold the data on your devices or the content you send. Purchase records are kept by RevenueCat. If you would like your purchase records or inquiries deleted, please contact us with your inquiry number (use "Copy inquiry number" on the Hakobune Pro screen); we will also delete the records held by RevenueCat.</li>
           <li>For purchase-related communication, your IP address reaches the destination server as part of how networks work.</li>
           <li>The Windows app sends nothing outside for analytics, crash reports or update checks. It communicates only through discovery on your local network and encrypted transfers with your own iPhone. If you use 'Send from anywhere', the existing description applies (via Tailscale; BCNOFNe servers are not involved).</li>
