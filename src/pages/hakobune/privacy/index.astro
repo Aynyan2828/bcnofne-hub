@@ -10,7 +10,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <span class="eyebrow">Privacy</span>
         <h2>Hakobune プライバシーポリシー</h2>
       </div>
-      <p>最終更新：2026-12-06（2. に Hakobune Fleet、4. に Mac のプラン表示、6. に「外から送る」の運び方を追記。旧：2026-12-02 購入記録・問い合わせの削除の頼み方を追記）<br /><a href="#en">English version below</a></p>
+      <p>最終更新：2026-12-06（Windows 版を追記・Mac の鍵をキーチェーンに保存する形に更新。同日：2. に Hakobune Fleet、4. に Mac のプラン表示、6. に「外から送る」の運び方を追記。旧：2026-12-02 購入記録・問い合わせの削除の頼み方を追記）<br /><a href="#en">English version below</a></p>
         <h3>1. 本ポリシーの対象</h3>
         <p>このポリシーは、BCNOFNe（運営者：aynyan）が提供するアプリ「Hakobune」に適用されます。対象は、iPhone・iPad 向けのアプリと、その共有メニュー・コントロールセンターのボタン・ショートカット、Mac 向けのアプリ（メニューバーと共有メニュー）、および Windows 版（Microsoft Store で無料配布。Windows 10・11 の 64 ビット）です。</p>
         <h3>2. 本アプリの概要</h3>
@@ -19,7 +19,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <ul>
           <li><strong>送り合う中身</strong>：ご自身が選んで送った写真・ファイル・文・コピーしたもの。Safari から共有した時は、そのページの題名・URL・表示されている本文の文字。PDF を 1 つ共有した時は、その中の文字。</li>
           <li><strong>iPhone の中だけにある情報</strong>：つないだパソコン（Mac・Windows）の名前とつなぐための鍵、その日に送った回数の控え、Pro の購入状態の印（ここまでキーチェーンに保存）、送り待ちの物、届いた物の一覧（直近 30 件。文は先頭 40 字を名前として表示）、設定（受け取る写真の形など）。</li>
-          <li><strong>パソコンの中だけにある情報</strong>：つないだ iPhone の一覧。一覧には、iPhone ごとの番号（アプリが作る乱数）、iPhone の名前（利用者が iPhone の Hakobune に自分で入れた名前。空なら「iPhone」）、その iPhone 用の鍵、つないだ日時、最後に通信した日時が入ります。端末名を自動で読み取ることはありません。あわせて、つなぐための鍵、送り棚（Mac のみ）、受け取った・渡したファイルの記録、接続状態の記録、今のプラン（Mac のみ）を端末の中に保存します。</li>
+          <li><strong>パソコンの中だけにある情報</strong>：つないだ iPhone の一覧。一覧には、iPhone ごとの番号（アプリが作る乱数）、iPhone の名前（利用者が iPhone の Hakobune に自分で入れた名前。空なら「iPhone」）、つないだ日時、最後に通信した日時が入ります。端末名を自動で読み取ることはありません。その iPhone 用の鍵は、Mac ではキーチェーンに、Windows では一覧と同じ保存領域に保存します。あわせて、つなぐための鍵（Mac ではキーチェーン）、送り棚（Mac のみ）、受け取った・渡したファイルの記録、接続状態の記録、今のプラン（Mac のみ）を端末の中に保存します。</li>
           <li><strong>課金のために外部へ送る情報</strong>：匿名の利用者 ID、購入した商品、購入日時、端末の種類と OS の版数（8. を参照）。これは iPhone と Mac のアプリだけが RevenueCat に送ります。Windows 版は購入の機能を持たず、RevenueCat を含め外部へ何も送りません。</li>
           <li><strong>お問い合わせの情報</strong>：お問い合わせいただいた時の内容と、返信のための連絡先。</li>
         </ul>
@@ -52,7 +52,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>iPhone から届かなかった物は、iPhone の中の送り待ちに残し、次に Hakobune を開いた時に送ります（大きすぎるなど送れない物は止まり、一覧から消せます）。</li>
           <li>Mac から iPhone へ送る物は、受け取られるまで Mac の中の「送り棚」に最長 7 日置き、受け取られたら消します。</li>
           <li>iPhone では、アプリを削除すると送り待ち・一覧・設定が消えます。つなぐための鍵・回数の控え・Pro の印はキーチェーンに保存するため、残ることがあります。</li>
-          <li>Mac では、受け取ったファイルは選んだフォルダ（最初は「ダウンロード」）に残ります。鍵と記録はアプリの保存領域に残ることがあります。つないだ iPhone の一覧も同じ場所に保存します。鍵は「iPhone とつなぐ」の「鍵を作り直す」で新しくでき、記録はその保存領域のフォルダを消すことで取り除けます。</li>
+          <li>Mac では、受け取ったファイルは選んだフォルダ（最初は「ダウンロード」）に残ります。記録とつないだ iPhone の一覧はアプリの保存領域に残ることがあり、そのフォルダを消すことで取り除けます。つなぐための鍵と iPhone ごとの鍵はキーチェーンに保存するため、アプリを削除しても残ることがあります。「iPhone とつなぐ」の「鍵を作り直す」で、つなぐための鍵を新しくし、iPhone ごとの鍵を消せます。iPhone を「外す」と、その iPhone の鍵を消します。</li>
           <li>Windows では、つないだ iPhone の一覧、鍵、設定、記録は、Windows 版の専用の保存領域（Microsoft Store 版では LocalState）に保存します。アプリをアンインストールすると、Windows がこれらをまとめて消します。受け取ったファイルは、選んだフォルダに残ります。</li>
           <li>パソコンの Hakobune で iPhone を「外す」と、その iPhone の行が一覧から消えます。パソコン（Mac・Windows）では QR の鍵も作り直します。Mac では、その iPhone 宛ての送り棚の物も消します。</li>
           <li>端末の中の物と送り合う中身を BCNOFNe は持っていません。購入に関する記録は RevenueCat が保持します。購入の記録やお問い合わせの削除を希望する時は、問い合わせ用の番号（Hakobune Pro の画面の「問い合わせ用の番号を写す」）を添えてお問い合わせください（RevenueCat 側の記録もあわせて消します）。</li>
@@ -76,7 +76,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <h3>9. 安全管理</h3>
         <ul>
           <li>iPhone とパソコン（Mac・Windows）のあいだの通信は、ペアリングで共有した鍵による暗号化した接続（TLS）だけを使います。鍵は iPhone ごとに別々です。</li>
-          <li>鍵は、iPhone ではキーチェーンに、Mac ではアプリのサンドボックス内の本人だけが読めるファイルに、Windows ではアプリの保存領域の中に Windows のユーザー保護（DPAPI）で包んで保存します。Mac の一覧ファイルはアプリでは暗号化しておらず、守りは Mac のログインとディスク暗号化（FileVault）に頼ります。</li>
+          <li>鍵は、iPhone ではキーチェーンに、Mac でもキーチェーン（その Mac だけ。iCloud には同期しません）に、Windows ではアプリの保存領域の中に Windows のユーザー保護（DPAPI）で包んで保存します。Mac の一覧ファイル（iPhone の番号・名前・日時）と設定ファイルには鍵を入れません。これらのファイルはアプリでは暗号化しておらず、守りは Mac のログインとディスク暗号化（FileVault）に頼ります。キーチェーンに書き込めない時に限り、鍵を失わないよう一覧ファイルに一時的に残し、書き込めるようになった時にキーチェーンへ移します。</li>
           <li>Mac のアプリは、Apple のサンドボックス（アプリが触れる場所を限る仕組み）の中で動き、受け取ったファイルは選んだフォルダ（最初は「ダウンロード」）にだけ置きます。</li>
           <li>RevenueCat の公開用のキーのほかに、管理用の秘密の鍵はアプリに入れていません。</li>
         </ul>
@@ -94,7 +94,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <span class="eyebrow">Privacy</span>
           <h2>Hakobune Privacy Policy</h2>
         </div>
-        <p>Last updated: December 6, 2026 (added Hakobune Fleet in section 2, the Mac app's plan display in section 4, and how Send from anywhere carries content in section 6; previously December 2, 2026: added how to request deletion of purchase records and inquiries)</p>
+        <p>Last updated: December 6, 2026 (added the Windows app and updated Mac key storage to the Keychain; also on this date: added Hakobune Fleet in section 2, the Mac app's plan display in section 4, and how Send from anywhere carries content in section 6; previously December 2, 2026: added how to request deletion of purchase records and inquiries)</p>
         <h3>1. Scope</h3>
         <p>The app is shown in English when your device language is English, and in Japanese otherwise.</p>
         <p>This policy applies to "Hakobune", provided by BCNOFNe (operator: aynyan): the iPhone and iPad app, its share extension, Control Center button and Shortcuts action, the Mac app (menu bar and share extension), and the Windows app (free on the Microsoft Store; 64-bit Windows 10 and 11).</p>
@@ -104,7 +104,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <ul>
           <li><strong>Content you send</strong>: photos, files, text and copied content you choose to send. When you share from Safari, the page's title, URL and visible text. When you share a single PDF, the text inside it.</li>
           <li><strong>Information kept only on your iPhone</strong>: the name and pairing key of each computer (Mac or Windows) you have connected, your daily send count, and your Pro purchase flag (these three in the Keychain); items waiting to be sent; the list of received items (the latest 30; for text, the first 40 characters are shown as its name); and settings.</li>
-          <li><strong>Information kept only on your computer</strong>: a list of the iPhones you have connected. Each entry holds a number for that iPhone (a random value the app creates), the iPhone's name (the name you typed in Hakobune on iPhone; "iPhone" if blank; Hakobune does not read the device name by itself), the key for that iPhone, the time it was connected, and the time of its last communication. The computer also stores the pairing key, the send shelf (Mac only), records of files received and sent, connection records, and the current plan (Mac only), all on the device.</li>
+          <li><strong>Information kept only on your computer</strong>: a list of the iPhones you have connected. Each entry holds a number for that iPhone (a random value the app creates), the iPhone's name (the name you typed in Hakobune on iPhone; "iPhone" if blank; Hakobune does not read the device name by itself), the time it was connected, and the time of its last communication. The key for that iPhone is stored in the Keychain on Mac, and in the same storage area as the list on Windows. The computer also stores the pairing key (in the Keychain on Mac), the send shelf (Mac only), records of files received and sent, connection records, and the current plan (Mac only), all on the device.</li>
           <li><strong>Information sent for purchases</strong>: an anonymous user ID, purchased products, purchase dates, device model and OS version (see 8). Only the iPhone and Mac apps send this to RevenueCat. The Windows app has no purchase feature and sends nothing to RevenueCat or any other outside service.</li>
           <li><strong>Inquiries</strong>: the content of your inquiry and the contact details you give us for replying.</li>
         </ul>
@@ -137,7 +137,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>Items the iPhone could not deliver stay in its queue and are sent the next time you open Hakobune (items that cannot be sent, such as ones that are too large, stop and can be removed from the list).</li>
           <li>Items the Mac sends to your iPhone stay on the Mac's "shelf" for up to 7 days until picked up, then are removed.</li>
           <li>On iPhone, deleting the app removes the queue, the list and settings. The pairing key, daily count and Pro flag are stored in the Keychain and may remain.</li>
-          <li>On Mac, received files stay in the folder you chose (Downloads by default). The pairing key and records may remain in the app's container. The list of connected iPhones is stored in the same place. You can replace the key with "Reset key" under "Pair with iPhone", and remove the records by deleting that container folder.</li>
+          <li>On Mac, received files stay in the folder you chose (Downloads by default). Records and the list of connected iPhones may remain in the app's container; you can remove them by deleting that container folder. The pairing key and the per-iPhone keys are stored in the Keychain and may remain after you delete the app. "Reset Key…" under "Connect iPhone" replaces the pairing key and deletes the per-iPhone keys. Removing an iPhone deletes that iPhone's key.</li>
           <li>On Windows, the list of connected iPhones, keys, settings and records are stored in the app's own storage area (LocalState for the Microsoft Store version). Uninstalling the app makes Windows remove all of these together. Files you received stay in the folder you chose.</li>
           <li>When you remove an iPhone in Hakobune on your computer, its row is deleted from the list. On your computer (Mac or Windows), the QR key is also regenerated. On Mac, items waiting on the shelf for that iPhone are also deleted.</li>
           <li>BCNOFNe does not hold the data on your devices or the content you send. Purchase records are kept by RevenueCat. If you would like your purchase records or inquiries deleted, please contact us with your inquiry number (use "Copy inquiry number" on the Hakobune Pro screen); we will also delete the records held by RevenueCat.</li>
@@ -161,7 +161,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <h3>9. Security</h3>
         <ul>
           <li>Communication between your iPhone and your computers (Mac or Windows) uses only encrypted connections (TLS) with keys shared at pairing. Each iPhone has its own key.</li>
-          <li>Keys are stored in the Keychain on iPhone; in a file readable only by you inside the app sandbox on Mac; and on Windows inside the app's storage area, wrapped with Windows user protection (DPAPI). The list file on Mac is not encrypted by the app and relies on your Mac login and disk encryption (FileVault).</li>
+          <li>Keys are stored in the Keychain on iPhone; in the Keychain on Mac too (on that Mac only, not synced to iCloud); and on Windows inside the app's storage area, wrapped with Windows user protection (DPAPI). The list file on Mac (each iPhone's number, name and dates) and the settings file hold no keys. These files are not encrypted by the app and rely on your Mac login and disk encryption (FileVault). Only when a key cannot be written to the Keychain is it kept temporarily in the list file so it is not lost, and it is moved to the Keychain once it can be written.</li>
           <li>The Mac app runs inside Apple's App Sandbox and saves received files only to the folder you choose (Downloads by default).</li>
           <li>Apart from RevenueCat's public key, no administrative secret keys are embedded in the app.</li>
         </ul>
