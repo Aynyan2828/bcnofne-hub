@@ -57,8 +57,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>パソコンの Hakobune で iPhone を「外す」と、その iPhone の行が一覧から消えます。パソコン（Mac・Windows）では QR の鍵も作り直します。Mac では、その iPhone 宛ての送り棚の物も消します。</li>
           <li>端末の中の物と送り合う中身を BCNOFNe は持っていません。購入に関する記録は RevenueCat が保持します。購入の記録やお問い合わせの削除を希望する時は、問い合わせ用の番号（Hakobune Pro の画面の「問い合わせ用の番号を写す」）を添えてお問い合わせください（RevenueCat 側の記録もあわせて消します）。</li>
           <li>課金の通信では、通信の仕組み上、接続先のサーバーにお使いの IP アドレスが届きます。</li>
-          <li>Windows 版は、解析、クラッシュ報告、更新確認のための外部送信を行いません。通信は、同じネットワーク内の探索と、利用者の iPhone との暗号化した送受信だけです。「外から送る」を使う場合は、既存の説明（Tailscale 経由・BCNOFNe のサーバーは通らない）のとおりです。</li>
-          <li>Windows 版は Microsoft Store から入手します。入手に伴い Microsoft が扱う情報は、Microsoft のプライバシーに関する声明に従います。BCNOFNe は Microsoft Store の購入者・利用者の情報を受け取りません。</li>
+          <li>Windows 版は、解析、クラッシュ報告、更新確認のための外部送信を行いません。通信は、同じネットワーク内の探索と、利用者の iPhone との暗号化した送受信だけです。「外から送る」を使う場合は、この 6. の「外から送る」の説明のとおりです（Tailscale 経由・BCNOFNe のサーバーは通りません）。</li>
+          <li>Windows 版は Microsoft Store から入手します。入手に伴い Microsoft が扱う情報は、Microsoft のプライバシーに関する声明に従います。BCNOFNe は Microsoft Store の購入者・利用者の個人を特定できる情報を受け取りません。</li>
         </ul>
         <h3>7. 第三者提供</h3>
         <p>次の場合を除き、取り扱う情報を第三者に提供しません。</p>
@@ -76,7 +76,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <h3>9. 安全管理</h3>
         <ul>
           <li>iPhone とパソコン（Mac・Windows）のあいだの通信は、ペアリングで共有した鍵による暗号化した接続（TLS）だけを使います。鍵は iPhone ごとに別々です。</li>
-          <li>鍵は、iPhone ではキーチェーンに、Mac でもキーチェーン（その Mac だけ。iCloud には同期しません）に、Windows ではアプリの保存領域の中に Windows のユーザー保護（DPAPI）で包んで保存します。Mac の一覧ファイル（iPhone の番号・名前・日時）と設定ファイルには鍵を入れません。これらのファイルはアプリでは暗号化しておらず、守りは Mac のログインとディスク暗号化（FileVault）に頼ります。キーチェーンに書けない時だけ、鍵を一時的に一覧ファイル（QR の鍵は設定ファイル）に残し、書けたらキーチェーンへ移してファイルから消します。ファイルにある間の鍵はアプリでは暗号化しておらず、守りは Mac のログインとディスク暗号化（FileVault）に頼ります。キーチェーンに書けない状態が続く間も、鍵はファイルに残り、送り合いはそのまま使えます。</li>
+          <li>鍵は、iPhone ではキーチェーンに、Mac でもキーチェーン（その Mac だけ。iCloud には同期しません）に、Windows ではアプリの保存領域の中に Windows のユーザー保護（DPAPI）で包んで保存します。Mac の一覧ファイル（iPhone の番号・名前・日時）と設定ファイルには鍵を入れません。これらのファイルはアプリでは暗号化しておらず、守りは Mac のログインとディスク暗号化（FileVault）に頼ります。iPhone ごとの鍵をキーチェーンに書けない時だけ、その鍵を一時的に一覧ファイルに残し、書けたらキーチェーンへ移してファイルから消します。ファイルにある間の鍵はアプリでは暗号化しておらず、守りは Mac のログインとディスク暗号化（FileVault）に頼ります。キーチェーンに書けない状態が続く間も、その鍵はファイルに残り、送り合いはそのまま使えます。QR の鍵は、キーチェーンに書けない時はファイルに置かず、その起動の間だけアプリの中に持ちます。</li>
           <li>Mac のアプリは、Apple のサンドボックス（アプリが触れる場所を限る仕組み）の中で動き、受け取ったファイルは選んだフォルダ（最初は「ダウンロード」）にだけ置きます。</li>
           <li>RevenueCat の公開用のキーのほかに、管理用の秘密の鍵はアプリに入れていません。</li>
         </ul>
@@ -112,7 +112,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <h3>4. How we obtain it</h3>
         <ul>
           <li>When you choose Hakobune in the share sheet, or pick files or photos, the app receives only what you chose. On the Mac, the photo picker passes only the photos you select.</li>
-          <li>Clipboard: on iPhone, read only when you use the in-app Paste button, the "Send to Mac" Control Center button, the "Send copied item to Mac" Shortcuts action (including from the Action button or Back Tap), or "Paste code" during pairing (iOS may ask you to allow pasting). On Mac, read only when you choose "Send clipboard to iPhone" in the menu. Hakobune never reads the clipboard otherwise.</li>
+          <li>Clipboard: on iPhone, read only when you use the in-app Paste button, the "Send to Mac" Control Center button, the "Send Copied Item to Mac" Shortcuts action (including from the Action button or Back Tap), or "Paste Code" during pairing (iOS may ask you to allow pasting). On Mac, read only when you choose "Clipboard to iPhone" in the menu. Hakobune never reads the clipboard otherwise.</li>
           <li>Camera: used only to scan the QR code shown on the Mac. Images are not saved.</li>
           <li>Local network: used to find your Mac on the same network and send items. With Send from anywhere, items are sent to your Mac over your own Tailscale network (see section 6). The Windows app uses local network discovery (mDNS) so that your iPhone on the same Wi-Fi can find it. Windows may ask you to allow it through the firewall.</li>
           <li>Photos: used only to add photos and videos received from the Mac (add-only access; the library is not read).</li>
@@ -142,8 +142,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>When you remove an iPhone in Hakobune on your computer, its row is deleted from the list. On your computer (Mac or Windows), the QR key is also regenerated. On Mac, items waiting on the shelf for that iPhone are also deleted.</li>
           <li>BCNOFNe does not hold the data on your devices or the content you send. Purchase records are kept by RevenueCat. If you would like your purchase records or inquiries deleted, please contact us with your inquiry number (use "Copy inquiry number" on the Hakobune Pro screen); we will also delete the records held by RevenueCat.</li>
           <li>For purchase-related communication, your IP address reaches the destination server as part of how networks work.</li>
-          <li>The Windows app sends nothing outside for analytics, crash reports or update checks. It communicates only through discovery on your local network and encrypted transfers with your own iPhone. If you use 'Send from anywhere', the existing description applies (via Tailscale; BCNOFNe servers are not involved).</li>
-          <li>You get the Windows app from the Microsoft Store. Information Microsoft handles in providing the Store is governed by Microsoft's privacy statement. BCNOFNe does not receive information about Store purchasers or users.</li>
+          <li>The Windows app sends nothing outside for analytics, crash reports or update checks. It communicates only through discovery on your local network and encrypted transfers with your own iPhone. If you use Send from anywhere, it works as described for Send from anywhere in this section (via Tailscale; BCNOFNe servers are not involved).</li>
+          <li>You get the Windows app from the Microsoft Store. Information Microsoft handles in providing the Store is governed by Microsoft's privacy statement. BCNOFNe does not receive information that identifies Store purchasers or users.</li>
         </ul>
         <h3>7. Sharing with third parties</h3>
         <p>We do not share information with third parties except:</p>
@@ -161,7 +161,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <h3>9. Security</h3>
         <ul>
           <li>Communication between your iPhone and your computers (Mac or Windows) uses only encrypted connections (TLS) with keys shared at pairing. Each iPhone has its own key.</li>
-          <li>Keys are stored in the Keychain on iPhone; in the Keychain on Mac too (on that Mac only, not synced to iCloud); and on Windows inside the app's storage area, wrapped with Windows user protection (DPAPI). The list file on Mac (each iPhone's number, name and dates) and the settings file hold no keys. These files are not encrypted by the app and rely on your Mac login and disk encryption (FileVault). Only when a key cannot be written to the Keychain is it kept temporarily in the list file (the settings file for the QR key); once it can be written, it is moved to the Keychain and deleted from the file. While a key is in the file, it is not encrypted by the app and relies on your Mac login and disk encryption (FileVault). If the Keychain stays unwritable, the key stays in the file and sending keeps working.</li>
+          <li>Keys are stored in the Keychain on iPhone; in the Keychain on Mac too (on that Mac only, not synced to iCloud); and on Windows inside the app's storage area, wrapped with Windows user protection (DPAPI). The list file on Mac (each iPhone's number, name and dates) and the settings file hold no keys. These files are not encrypted by the app and rely on your Mac login and disk encryption (FileVault). Only when a per-iPhone key cannot be written to the Keychain is it kept temporarily in the list file; once it can be written, it is moved to the Keychain and deleted from the file. While a key is in the file, it is not encrypted by the app and relies on your Mac login and disk encryption (FileVault). If the Keychain stays unwritable, that key stays in the file and sending keeps working. If the QR key cannot be written to the Keychain, it is not saved to a file; the app keeps it only while it is running.</li>
           <li>The Mac app runs inside Apple's App Sandbox and saves received files only to the folder you choose (Downloads by default).</li>
           <li>Apart from RevenueCat's public key, no administrative secret keys are embedded in the app.</li>
         </ul>
