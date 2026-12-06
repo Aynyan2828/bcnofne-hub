@@ -1,6 +1,6 @@
 ---
 // Hakobune「外から送る」の案内ページ（日本語・English）。アプリの「やり方を見る」・Mac の窓とメニュー・ストア画像の QR から飛ぶ。
-// 2026-12-06：作成。同日 Windows の節を足した（言葉は Windows 版のメニューの文字どおり・未公開）。表記は法務部の文案（2026-12-06）どおり：名前は文字だけ・ロゴなし・Tailscale の色や書体を真似ん・安全や速さを保証せん。
+// 2026-12-06：作成。同日 Windows の節を足して Mac・Windows を切り替えにした（#mac・#windows・#en-mac・#en-windows）（言葉は Windows 版のメニューの文字どおり・未公開）。表記は法務部の文案（2026-12-06）どおり：名前は文字だけ・ロゴなし・Tailscale の色や書体を真似ん・安全や速さを保証せん。
 // 書かん物：ホスト名・Tailscale の住所（100. で始まる数字）・ポート・tailnet の名前。
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Footer from '../../../components/Footer.astro';
@@ -18,7 +18,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <p>「外から送る」（Pro・Hakobune Fleet）は、別途ご自身で設定した Tailscale のネットワーク経由で、外出先から Mac や Windows のパソコンに送れます。<br />ご利用には Tailscale のアカウント（無料プランあり）とアプリが別途必要です。</p>
       <p>家の Wi-Fi では今までどおり同じ Wi-Fi で送ります。同じ Wi-Fi が無い所でだけ、Tailscale のネットワークを使います。送る中身は iPhone とパソコンのあいだで暗号化して運び、BCNOFNe のサーバーは通りません。</p>
 
-      <h3>はじめ方（Mac）</h3>
+      <h3>はじめ方</h3>
+      <div class="os-tabs">
+        <nav class="os-tabs__bar" aria-label="はじめ方">
+          <a class="os-tabs__tab os-tabs__tab--mac" href="#mac">Mac</a>
+          <a class="os-tabs__tab os-tabs__tab--win" href="#windows">Windows</a>
+        </nav>
+        <section class="os-tabs__panel os-tabs__panel--mac" id="mac" aria-label="Mac">
+
       <ol>
         <li>iPhone と Mac に Tailscale のアプリを入れます（App Store から）。</li>
         <li>両方で同じアカウントにサインインして、Tailscale をオンにします。</li>
@@ -27,8 +34,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <li>iPhone の Wi-Fi を切って「試しに 1 行送る」を押します。「外から（Tailscale の道で）届いたよ」と出たら準備完了です。</li>
       </ol>
       <p>QR が読めない時は、iPhone の「手で入れる」に、Mac の Tailscale アプリに表示されているこの Mac の名前（〜.ts.net）を入れてください。</p>
+        </section>
+        <section class="os-tabs__panel os-tabs__panel--win" id="windows" aria-label="Windows">
 
-      <h3>はじめ方（Windows）</h3>
       <ol>
         <li>iPhone と Windows のパソコンに Tailscale のアプリを入れます（iPhone は App Store から、Windows は Tailscale の公式サイトから）。</li>
         <li>両方で同じアカウントにサインインして、Tailscale をオンにします。</li>
@@ -38,6 +46,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </ol>
       <p>Microsoft Store から入れた Hakobune は、受け取りに要る Windows のファイアウォールの許可（Hakobune だけ）を入れる時に自分で済ませます。ご自身で設定を足す必要はありません。{/* 要確認：MSIX 版で Tailscale から受け取れるかの実機試験の後に確定（2026-12-06 時点で未試験） */}</p>
       <p>QR が読めない時は、iPhone の「手で入れる」に、Windows の Tailscale アプリに表示されているこのパソコンの名前（〜.ts.net）を入れてください。</p>
+        </section>
+      </div>
 
       <h3>つながらない時</h3>
       <ul>
@@ -59,7 +69,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <p>Send from anywhere (Pro / Hakobune Fleet) works over your own Tailscale network, which you set up separately, so you can send to your Mac or Windows PC while you're away. It works when Tailscale is on.<br />Requires a separate Tailscale account and app.</p>
         <p>At home, Hakobune still sends over your shared Wi-Fi. It uses your Tailscale network only when there is no shared Wi-Fi. What you send is encrypted between your iPhone and your computer and never passes through BCNOFNe servers.</p>
 
-        <h3>Getting started (Mac)</h3>
+        <h3>Getting started</h3>
+      <div class="os-tabs">
+        <nav class="os-tabs__bar" aria-label="Getting started">
+          <a class="os-tabs__tab os-tabs__tab--mac" href="#en-mac">Mac</a>
+          <a class="os-tabs__tab os-tabs__tab--win" href="#en-windows">Windows</a>
+        </nav>
+        <section class="os-tabs__panel os-tabs__panel--mac" id="en-mac" aria-label="Mac">
+
         <ol>
           <li>Install the Tailscale app on your iPhone and your Mac (from the App Store).</li>
           <li>Sign in to the same account on both and turn Tailscale on.</li>
@@ -68,8 +85,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>Turn off Wi-Fi on your iPhone and tap "Send a Test Line". When it says it arrived over Tailscale, you are ready.</li>
         </ol>
         <p>If you cannot scan the QR code, tap "Enter Manually" on your iPhone and type your Mac's name (ending in .ts.net) as shown in the Tailscale app on your Mac.</p>
+        </section>
+        <section class="os-tabs__panel os-tabs__panel--win" id="en-windows" aria-label="Windows">
 
-        <h3>Getting started (Windows)</h3>
         <ol>
           <li>Install the Tailscale app on your iPhone and your Windows PC (from the App Store on iPhone, and from Tailscale's official website on Windows).</li>
           <li>Sign in to the same account on both and turn Tailscale on.</li>
@@ -79,8 +97,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </ol>
         <p>When installed from the Microsoft Store, Hakobune sets up the Windows Firewall permission it needs to receive (for Hakobune only) during installation. You don't need to add any settings yourself.</p>
         <p>If you cannot scan the QR code, tap "Enter Manually" on your iPhone and type your PC's name (ending in .ts.net) as shown in the Tailscale app on your PC.</p>
+        </section>
+      </div>
 
-        <h3>If it does not connect</h3>
+      <h3>If it does not connect</h3>
         <ul>
           <li>Check that Tailscale is on, on both your iPhone and your computer.</li>
           <li>Check that your computer is awake. Items wait in your iPhone's Outbox and are sent the next time you open Hakobune.</li>
@@ -96,3 +116,29 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   </main>
   <Footer />
 </BaseLayout>
+
+<style>
+  /* Mac・Windows の切り替え（JavaScript なしで動く：#mac / #windows / #en-mac / #en-windows で開く・2026-12-06） */
+  .os-tabs__bar { display: flex; gap: .5rem; margin: .5rem 0 1rem; flex-wrap: wrap; }
+  .os-tabs__tab {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; min-width: 96px; padding: 0 1.1rem; border-radius: 999px;
+    border: 2px solid var(--c-line); color: var(--c-ink); background: var(--c-card);
+    text-decoration: none; font-weight: 700;
+  }
+  .os-tabs__tab:focus-visible { outline: 3px solid var(--c-blue-deep); outline-offset: 2px; }
+  .os-tabs__panel { scroll-margin-top: 5rem; }
+  @supports selector(:has(a)) {
+    .os-tabs__panel--win { display: none; }
+    .os-tabs:has(.os-tabs__panel--win:target) .os-tabs__panel--win { display: block; }
+    .os-tabs:has(.os-tabs__panel--win:target) .os-tabs__panel--mac { display: none; }
+    .os-tabs:not(:has(.os-tabs__panel--win:target)) .os-tabs__tab--mac,
+    .os-tabs:has(.os-tabs__panel--win:target) .os-tabs__tab--win {
+      background: var(--c-blue-deep); border-color: var(--c-blue-deep); color: #fff;
+    }
+  }
+  @media (prefers-color-scheme: dark) {
+    .os-tabs__tab { border-color: rgba(255,255,255,.35); }
+  }
+</style>
+
