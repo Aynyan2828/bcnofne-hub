@@ -1,0 +1,174 @@
+---
+// Hakobune Linux 版の使い方ページ（日本語・English）。下書き：2026-12-07（feat/hakobune-linux-guide・main に入れん・未公開）。
+// 中身は Linux 版（feat/linux 0.1.27）の窓とトレイの言葉に合わせる。入れ方は Raspberry Pi・Ubuntu など＝.deb、Bazzite・Steam Deck など＝Flatpak。
+// Tailscale の表記は法務部の決まりどおり：名前は文字だけ・ロゴなし・Tailscale の色や書体を真似ん・非提携の一文・安全や速さを保証せん。
+// 書かん物：ホスト名・Tailscale の住所（100. で始まる数字）・ポート・tailnet の名前・ファイルの置き場の細かいパス。
+// ダウンロードの場所は公開が決まってから入れる（今は「公開準備中」）。
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Footer from '../../../components/Footer.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<BaseLayout title="Hakobune Linux 版の使い方 / Hakobune for Linux" description="Hakobune の Linux 版（Raspberry Pi・Ubuntu・Bazzite・Steam Deck など）の入れ方と使い方（日本語・English）。">
+  <main id="main" class="section">
+    <div class="container paper" style="max-width: 720px;">
+      <div class="section-head section-head--left" style="text-align:left">
+        <span class="eyebrow">Hakobune</span>
+        <h2>Linux 版の使い方</h2>
+      </div>
+      <p><a href="#en">English below</a> ・ <a href={`${base}/hakobune/`}>Hakobune のページ</a></p>
+
+      <p>Hakobune の Linux 版は、iPhone から写真・ファイル・文を Linux のパソコンへ送るための受け取り役です。Linux から iPhone へも送れます。送る中身は iPhone とパソコンのあいだで暗号化して運び、BCNOFNe のサーバーは通りません。</p>
+
+      <h3>入れ方</h3>
+      <p>お使いのパソコンに合わせて、どちらか 1 つを選びます。<strong>ダウンロードの場所は公開準備中です。</strong></p>
+      <h4>Raspberry Pi・Ubuntu・Debian など（.deb）</h4>
+      <ol>
+        <li>お使いの機械に合う .deb を選びます（Raspberry Pi の 64 ビット版の OS＝arm64、ふつうのパソコン＝amd64）。</li>
+        <li>.deb をダブルクリックしてソフトウェアの画面から入れるか、端末で <code>sudo apt install ./hakobune_〈版〉_〈arm64 か amd64〉.deb</code> を実行します。</li>
+        <li>アプリ一覧（メニュー）から Hakobune を開きます。</li>
+      </ol>
+      <h4>Bazzite・Steam Deck（デスクトップモード）など（Flatpak）</h4>
+      <ol>
+        <li>.flatpak のファイルをダブルクリックします。ソフトウェアを入れる画面（Bazzite では Warehouse など）が開きます。</li>
+        <li>入れる先は「ユーザー」のまま「インストール」を押します。<strong>押すのは 1 回だけ</strong>で大丈夫です。もう一度押すと「already installed（もう入っています）」と出ますが、入っているので閉じてかまいません。</li>
+        <li>アプリ一覧から Hakobune を開きます。</li>
+      </ol>
+      <p>Flatpak 版は、受け取ったファイルを「ダウンロード」フォルダに置きます。</p>
+
+      <h3>Hakobune の場所（トレイ）</h3>
+      <p>Hakobune は画面のパネルの時計の並びに、帆の船のマークで住んでいます。マークを押すと、iPhone とつなぐ・受け取りフォルダ・設定のメニューが出ます。窓を閉じても動き続けます。</p>
+      <ul>
+        <li>KDE（Bazzite・Steam Deck のデスクトップなど）：画面の右下。見えない時は時計の横の ^ の中です。</li>
+        <li>Raspberry Pi：画面の右上。</li>
+        <li>GNOME（Ubuntu など）：トレイを出す拡張（AppIndicator）が無いとマークが出ません。その時もアプリ一覧から Hakobune を開けば窓が出て、同じことができます。</li>
+      </ul>
+      <p>初めて開いた時は「Hakobune へようこそ」の案内が出ます。あとから見る時は「そのほか」→「使い方を見る…」。ログインした時に自動で立ち上がります（「そのほか」で切れます）。</p>
+
+      <h3>iPhone とつなぐ（QR）</h3>
+      <ol>
+        <li>Hakobune のメニューか窓で「iPhone とつなぐ（QR を出す）」を押します。</li>
+        <li>iPhone の Hakobune で「パソコンを足す」を押して、画面の QR を読みます（1 回だけ。同じ Wi-Fi で）。</li>
+        <li>iPhone に出る照合の 4 文字が、パソコンの画面と同じか確かめます。</li>
+      </ol>
+      <p>QR にはつなぐための鍵が入っています。人に見せたり、写真を送ったりしないでください。</p>
+
+      <h3>送る・受け取る</h3>
+      <ul>
+        <li>iPhone から：写真やファイルの「共有」→ Hakobune。文はコピーして Hakobune から送れます。</li>
+        <li>届いたファイルは受け取りフォルダ（ふだんは「ダウンロード」）に、届いた文はクリップボードに入ります。「さっき届いた荷物」の一覧から押して、もう一度コピーすることもできます。</li>
+        <li>炎の印の文は使い捨てです。コピーしたら一覧から消えます。届いた文はクリップボードの履歴（KDE の Klipper など）に残しません。</li>
+        <li>届いたら画面の端に知らせが出ます。知らせの仕組みが無い画面（Raspberry Pi など）では、Hakobune の小さな知らせ窓が数秒出ます。</li>
+        <li>Linux から iPhone へ：「iPhone へ送る」の「コピーした物を送る」か「ファイルを送る…」。iPhone で Hakobune を開くと届きます。</li>
+      </ul>
+
+      <h3>パソコン同士で送る（PC とつなぐ）</h3>
+      <p>Hakobune の入ったパソコン同士（Linux・Windows など）でも送れます。つなぐのは同じ Wi-Fi で、向きは片方ずつです。</p>
+      <ol>
+        <li>受け取るパソコンで「そのほか」→「PC とつなぐ（番号を出す）…」。8 文字の番号が出ます（1 台だけ・10 分）。</li>
+        <li>送るパソコンで「そのほか」→「PC を足す（番号を打つ）…」。相手を選んで番号を打ち、「つなぐ」。</li>
+        <li>両方に出る照合コードを見比べて、受け取る側で「合っとる」、送る側で「同じ」を押します。違っていたら「違う」（つながりません）。</li>
+        <li>あとは送る側の「PC へ送る」から、コピーした物かファイルを送れます。逆向きにも送る時は、相手側でも同じ手順をします。</li>
+      </ol>
+
+      <h3>外から送る（Pro・Hakobune Fleet）</h3>
+      <p>別途ご自身で設定した Tailscale のネットワーク経由で、外出先からこのパソコンに送れます。ご利用には Tailscale のアカウントとアプリが別途必要です。Tailscale がオンの時に使えます。</p>
+      <ol>
+        <li>Tailscale の公式の案内に沿って、iPhone とこのパソコンに Tailscale を入れ、同じアカウントでサインインしてオンにします。</li>
+        <li>Hakobune の「そのほか」→「外からの道を iPhone に渡す（QR）…」を押します。</li>
+        <li>iPhone の Hakobune の「外から送る」カードで「道の QR を読む」を押して、その QR を読みます。</li>
+        <li>iPhone の Wi-Fi を切って「試しに 1 行送る」で確かめます。</li>
+      </ol>
+      <p>詳しくは <a href={`${base}/hakobune/tailscale/`}>外から送る（Tailscale）のはじめ方</a> をご覧ください。大きいファイルの速さは、お使いの回線によって変わります。</p>
+
+      <h3>つながらない時</h3>
+      <ul>
+        <li>iPhone とパソコンが同じ Wi-Fi にいるか（外から送る時は、両方で Tailscale がオンか）</li>
+        <li>パソコンがスリープしていないか（スリープ中は届きません）</li>
+        <li>アプリ一覧から Hakobune を開いて、窓の上に「受け取れるよ」と出ているか</li>
+      </ul>
+
+      <h3>注意</h3>
+      <p>Tailscale は Tailscale Inc. の商標です。Hakobune は Tailscale Inc. とは提携しておらず、公認も受けていません。Tailscale の使い方・料金・規約は Tailscale の公式の案内をご覧ください。Raspberry Pi は Raspberry Pi Ltd の商標です。Steam Deck は Valve Corporation の商標です。</p>
+
+      <hr style="margin: 3rem 0; opacity: .3;" />
+
+      <div lang="en" id="en">
+        <h2>Hakobune for Linux</h2>
+        <p><a href={`${base}/hakobune/#en`}>About Hakobune</a></p>
+        <p>Hakobune for Linux receives photos, files and text sent from your iPhone, and can send to your iPhone too. What you send is encrypted between your iPhone and your computer and never passes through BCNOFNe servers.</p>
+
+        <h3>Installing</h3>
+        <p>Choose the one that fits your computer. <strong>Download links are coming soon.</strong></p>
+        <h4>Raspberry Pi, Ubuntu, Debian and similar (.deb)</h4>
+        <ol>
+          <li>Pick the .deb for your machine (64-bit Raspberry Pi OS = arm64, a regular PC = amd64).</li>
+          <li>Double-click the .deb to install it from your software center, or run <code>sudo apt install ./hakobune_&lt;version&gt;_&lt;arm64 or amd64&gt;.deb</code> in a terminal.</li>
+          <li>Open Hakobune from your app list.</li>
+        </ol>
+        <h4>Bazzite, Steam Deck (Desktop Mode) and similar (Flatpak)</h4>
+        <ol>
+          <li>Double-click the .flatpak file. An app installer opens (on Bazzite, for example Warehouse).</li>
+          <li>Keep "User" selected and click "Install" <strong>once</strong>. If you click it again, it says the app is already installed. It is, so you can close the message.</li>
+          <li>Open Hakobune from your app list.</li>
+        </ol>
+        <p>The Flatpak version saves received files in your Downloads folder.</p>
+
+        <h3>Where Hakobune lives (the tray)</h3>
+        <p>Hakobune lives as a sailboat icon in your panel, near the clock. Click it for connecting an iPhone, the receive folder and settings. It keeps running when you close the window.</p>
+        <ul>
+          <li>KDE (Bazzite, Steam Deck desktop and similar): bottom right. If you can't see it, open the ^ next to the clock.</li>
+          <li>Raspberry Pi: top right.</li>
+          <li>GNOME (Ubuntu and similar): tray icons need the AppIndicator extension. Without it, open Hakobune from your app list to use the window instead.</li>
+        </ul>
+        <p>The first time you open it, a "Welcome to Hakobune" guide appears. To see it later, choose More → "How to Use Hakobune…". Hakobune starts when you log in (you can turn this off under More).</p>
+
+        <h3>Connect your iPhone (QR code)</h3>
+        <ol>
+          <li>Choose "Connect iPhone (Show QR Code)" from the Hakobune menu or window.</li>
+          <li>In Hakobune on your iPhone, tap "Add a Computer" and scan the QR code (just once, on the same Wi-Fi).</li>
+          <li>Check that the 4-character code on your iPhone matches the one on your computer.</li>
+        </ol>
+        <p>The QR code contains the pairing key. Don't show it to others or send a photo of it.</p>
+
+        <h3>Sending and receiving</h3>
+        <ul>
+          <li>From your iPhone: in Photos or Files, tap Share → Hakobune. Text can be copied and sent from Hakobune.</li>
+          <li>Files go to the receive folder (normally Downloads). Text goes to the clipboard. You can copy it again from the "Just Arrived" list.</li>
+          <li>Text marked with a flame is use-once: it is removed from the list after you copy it. Received text isn't kept in clipboard history (such as KDE Klipper).</li>
+          <li>A notification appears when something arrives. On screens without a notification service (such as Raspberry Pi), Hakobune shows its own small notice for a few seconds.</li>
+          <li>From Linux to your iPhone: under "Send to iPhone", choose "Send Copied Item" or "Send File…". It arrives when you open Hakobune on your iPhone.</li>
+        </ul>
+
+        <h3>Sending between computers (Connect a PC)</h3>
+        <p>Computers with Hakobune (Linux, Windows and others) can send to each other. Connect on the same Wi-Fi. Each connection goes one way.</p>
+        <ol>
+          <li>On the receiving computer, choose More → "Connect a PC (Show Code)…". An 8-character code appears (one computer only, for 10 minutes).</li>
+          <li>On the sending computer, choose More → "Add a PC (Enter Code)…", pick the computer, type the code and click "Connect".</li>
+          <li>Compare the check code on both screens. Click "They Match" on both. If they differ, click "Different" (it won't connect).</li>
+          <li>Then send from "Send to PC" on the sending computer. To send the other way too, repeat the steps from the other side.</li>
+        </ol>
+
+        <h3>Send from anywhere (Pro / Hakobune Fleet)</h3>
+        <p>Send to this computer while you are away, over your own Tailscale network, which you set up separately. Requires a separate Tailscale account and app. It works when Tailscale is on.</p>
+        <ol>
+          <li>Following Tailscale's official instructions, install Tailscale on your iPhone and this computer, sign in to the same account on both and turn it on.</li>
+          <li>In Hakobune, choose More → "Give Remote Route to iPhone (QR)…".</li>
+          <li>On your iPhone, in the Send from anywhere card in Hakobune, tap "Scan Route QR Code" and scan it.</li>
+          <li>Turn off Wi-Fi on your iPhone and tap "Send a Test Line" to check.</li>
+        </ol>
+        <p>See <a href={`${base}/hakobune/tailscale/#en`}>Send from anywhere (Tailscale)</a> for details. Speed for large files depends on your connection.</p>
+
+        <h3>If it does not connect</h3>
+        <ul>
+          <li>Check that your iPhone and computer are on the same Wi-Fi (or, when sending from anywhere, that Tailscale is on for both).</li>
+          <li>Check that your computer is awake. Nothing arrives while it sleeps.</li>
+          <li>Open Hakobune from your app list and check that the window says "Ready to receive".</li>
+        </ul>
+
+        <h3>Note</h3>
+        <p>Tailscale is a trademark of Tailscale Inc. Hakobune is an independent app and is not affiliated with, endorsed by, or sponsored by Tailscale Inc. See Tailscale's official documentation for how to use it, its pricing and its terms. Raspberry Pi is a trademark of Raspberry Pi Ltd. Steam Deck is a trademark of Valve Corporation.</p>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
