@@ -10,14 +10,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const pageUrl = new URL(`${base}/hakobune/`, Astro.site).href;
 
 const FAQ_JA = [
-  ['iPhone でコピーした文を Mac に送れますか？', 'はい。iPhone の Hakobune の「ペースト」ボタン、コントロールセンターの「Mac へ送る」、共有メニューのどれかを押すと、つないだ Mac に届き、Mac のクリップボードに入ります。押して送る作りで、勝手に同期はしません。'],
+  ['iPhone でコピーした文を Mac に送れますか？', 'はい。iPhone の Hakobune の「ペースト」ボタン、コントロールセンターの「パソコンへ送る」、共有メニューのどれかを押すと、つないだ Mac に届き、Mac のクリップボードに入ります。押して送る作りで、勝手に同期はしません。'],
   ['写真やファイルも送れますか？', 'はい。写真・動画・PDF などのファイルを、共有メニューから元のまま送れます。Mac からは、メニューで選んだファイルや写真を iPhone に渡せます。'],
   ['BCNOFNe のサーバーを通りますか？', '通りません。同じ Wi-Fi の中では、iPhone と Mac のあいだを暗号化して直接運びます。外出先から送る時（Pro・Hakobune Fleet）は、ご自身で設定した Tailscale のネットワーク（インターネット越し）を通りますが、中身は暗号化したままで、BCNOFNe のサーバーは通りません。'],
   ['AirDrop とどう違いますか？', 'Hakobune は AirDrop とは別の独自の仕組みです。コピーした文をそのまま Mac のクリップボードに入れられること、Mac から置いた物を iPhone が開いた時に受け取れることが特徴です。'],
   ['料金は？', '基本無料（1 日に送れる回数に上限あり・パソコンは 1 台まで）です。Hakobune Pro（買い切り）で回数の上限がなくなり、Hakobune Fleet（年額・月額・買い切り）でパソコンを何台でもつなげます。'],
 ];
 const FAQ_EN = [
-  ['Can I send text I copied on my iPhone to my Mac?', 'Yes. Tap Paste in Hakobune, use "Send to Mac" in Control Center, or use the share sheet. The text arrives on your paired Mac and goes on its clipboard. You send it with a tap; nothing syncs on its own.'],
+  ['Can I send text I copied on my iPhone to my Mac?', 'Yes. Tap Paste in Hakobune, use "Send to PC" in Control Center, or use the share sheet. The text arrives on your paired Mac and goes on its clipboard. You send it with a tap; nothing syncs on its own.'],
   ['Can I send photos and files too?', 'Yes. Send photos, videos, PDFs and other files from the share sheet in their original form. From the Mac, you can hand files or photos you pick in the menu to your iPhone.'],
   ['Does it go through BCNOFNe servers?', 'No. On the same Wi-Fi, what you send travels encrypted directly between your iPhone and your Mac. When you send from anywhere (Pro / Hakobune Fleet), it goes over your own Tailscale network (across the internet), still encrypted, and never through BCNOFNe servers.'],
   ['How is it different from AirDrop?', 'Hakobune uses its own method, separate from AirDrop. Copied text lands straight on your Mac clipboard, and items you leave on the Mac are picked up when you open Hakobune on your iPhone.'],
@@ -62,7 +62,7 @@ const jsonLd = [
 
       <h3>できること</h3>
       <ul>
-        <li><strong>コピーした文を Mac へ</strong>：「ペースト」ボタン・コントロールセンターの「Mac へ送る」・共有メニューから。届いた文は Mac のクリップボードに入り、そのまま貼れます。</li>
+        <li><strong>コピーした文を Mac へ</strong>：「ペースト」ボタン・コントロールセンターの「パソコンへ送る」・共有メニューから。届いた文は Mac のクリップボードに入り、そのまま貼れます。</li>
         <li><strong>写真・ファイルを元のまま</strong>：写真・動画・PDF などを共有メニューから送ります。</li>
         <li><strong>Mac から iPhone へ</strong>：Mac のメニューで選んだファイル・写真・コピーした物を置いておくと、iPhone の Hakobune を開いた時に受け取ります。</li>
         <li><strong>押して送る</strong>：自動で同期はしません。送るのは、自分で押した物だけです。</li>
@@ -95,7 +95,7 @@ const jsonLd = [
 
         <h3>What it does</h3>
         <ul>
-          <li><strong>Copied text to your Mac</strong>: use Paste in the app, "Send to Mac" in Control Center, or the share sheet. The text lands on your Mac clipboard, ready to paste.</li>
+          <li><strong>Copied text to your Mac</strong>: use Paste in the app, "Send to PC" in Control Center, or the share sheet. The text lands on your Mac clipboard, ready to paste.</li>
           <li><strong>Photos and files, untouched</strong>: send photos, videos, PDFs and more from the share sheet in their original form.</li>
           <li><strong>From Mac to iPhone</strong>: leave files, photos or copied items from the Mac menu, and your iPhone picks them up when you open Hakobune.</li>
           <li><strong>You choose what to send</strong>: nothing syncs on its own. Only what you tap is sent.</li>
