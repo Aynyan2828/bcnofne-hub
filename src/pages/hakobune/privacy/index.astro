@@ -27,7 +27,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <h3>4. 取得方法</h3>
         <ul>
           <li>共有メニューで Hakobune を選んだ時、またはファイル・写真を選んだ時に、ご自身が選んだものだけを受け取ります。Mac の写真の選択画面では、ご自身が選んだ写真だけが渡ります。</li>
-          <li>クリップボード：iPhone では、本体の「ペースト」ボタン、コントロールセンターの「Mac へ送る」、ショートカット（アクションボタン・背面タップなどから呼ぶ「コピーした物を Mac へ送る」）、ペアリングの「コードを貼る」を使った時だけ読みます（iPhone の設定によっては「ペーストを許可」の確認が出ます）。Mac では、メニューの「クリップを iPhone へ」を押した時だけ読みます。これらを使っていない時に読むことはありません。</li>
+          <li>クリップボード：iPhone では、本体の「ペースト」ボタン、コントロールセンターの「パソコンへ送る」、ショートカット（アクションボタン・背面タップなどから呼ぶ「コピーした物をパソコンへ送る」）、ペアリングの「コードを貼る」を使った時だけ読みます（iPhone の設定によっては「ペーストを許可」の確認が出ます）。Mac では、メニューの「クリップを iPhone へ」を押した時だけ読みます。これらを使っていない時に読むことはありません。</li>
           <li>カメラ：Mac に出る QR コードを読む時だけ使います。映像は保存しません。</li>
           <li>ローカルネットワーク：同じネットワークの Mac を見つけて送るために使います。「外から送る」では、ご自身で設定した Tailscale のネットワークを通して Mac に送ります（6. 参照）。Windows 版は、同じ Wi-Fi 内の iPhone から見つけてもらうために、ローカルネットワークの探索（mDNS）を使います。ファイアウォールの許可を求めることがあります。</li>
           <li>写真：Mac から届いた写真・動画を写真アプリに追加する時だけ使います（追加の許可だけを使い、写真ライブラリは読みません）。</li>
@@ -112,7 +112,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <h3>4. How we obtain it</h3>
         <ul>
           <li>When you choose Hakobune in the share sheet, or pick files or photos, the app receives only what you chose. On the Mac, the photo picker passes only the photos you select.</li>
-          <li>Clipboard: on iPhone, read only when you use the in-app Paste button, the "Send to Mac" Control Center button, the "Send Copied Item to Mac" Shortcuts action (including from the Action button or Back Tap), or "Paste Code" during pairing (iOS may ask you to allow pasting). On Mac, read only when you choose "Clipboard to iPhone" in the menu. Hakobune never reads the clipboard otherwise.</li>
+          <li>Clipboard: on iPhone, read only when you use the in-app Paste button, the "Send to PC" Control Center button, the "Send Copied Item to PC" Shortcuts action (including from the Action button or Back Tap), or "Paste Code" during pairing (iOS may ask you to allow pasting). On Mac, read only when you choose "Clipboard to iPhone" in the menu. Hakobune never reads the clipboard otherwise.</li>
           <li>Camera: used only to scan the QR code shown on the Mac. Images are not saved.</li>
           <li>Local network: used to find your Mac on the same network and send items. With Send from anywhere, items are sent to your Mac over your own Tailscale network (see section 6). The Windows app uses local network discovery (mDNS) so that your iPhone on the same Wi-Fi can find it. Windows may ask you to allow it through the firewall.</li>
           <li>Photos: used only to add photos and videos received from the Mac (add-only access; the library is not read).</li>
