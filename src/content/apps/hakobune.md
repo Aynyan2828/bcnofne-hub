@@ -1,6 +1,6 @@
 ---
 title: Hakobune（ハコブネ）
-summary: iPhone でコピーした文や写真・ファイルを、押すだけでパソコンへ。同じ Wi-Fi なら直接、外出先からは自分の Tailscale 経由で（Pro）。BCNOFNe のサーバーは通らんし、アカウント登録もいらんばい。iPhone・Mac 版は近日公開、Windows 版も準備中。
+summary: iPhone でコピーした文や写真・ファイルを、押すだけでパソコンへ。同じ Wi-Fi なら直接、外出先からは自分の Tailscale 経由で（Pro・Hakobune Fleet）。BCNOFNe のサーバーは通らんし、アカウント登録もいらんばい。iPhone・Mac 版は近日公開、Windows 版も準備中。
 url: https://bcnofne.com/hakobune/
 price: 近日公開
 platform: iOS・macOS
