@@ -1,5 +1,13 @@
 # CHANGELOG — bcnofne-hub
 
+## 2026-12-11 — トップ（日英）に Hakobune の入口（ブランチ feat/top-hakobune-card・未公開）
+
+- TikTok のプロフィールには bcnofne.com しか置けんので、デモ動画から来た人がトップから /hakobune/ へ届くように
+- `src/content/apps/hakobune.md`：アプリの港「ほかのアプリ」の先頭（order 0）にカード。札は「近日公開」、Windows 版は「準備中」。Tailscale は文字だけ（ロゴなし）
+- `src/pages/index.astro`：アプリの港の上の帯に「新作 Hakobune（近日公開）→」（ショートカット集・海図帳と同じ形）
+- `src/pages/en/index.astro`：Apps の先頭に Hakobune カード（Coming soon、/hakobune/#en へ）
+- `src/pages/apps.json.ts`・`src/lib/structured-data.ts`：「近日公開」も「制作中」と同じく未配信扱い（アプリ内の相互リンクに出さん・JSON-LD に値段を出さん）。配信が始まったら hakobune.md の price を「基本無料」に
+
 ## 2026-12-02 — Sorotte のプライバシーポリシーを App Store の申告と揃える（公開 2026-12-02・マスター OK）（旧：ブランチ fix/sorotte-privacy-revenuecat・未公開 〜2026-12-02）
 
 - `src/pages/sorotte/privacy/index.astro`（日英）：RevenueCat に送る物（購入履歴・匿名の利用者 ID）を「お名前・メールと結びつけん・トラッキングに使わん」と明記、目的に「売上の集計」、購入の記録は RevenueCat が保持、を追記。最終更新日は公開する日に合わせ直す。Hakobune の書き方と同じ。TASK-b3cc59

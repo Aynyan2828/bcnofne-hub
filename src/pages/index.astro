@@ -23,6 +23,7 @@ import ShipMark from '../components/ShipMark.astro';
 import LangSwitch from '../components/LangSwitch.astro';
 import ThemeSongVideo from '../components/ThemeSongVideo.astro';
 import rokugenPoster from '../assets/theme/rokugen_ja.webp';
+import hakobuneIcon from '../assets/app-hakobune-icon.png';
 
 // 見出しの丸AYN・大きな水彩シーン
 import aynOk from '../assets/ayn/ayn-ok.png';
@@ -109,6 +110,12 @@ const logScrolls = recentLogs.length > LOG_WINDOW_ROWS;
     >
       {/* ショートカット集への入口（プロフィールの bcnofne.com から 2 タップで届くように・2026-10-21） */}
       <div class="scband" data-scband>
+        {/* Hakobune への入口（2026-12-11。TikTok のプロフィールは bcnofne.com だけ→デモ動画から来た人が 1 タップで届くように） */}
+        <a class="scband__bar" href={`${base}/hakobune/`} aria-label="Hakobune：iPhone からパソコンへ押して送るアプリ（近日公開）">
+          <img class="scband__face scband__face--logo" src={hakobuneIcon.src} alt="" width="30" height="30" />
+          <span class="scband__text">新作 Hakobune（近日公開）</span>
+          <span class="scband__arrow" aria-hidden="true">→</span>
+        </a>
         <a class="scband__bar" href={`${base}/shortcuts/`}>
           <img class="scband__face" src={aynOk.src} alt="" width="30" height="30" />
           <span class="scband__text">無料の iPhone ショートカット集</span>

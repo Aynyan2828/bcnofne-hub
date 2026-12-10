@@ -68,6 +68,7 @@ const SUBSTACK = shipsLog?.data.url ?? 'https://bcnofnelog.substack.com';
 const shiftwake = await getEntry('apps', 'shiftwake');
 const angleon = await getEntry('apps', 'angleon');
 const sorotte = await getEntry('apps', 'sorotte');
+const hakobune = await getEntry('apps', 'hakobune');
 const SHIFTWAKE_US = 'https://apps.apple.com/us/app/id6785128543';
 
 // ── note / Social ──
@@ -246,6 +247,15 @@ const SOCIAL = [
       {/* Kaizu (prompt book for AI image generation) — 2026-11-13 */}
       <p class="kaizu-link"><a href={`${base}/en/prompts/`}>Kaizu — a free prompt book for AI image generation →</a></p>
       <div class="grid2" data-reveal-stagger>
+        {/* Hakobune (2026-12-11): entry from the top page — TikTok only allows bcnofne.com in the bio. Not released yet */}
+        <Card
+          title="Hakobune"
+          badge="Coming soon"
+          summary="Send copied text, photos and files from your iPhone to your computer with a tap. Directly on the same Wi-Fi, or from anywhere over your own Tailscale network (Pro). Nothing goes through BCNOFNe servers, and no account needed. iPhone and Mac versions coming soon; Windows in progress."
+          url={`${base}/hakobune/#en`}
+          icon={hakobune?.data.icon}
+          cta="See what it does"
+        />
         {shiftwake && (
           <Card
             title="ShiftWake"
