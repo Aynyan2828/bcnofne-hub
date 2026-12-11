@@ -84,14 +84,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <p>モニターをつながない Raspberry Pi でも、窓の無い受け取り役（hakobune-recv）で受け取れます。.deb を入れると一緒に入っています。ほかのパソコンから ssh でつないで、次の順に進めます。</p>
       <ol>
         <li>.deb を入れます：<code>sudo apt install ./hakobune_〈版〉_arm64.deb</code></li>
-        <li>iPhone とつなぎます：<code>hakobune-recv --pair-window --qr</code> を実行すると、端末に QR が出ます。iPhone の Hakobune で「パソコンを足す」を押して読み、照合の 4 文字が同じか確かめたら、Ctrl+C で止めます。</li>
+        <li>iPhone とつなぎます：常に受け取れるようにしてある時は、先に <code>systemctl --user stop hakobune-recv</code> で止めます。<code>hakobune-recv --pair-window --qr</code> を実行すると、端末に QR が出ます。iPhone の Hakobune で「パソコンを足す」を押して読み、照合の 4 文字が同じか確かめたら、Ctrl+C で止めます。</li>
         <li>常に受け取れるようにします：<code>systemctl --user enable --now hakobune-recv</code></li>
         <li>ログインしていない間も動かすには：<code>sudo loginctl enable-linger $USER</code></li>
       </ol>
-      <p>届いたファイルは「ダウンロード」フォルダに置きます。画面が無いのでクリップボードは使えず、届いた文は「ダウンロード」に .txt のファイルで残ります。窓とトレイのある Hakobune と、窓の無い受け取り役は、どちらか片方だけを動かしてください。端末に出る QR と文字にはつなぐための鍵が入っています。人に見せたり、写真を送ったりしないでください。</p>
+      <p>届いたファイルは「ダウンロード」フォルダに置きます。画面が無いのでクリップボードは使えず、届いた文は「ダウンロード」に .txt のファイルで残ります。窓とトレイのある Hakobune と、窓の無い受け取り役は、どちらか片方だけを動かしてください。端末に出る QR と文字にはつなぐための鍵が入っています。人に見せたり、写真を送ったりしないでください。QR と文字は、端末から動かした時だけ出ます（常に受け取る形で動かしている時は出しません）。窓の無い受け取り役には、次の「新しい版のお知らせ」はありません。時々このページで版を確かめてください。</p>
 
       <h3>新しい版のお知らせ</h3>
-      <p>Hakobune は 1 日 1 回、bcnofne.com に新しい版が出ていないかを確かめ、出ていたら知らせを 1 回だけ出します。入れ替えは自動ではしません。「そのほか」の「入れ方を開く」からこのページを開き、上の「入れ方」と同じ手順で入れ直してください（つないだ iPhone や設定はそのまま残ります）。確かめる時に送るのはアプリの版だけで、つないだ端末や送った物の情報は送りません。「そのほか」の「新しい版が出たら知らせる」で切れます。</p>
+      <p>窓とトレイのある Hakobune は 1 日 1 回、bcnofne.com に新しい版が出ていないかを確かめ、出ていたら知らせを 1 回だけ出します。入れ替えは自動ではしません。「そのほか」の「入れ方を開く」からこのページを開き、上の「入れ方」と同じ手順で入れ直してください（つないだ iPhone や設定はそのまま残ります）。確かめる時に送るのはアプリの版だけで、つないだ端末や送った物の情報は送りません。「そのほか」の「新しい版が出たら知らせる」で切れます。</p>
 
       <h3>つながらない時</h3>
       <ul>
@@ -175,14 +175,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <p>On a Raspberry Pi with no monitor, use the windowless receiver (hakobune-recv), which comes with the .deb. Connect from another computer over ssh and follow these steps.</p>
         <ol>
           <li>Install the .deb: <code>sudo apt install ./hakobune_&lt;version&gt;_arm64.deb</code></li>
-          <li>Pair your iPhone: run <code>hakobune-recv --pair-window --qr</code> and a QR code appears in the terminal. In Hakobune on your iPhone, tap "Add a Computer", scan it, check that the 4-character code matches, then stop it with Ctrl+C.</li>
+          <li>Pair your iPhone: if it is already set to keep receiving, stop it first with <code>systemctl --user stop hakobune-recv</code>. Then run <code>hakobune-recv --pair-window --qr</code> and a QR code appears in the terminal. In Hakobune on your iPhone, tap "Add a Computer", scan it, check that the 4-character code matches, then stop it with Ctrl+C.</li>
           <li>Keep it receiving: <code>systemctl --user enable --now hakobune-recv</code></li>
           <li>To keep it running while you are not logged in: <code>sudo loginctl enable-linger $USER</code></li>
         </ol>
-        <p>Received files go to the Downloads folder. With no screen there is no clipboard, so received text is saved in Downloads as a .txt file. Run only one of the two: Hakobune with its window and tray, or the windowless receiver. The QR code and text shown in the terminal contain the pairing key. Do not show them to anyone or send photos of them.</p>
+        <p>Received files go to the Downloads folder. With no screen there is no clipboard, so received text is saved in Downloads as a .txt file. Run only one of the two: Hakobune with its window and tray, or the windowless receiver. The QR code and text shown in the terminal contain the pairing key. Do not show them to anyone or send photos of them. The QR code and text appear only when you run it from a terminal (not when it runs as a background service). The windowless receiver does not have the new version notice below, so check this page from time to time for new versions.</p>
 
         <h3>New version notice</h3>
-        <p>Once a day, Hakobune checks bcnofne.com for a new version and, if there is one, shows a notice once. Nothing is installed automatically. Use "How to Update" in "More" to open this page, then reinstall the same way as in "Installing" above (your paired iPhones and settings are kept). The check sends only the app's version, not information about your devices or what you sent. Turn it off with "Tell me when a new version is out" in "More".</p>
+        <p>Once a day, Hakobune with its window and tray checks bcnofne.com for a new version and, if there is one, shows a notice once. Nothing is installed automatically. Use "How to Update" in "More" to open this page, then reinstall the same way as in "Installing" above (your paired iPhones and settings are kept). The check sends only the app's version, not information about your devices or what you sent. Turn it off with "Tell me when a new version is out" in "More".</p>
 
         <h3>If it does not connect</h3>
         <ul>
