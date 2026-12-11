@@ -3,6 +3,7 @@
 ## 2026-12-10 — 海図帳 画風の三十一番（夜刷りの墨版）の見本を狐火・日向ぼっこのジャケ 2 枚に差し替え（ブランチ fix/kaizu-st31-sample・未公開）
 
 - `public/prompts/img/ST-31-s.webp`・`ST-31-l.webp`：Vault の新しい見本（2 枚を左右に並べた 1254px）を `scripts/kaizu_sync.py` で写した。ほかのファイルは変わらず。TASK-4482e8
+- 同じブランチで（2026-12-11・マスター依頼）：画風の文（英日のプロンプト）と説明を、狐火・日向ぼっこのジャケの依頼文から描き方だけ抜いた形に書き直したのを写した（`src/data/kaizu/style.json`・`public/prompts/style/mix.json`）。夜の寒色だけの決まりを外し、日なたの暖色も描けるように
 
 ## 2026-12-02 — Sorotte のプライバシーポリシーを App Store の申告と揃える（公開 2026-12-02・マスター OK）（旧：ブランチ fix/sorotte-privacy-revenuecat・未公開 〜2026-12-02）
 
