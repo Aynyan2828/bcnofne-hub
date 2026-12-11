@@ -70,7 +70,6 @@ const shiftwake = await getEntry('apps', 'shiftwake');
 const angleon = await getEntry('apps', 'angleon');
 const sorotte = await getEntry('apps', 'sorotte');
 const hakobune = await getEntry('apps', 'hakobune');
-const shikeraccho = await getEntry('apps', 'shikeraccho');
 const SHIFTWAKE_US = 'https://apps.apple.com/us/app/id6785128543';
 
 // ── note / Social ──
@@ -248,7 +247,7 @@ const SOCIAL = [
     >
       {/* Kaizu (prompt book for AI image generation) — 2026-11-13 */}
       <p class="kaizu-link"><a href={`${base}/en/prompts/`}>Kaizu — a free prompt book for AI image generation →</a></p>
-      {/* Featured ×2 (2026-12-11, same as the Japanese top): Hakobune, then Shikeraccho. Neither is released yet */}
+      {/* Featured (2026-12-11): Hakobune only. Shikeraccho is paused, so it is not on the English page (master, 2026-12-11) */}
       <Featured
         lang="en"
         title="Hakobune"
@@ -258,18 +257,6 @@ const SOCIAL = [
         url={`${base}/hakobune/#en`}
         icon={hakobune?.data.icon}
         cta="See what it does"
-      />
-      <Featured
-        lang="en"
-        title="Shikeraccho"
-        badge="In development"
-        hook={'Stop, and time stops too.\nA stormy sea, one finger.'}
-        summary="A one-finger 3D shooter for iPhone and iPad. Time moves only when your ship moves — stop, and time stops too. Still being built; no release date yet."
-        url={`${base}/shikeraccho/#en`}
-        icon={shikeraccho?.data.icon}
-        youtube={shikeraccho?.data.youtube}
-        youtubePoster={shikeraccho?.data.youtubePoster}
-        cta="See what it is"
       />
       <div class="grid2" data-reveal-stagger>
         {shiftwake && (

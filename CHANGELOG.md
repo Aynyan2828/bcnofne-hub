@@ -1,5 +1,9 @@
 # CHANGELOG — bcnofne-hub
 
+## 2026-12-11 (3) — 英語トップから Shikeraccho を外す（ブランチ fix/en-drop-shikeraccho・未公開）
+
+- マスター「時化らっちょは制作が止まっとるけん、英語版にはまだ載せんでよか」。`src/pages/en/index.astro`：主役枠は Hakobune だけに。前にあった Shikeraccho の小カードも戻さん（英語ページには載せん）。日本語トップはダブルのまま
+
 ## 2026-12-11 (2) — 英語トップも主役枠 2 件（Hakobune・Shikeraccho）（公開 2026-12-11・マスター OK）
 
 - マスター「英語トップも主役枠にしようぜ」。`src/pages/en/index.astro`：Apps の上に Featured を 2 つ（Hakobune＝Coming soon、Shikeraccho＝In development＋予告動画）。両方のカードは下の一覧から外した
