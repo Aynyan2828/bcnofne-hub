@@ -10,7 +10,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <span class="eyebrow">Privacy</span>
         <h2>Hakobune プライバシーポリシー</h2>
       </div>
-      <p>最終更新：2026-12-11（Linux 版を追記。旧：2026-12-09 iPhone・iPad どうしでつなぐ時に保存する情報と、一覧に出す絵を選ぶための iPhone か iPad かの別を追記。旧：2026-12-06 Windows 版を追記・Mac の鍵をキーチェーンに保存する形に更新。同日：2. に Hakobune Fleet、4. に Mac のプラン表示、6. に「外から送る」の運び方、3.・8. に RevenueCat へ送るのは iPhone のアプリだけであることを追記。旧：2026-12-02 購入記録・問い合わせの削除の頼み方を追記）<br /><a href="#en">English version below</a></p>
+      <p>最終更新：2026-12-11（Linux 版を追記。Mac・Windows で届いた物をクリップボードに入れる直前に読む文のことと、Windows 版の「コピーした物を送る」を追記。旧：2026-12-09 iPhone・iPad どうしでつなぐ時に保存する情報と、一覧に出す絵を選ぶための iPhone か iPad かの別を追記。旧：2026-12-06 Windows 版を追記・Mac の鍵をキーチェーンに保存する形に更新。同日：2. に Hakobune Fleet、4. に Mac のプラン表示、6. に「外から送る」の運び方、3.・8. に RevenueCat へ送るのは iPhone のアプリだけであることを追記。旧：2026-12-02 購入記録・問い合わせの削除の頼み方を追記）<br /><a href="#en">English version below</a></p>
         <h3>1. 本ポリシーの対象</h3>
         <p>このポリシーは、BCNOFNe（運営者：aynyan）が提供するアプリ「Hakobune」に適用されます。対象は、iPhone・iPad 向けのアプリと、その共有メニュー・コントロールセンターのボタン・ショートカット、Mac 向けのアプリ（メニューバーと共有メニュー）、Windows 版（Microsoft Store で無料配布。Windows 10・11 の 64 ビット）、および Linux 版（BCNOFNe が配る .deb・Flatpak のファイル。無料）です。</p>
         <h3>2. 本アプリの概要</h3>
@@ -28,12 +28,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <h3>4. 取得方法</h3>
         <ul>
           <li>共有メニューで Hakobune を選んだ時、またはファイル・写真を選んだ時に、ご自身が選んだものだけを受け取ります。Mac の写真の選択画面では、ご自身が選んだ写真だけが渡ります。</li>
-          <li>クリップボード：iPhone では、本体の「ペースト」ボタン、コントロールセンターの「パソコンへ送る」、ショートカット（アクションボタン・背面タップなどから呼ぶ「コピーした物をパソコンへ送る」）、ペアリングの「コードを貼る」を使った時だけ読みます（iPhone の設定によっては「ペーストを許可」の確認が出ます）。Mac では、メニューの「クリップを iPhone へ」を押した時だけ読みます。これらを使っていない時に読むことはありません。</li>
+          <li>クリップボード：iPhone では、本体の「ペースト」ボタン、コントロールセンターの「パソコンへ送る」、ショートカット（アクションボタン・背面タップなどから呼ぶ「コピーした物をパソコンへ送る」）、ペアリングの「コードを貼る」を使った時だけ読みます（iPhone の設定によっては「ペーストを許可」の確認が出ます）。Mac では、メニューの「クリップを iPhone へ」を押した時に読みます。Windows 版と Linux 版では、「コピーした物を送る」を押した時に読みます。また、パソコン（Mac・Windows・Linux）では、届いた物をクリップボードに入れる直前に、その時クリップボードにある文を読み、「上書き前のコピーに戻す」のためにアプリの中（メモリ）にだけ持ちます（ファイルに書かず、外へ送らず、アプリを終えると消えます。Mac では、パスワード管理アプリなどが隠す印を付けた文は覚えません）。これらのほかに読むことはありません。</li>
           <li>カメラ：Mac に出る QR コードを読む時だけ使います。映像は保存しません。</li>
           <li>ローカルネットワーク：同じネットワークの Mac を見つけて送るために使います。「外から送る」では、ご自身で設定した Tailscale のネットワークを通して Mac に送ります（6. 参照）。Windows 版は、同じ Wi-Fi 内の iPhone から見つけてもらうために、ローカルネットワークの探索（mDNS）を使います。ファイアウォールの許可を求めることがあります。</li>
           <li>写真：Mac から届いた写真・動画を写真アプリに追加する時だけ使います（追加の許可だけを使い、写真ライブラリは読みません）。</li>
           <li>購入状態の確認と購入の手続き（iPhone では App Store と RevenueCat を通します。アプリを開いた時にも購入状態を確認します）。Mac のアプリは、購入の手続きを行わず、その Mac の App Store の購入記録（同じ Apple アカウントで iPhone で購入したものを含みます）を読んで、今のプランを表示するだけです。Mac から RevenueCat や BCNOFNe へ購入の情報を送ることはありません（「購入を復元」を押した時は、Apple の App Store と記録を合わせます）。Windows 版は購入の手続きも購入記録の読み取りも行いません。</li>
-          <li>Linux 版：クリップボードは、「コピーした物を送る」を押した時に読みます。また、文が届いてクリップボードに入れる直前に、その時クリップボードにある文を読み、「上書き前のコピーに戻す」のためにアプリの中（メモリ）にだけ持ちます（ファイルに書かず、外へ送らず、アプリを終えると消えます）。ローカルネットワークは、iPhone やほかのパソコンから見つけてもらうための探索（mDNS）と、送り合いに使います。ファイルの右クリックの「Hakobune で送る」を使った時は、選んだファイルだけを受け取ります。購入の手続きも購入記録の読み取りも行いません。</li>
+          <li>Linux 版：クリップボードは上のとおりです。ローカルネットワークは、iPhone やほかのパソコンから見つけてもらうための探索（mDNS）と、送り合いに使います。ファイルの右クリックの「Hakobune で送る」を使った時は、選んだファイルだけを受け取ります。購入の手続きも購入記録の読み取りも行いません。</li>
         </ul>
         <h3>5. 利用目的</h3>
         <ul>
@@ -65,7 +65,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>Linux では、受け取ったファイルは選んだフォルダ（最初は「ダウンロード」）に置き、文はクリップボードに入れます。画面の無いパソコンでは、文を「ダウンロード」に .txt のファイルで残します。届いたことは画面の知らせでお知らせし、知らせにはファイルの名前を表示します。</li>
           <li>Linux では、つないだ端末の一覧、鍵、設定、記録を、利用者のホームフォルダの中のアプリ用のフォルダ（.deb 版は ~/.local/share/hakobune、Flatpak 版は ~/.var/app/com.bcnofne.Hakobune の中）に保存します。.deb 版を外しても、このフォルダは残ります。消す時はこのフォルダを消してください。Flatpak 版は、外す時にデータもあわせて消す指定ができます。受け取ったファイルは、選んだフォルダに残ります。</li>
           <li>Linux から iPhone へ送る物は、受け取られるまで Linux の中の「送り棚」に最長 7 日置き、受け取られたら消します。</li>
-          <li>Linux 版の新しい版の確かめ：「そのほか」の「新しい版が出たら知らせる」がオン（最初はオン）の間、起動して約 1 分後と、その後 1 日 1 回、bcnofne.com にある最新の版の番号を HTTPS で読みに行きます。送るのはアプリの版の番号（例：Hakobune-Linux/0.1.49）だけで、つないだ端末・送った物・設定は送りません。通信の仕組み上、接続先のサーバーにお使いの IP アドレスが届きます。新しい版を見つけても、自動で入れ替えることはありません。この設定をオフにすると、この確かめを行いません。</li>
+          <li>Linux 版の新しい版の確かめ：「そのほか」の「新しい版が出たら知らせる」がオン（最初はオン）の間、起動して約 1 分後と、その後 1 日 1 回、bcnofne.com にある最新の版の番号を HTTPS で読みに行きます。アプリが自分で付けて送る情報はアプリの版の番号（例：Hakobune-Linux/0.1.49）だけで、つないだ端末・送った物・設定は送りません。通信の仕組み上、接続先のサーバー（GitHub Pages で配っている bcnofne.com。8. を参照）には、お使いの IP アドレスや接続の時刻など、通信に伴う一般的な情報が届きます。新しい版を見つけても、自動で入れ替えることはありません。この設定をオフにすると、この確かめを行いません。</li>
           <li>Linux 版は、ここに書いた新しい版の確かめのほかは、解析やクラッシュ報告のための外部送信を行いません。通信は、同じネットワーク内の探索と、つないだ iPhone・パソコンとの暗号化した送受信だけです。「外から送る」を使う場合は、この 6. の「外から送る」の説明のとおりです。</li>
         </ul>
         <h3>7. 第三者提供</h3>
@@ -79,8 +79,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>Apple（App Store のアプリ内課金）：購入・支払い。支払い情報は Apple が処理し、BCNOFNe には渡りません。</li>
           <li>RevenueCat（RevenueCat, Inc.）：購入状態の確認・復元と売上の集計。匿名の利用者 ID・購入した商品・購入日時・端末の種類と OS の版数が送られます。RevenueCat へ送るのは iPhone のアプリだけです（Mac・Windows 版からは送られません）。RevenueCat のプライバシーポリシー：<a href="https://www.revenuecat.com/privacy" rel="noopener">https://www.revenuecat.com/privacy</a></li>
           <li>Microsoft（Microsoft Store）：Windows 版の配布に Microsoft Store を使います。</li>
+          <li>GitHub（GitHub, Inc. の GitHub Pages）：Linux 版の「新しい版の確かめ」で読みに行く bcnofne.com の配信に使います。この通信では、お使いの IP アドレスと、アプリの版の番号（User-Agent）が GitHub に届きます。BCNOFNe はこの通信から利用者を特定したり、ほかの情報と結び付けたりしません。GitHub のプライバシーに関する声明：<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement</a></li>
         </ul>
-        <p>おしらせ枠は、アプリに入れてある画像と文だけを表示し、外部と通信しません。押すと App Store か YouTube を開きます。アプリの利用状況を調べる解析の仕組み、外部の広告ネットワーク、トラッキングは入れていません（iPhone のアプリの RevenueCat による購入・売上の集計だけがあります）。利用規約は Apple 標準の使用許諾契約（EULA）に従います。</p>
+        <p>おしらせ枠は、アプリに入れてある画像と文だけを表示し、外部と通信しません。押すと App Store か YouTube を開きます。アプリの利用状況を調べる解析の仕組み、外部の広告ネットワーク、トラッキングは入れていません（iPhone のアプリの RevenueCat による購入・売上の集計と、Linux 版の新しい版の確かめ（版の番号を読むだけ・オフにできる）だけがあります）。利用規約は Apple 標準の使用許諾契約（EULA）に従います。</p>
         <h3>9. 安全管理</h3>
         <ul>
           <li>iPhone とパソコン（Mac・Windows）のあいだの通信は、ペアリングで共有した鍵による暗号化した接続（TLS）だけを使います。鍵は iPhone ごとに別々です。</li>
@@ -103,7 +104,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <span class="eyebrow">Privacy</span>
           <h2>Hakobune Privacy Policy</h2>
         </div>
-        <p>Last updated: December 11, 2026 (added the Linux app; previously December 9, 2026: added what is stored when iPhones and iPads connect to each other, and the iPhone-or-iPad flag used only to pick the picture shown in the list; previously December 6, 2026: added the Windows app and updated Mac key storage to the Keychain; also on this date: added Hakobune Fleet in section 2, the Mac app's plan display in section 4, and how Send from anywhere carries content in section 6, and in sections 3 and 8 that only the iPhone app sends to RevenueCat; previously December 2, 2026: added how to request deletion of purchase records and inquiries)</p>
+        <p>Last updated: December 11, 2026 (added the Linux app; added that Mac and Windows read the clipboard text just before putting received items on it, and the Windows app's "Send Copied Item"; previously December 9, 2026: added what is stored when iPhones and iPads connect to each other, and the iPhone-or-iPad flag used only to pick the picture shown in the list; previously December 6, 2026: added the Windows app and updated Mac key storage to the Keychain; also on this date: added Hakobune Fleet in section 2, the Mac app's plan display in section 4, and how Send from anywhere carries content in section 6, and in sections 3 and 8 that only the iPhone app sends to RevenueCat; previously December 2, 2026: added how to request deletion of purchase records and inquiries)</p>
         <h3>1. Scope</h3>
         <p>The app is shown in English when your device language is English, and in Japanese otherwise.</p>
         <p>This policy applies to "Hakobune", provided by BCNOFNe (operator: aynyan): the iPhone and iPad app, its share extension, Control Center button and Shortcuts action, the Mac app (menu bar and share extension), the Windows app (free on the Microsoft Store; 64-bit Windows 10 and 11), and the Linux app (free .deb and Flatpak files distributed by BCNOFNe).</p>
@@ -122,12 +123,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <h3>4. How we obtain it</h3>
         <ul>
           <li>When you choose Hakobune in the share sheet, or pick files or photos, the app receives only what you chose. On the Mac, the photo picker passes only the photos you select.</li>
-          <li>Clipboard: on iPhone, read only when you use the in-app Paste button, the "Send to PC" Control Center button, the "Send Copied Item to PC" Shortcuts action (including from the Action button or Back Tap), or "Paste Code" during pairing (iOS may ask you to allow pasting). On Mac, read only when you choose "Clipboard to iPhone" in the menu. Hakobune never reads the clipboard otherwise.</li>
+          <li>Clipboard: on iPhone, read only when you use the in-app Paste button, the "Send to PC" Control Center button, the "Send Copied Item to PC" Shortcuts action (including from the Action button or Back Tap), or "Paste Code" during pairing (iOS may ask you to allow pasting). On Mac, read when you choose "Clipboard to iPhone" in the menu. In the Windows and Linux apps, read when you press "Send Copied Item". Also, on computers (Mac, Windows and Linux), just before Hakobune puts a received item on the clipboard, it reads the text currently on the clipboard and keeps it only in the app's memory so that you can go back to it ("Restore previous copy" on Mac, "Restore Previous Copy" on Windows and Linux); this is not written to a file, not sent anywhere, and is gone when the app quits (on Mac, text marked as concealed by password managers and similar apps is not kept). Hakobune never reads the clipboard otherwise.</li>
           <li>Camera: used only to scan the QR code shown on the Mac. Images are not saved.</li>
           <li>Local network: used to find your Mac on the same network and send items. With Send from anywhere, items are sent to your Mac over your own Tailscale network (see section 6). The Windows app uses local network discovery (mDNS) so that your iPhone on the same Wi-Fi can find it. Windows may ask you to allow it through the firewall.</li>
           <li>Photos: used only to add photos and videos received from the Mac (add-only access; the library is not read).</li>
           <li>On iPhone, purchase status and purchases go through the App Store and RevenueCat, and the app also checks your purchase status when it opens. The Mac app does not make purchases: it only reads the App Store purchase records on that Mac (including purchases made on iPhone with the same Apple Account) to show your current plan. The Mac app does not send purchase information to RevenueCat or BCNOFNe ("Restore Purchases" syncs with Apple's App Store). The Windows app neither processes purchases nor reads purchase records.</li>
-          <li>Linux app: it reads the clipboard when you press "Send Copied Item". Also, just before it puts received text on the clipboard, it reads the text currently on the clipboard and keeps it only in the app's memory so that you can go back to it ("Restore Previous Copy"); this is not written to a file, not sent anywhere, and is gone when the app quits. It uses the local network for discovery (mDNS), so that your iPhone and other computers can find it, and for sending. When you use "Send with Hakobune" from a file's right-click menu, it takes only the files you chose. It neither processes purchases nor reads purchase records.</li>
+          <li>Linux app: the clipboard is handled as described above. It uses the local network for discovery (mDNS), so that your iPhone and other computers can find it, and for sending. When you use "Send with Hakobune" from a file's right-click menu, it takes only the files you chose. It neither processes purchases nor reads purchase records.</li>
         </ul>
         <h3>5. Purposes</h3>
         <ul>
@@ -159,7 +160,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>On Linux, received files go to the folder you chose (Downloads by default) and text goes to the clipboard. On a computer with no screen, text is saved in Downloads as a .txt file. Arrivals are shown as on-screen notifications, which include the file name.</li>
           <li>On Linux, the list of connected devices, keys, settings and records are stored in the app's folder inside your home folder (~/.local/share/hakobune for the .deb version; inside ~/.var/app/com.bcnofne.Hakobune for the Flatpak version). Removing the .deb version does not remove this folder; delete the folder to remove them. The Flatpak version can be told to delete its data when you uninstall it. Files you received stay in the folder you chose.</li>
           <li>Items going from Linux to your iPhone wait on the send shelf on that computer for up to 7 days until they are picked up, and are deleted once picked up.</li>
-          <li>New version check in the Linux app: while "Tell me when a new version is out" in "More" is on (it is on at first), about one minute after the app starts and then once a day, the app reads the latest version number from bcnofne.com over HTTPS. It sends only the app's version (for example, Hakobune-Linux/0.1.49), not your connected devices, what you sent, or your settings. As with any connection, the server receives your IP address. When it finds a new version, it does not install it automatically. When this setting is off, the check is not made.</li>
+          <li>New version check in the Linux app: while "Tell me when a new version is out" in "More" is on (it is on at first), about one minute after the app starts and then once a day, the app reads the latest version number from bcnofne.com over HTTPS. The only information the app itself adds is the app's version (for example, Hakobune-Linux/0.1.49); it does not send your connected devices, what you sent, or your settings. As with any connection, the server (bcnofne.com, served by GitHub Pages; see section 8) receives general connection information such as your IP address and the time of the connection. When it finds a new version, it does not install it automatically. When this setting is off, the check is not made.</li>
           <li>Apart from the new version check described here, the Linux app sends nothing outside for analytics or crash reports. It communicates only through discovery on your local network and encrypted transfers with your own connected iPhones and computers. If you use Send from anywhere, it works as described for Send from anywhere in this section.</li>
         </ul>
         <h3>7. Sharing with third parties</h3>
@@ -173,8 +174,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>Apple (App Store in-app purchases): purchases and payment. Payment details are handled by Apple and are not passed to BCNOFNe.</li>
           <li>RevenueCat (RevenueCat, Inc.): checking and restoring purchases and totaling sales. An anonymous user ID, purchased products, purchase dates, device model and OS version are sent. Only the iPhone app sends to RevenueCat (nothing is sent from the Mac or Windows apps). RevenueCat privacy policy: <a href="https://www.revenuecat.com/privacy" rel="noopener">https://www.revenuecat.com/privacy</a></li>
           <li>Microsoft (Microsoft Store): We distribute the Windows app through the Microsoft Store.</li>
+          <li>GitHub (GitHub Pages by GitHub, Inc.): used to serve bcnofne.com, which the Linux app reads for its new version check. This connection delivers your IP address and the app's version number (User-Agent) to GitHub. BCNOFNe does not use this connection to identify you or to link it with other information. GitHub General Privacy Statement: <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement</a></li>
         </ul>
-        <p>The notice area shows only images and text bundled in the app and does not communicate externally. Tapping it opens the App Store or YouTube. The app contains no usage analytics, ad networks or tracking (only purchase and sales totals through RevenueCat in the iPhone app). The terms of use follow Apple's standard End User License Agreement (EULA).</p>
+        <p>The notice area shows only images and text bundled in the app and does not communicate externally. Tapping it opens the App Store or YouTube. The app contains no usage analytics, ad networks or tracking (only purchase and sales totals through RevenueCat in the iPhone app, and the Linux app's new version check, which only reads a version number and can be turned off). The terms of use follow Apple's standard End User License Agreement (EULA).</p>
         <h3>9. Security</h3>
         <ul>
           <li>Communication between your iPhone and your computers (Mac or Windows) uses only encrypted connections (TLS) with keys shared at pairing. Each iPhone has its own key.</li>
