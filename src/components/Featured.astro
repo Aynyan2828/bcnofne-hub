@@ -1,6 +1,6 @@
 ---
 /**
- * FEATURED PROJECT — Apps 港の主役ひとつ。
+ * FEATURED PROJECT — Apps 港の主役（2026-12-11 から複数可。featured: true の数だけ order 順に並ぶ）。
  *
  * 出すものは src/content/apps/*.md の `featured: true` で決まる。
  * 主役を替えたい時は、古い .md の featured を消して新しい .md に true を付けるだけ。
@@ -44,9 +44,12 @@ const {
 } = Astro.props;
 
 // hook は改行区切りで「一行ずつ」出す（詩みたいに見せたいけん）
+// 動画も YouTube も無い主役は 1 列で出す（右の空き列を作らん）
+const hasArt = Boolean((youtube && youtubePoster) || demo);
+
 const hookLines = (hook ?? '').split('\n').map((l) => l.trim()).filter(Boolean);
 ---
-<article class="feat">
+<article class:list={["feat", { "feat--noart": !hasArt }]}>
   <div class="feat__body" data-reveal="left">
     <p class="feat__eyebrow" data-type data-type-step="40">{eyebrow}</p>
     <div class="feat__brand">
@@ -227,6 +230,7 @@ const hookLines = (hook ?? '').split('\n').map((l) => l.trim()).filter(Boolean);
     pointer-events: none;
   }
 
+  .feat--noart { grid-template-columns: 1fr; }
   @media (max-width: 760px) {
     .feat { grid-template-columns: 1fr; }
     .feat__art { max-width: 260px; margin-inline: auto; order: -1; }
