@@ -50,10 +50,11 @@ const musicEps = music.filter((m) => m.data.kind !== 'single');
 const musicSingles = sortSingles(music.filter((m) => m.data.kind === 'single'));
 const social = (await getCollection('social')).filter(visible).sort(byOrder);
 
-// Apps 港の主役（featured: true の1本）。残りは Other Apps。
+// Apps 港の主役（featured: true の全部、order 順）。残りは Other Apps。
+// 2026-12-11 マスター「Hakobune と時化らっちょのダブルで」＝主役は複数並べてよい。
 // 主役を替えるのは .md の featured を付け替えるだけ（コードは触らんでよか）。
-const featured = apps.find((a) => a.data.featured);
-const otherApps = apps.filter((a) => a !== featured);
+const featuredApps = apps.filter((a) => a.data.featured);
+const otherApps = apps.filter((a) => !a.data.featured);
 
 // SNS は強さで3段（pinned=ピル / primary=カード / more=その他の航路）
 const pinned = social.filter((s) => s.data.tier === 'pinned');
@@ -128,7 +129,7 @@ const logScrolls = recentLogs.length > LOG_WINDOW_ROWS;
           <span class="scband__arrow" aria-hidden="true">→</span>
         </a>
       </div>
-      {featured && (
+      {featuredApps.map((featured) => (
         <Featured
           title={featured.data.title}
           hook={featured.data.hook}
@@ -143,7 +144,7 @@ const logScrolls = recentLogs.length > LOG_WINDOW_ROWS;
           youtubePoster={featured.data.youtubePoster}
           extraLinks={featured.data.extraLinks}
         />
-      )}
+      ))}
 
       {otherApps.length > 0 && (
         <>

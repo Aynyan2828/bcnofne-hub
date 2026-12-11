@@ -9,13 +9,16 @@ icon: ../../assets/app-hakobune-icon.png
 cta: どんなアプリか見る
 # 2026-12-11：トップの入口として追加（TikTok のプロフィールは bcnofne.com だけなので）。
 # 配信が始まったら price を「基本無料」、url は /hakobune/ のまま（マーケティング URL と同じ）。
-# order 0 ＝ ほかのアプリの先頭。
+# order 0 ＝ 主役枠の先頭（2026-12-11 マスター「時化らっちょとダブルで主役、Hakobune に力入れたい」）。
 order: 0
 status: active
 appId: hakobune
 tagline: iPhone とパソコンのあいだで、押して送る
 taglineEn: Send between your iPhone and computer with a tap
-featured: false
+featured: true
+hook: |
+  コピーした文も、写真も。
+  押すだけで、パソコンへ。
 ---
 
 iPhone と Mac のあいだで、写真・ファイル・コピーした文を押して送り合うアプリ。
