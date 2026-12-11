@@ -26,6 +26,8 @@ interface Props {
   youtube?: string;
   youtubePoster?: ImageMetadata;
   extraLinks?: { label: string; url: string }[];
+  /** 英語トップ用（2026-12-11）。alt や動画のボタンの言葉を英語に */
+  lang?: 'ja' | 'en';
 }
 const {
   eyebrow = 'Featured Project',
@@ -41,7 +43,9 @@ const {
   youtube,
   youtubePoster,
   extraLinks = [],
+  lang = 'ja',
 } = Astro.props;
+const en = lang === 'en';
 
 // hook は改行区切りで「一行ずつ」出す（詩みたいに見せたいけん）
 // 動画も YouTube も無い主役は 1 列で出す（右の空き列を作らん）
@@ -53,7 +57,7 @@ const hookLines = (hook ?? '').split('\n').map((l) => l.trim()).filter(Boolean);
   <div class="feat__body" data-reveal="left">
     <p class="feat__eyebrow" data-type data-type-step="40">{eyebrow}</p>
     <div class="feat__brand">
-      {icon && <Image src={icon} alt={`${title} のアイコン`} width={68} height={68} class="feat__icon" />}
+      {icon && <Image src={icon} alt={en ? `${title} app icon` : `${title} のアイコン`} width={68} height={68} class="feat__icon" />}
       <h3 class="feat__title" data-type data-type-delay="250" data-type-step="55">{title}</h3>
       {badge && <span class="feat__badge">{badge}</span>}
     </div>
@@ -76,11 +80,11 @@ const hookLines = (hook ?? '').split('\n').map((l) => l.trim()).filter(Boolean);
       <ThemeSongVideo
         vertical
         videoId={youtube}
-        title={`${title} の紹介ショート`}
+        title={en ? `${title} trailer` : `${title} の紹介ショート`}
         poster={youtubePoster}
-        posterAlt={`${title} の紹介ショートの表紙`}
-        playLabel={`${title} の紹介ショートを再生`}
-        watchLabel="YouTube で見る"
+        posterAlt={en ? `${title} trailer cover` : `${title} の紹介ショートの表紙`}
+        playLabel={en ? `Play the ${title} trailer` : `${title} の紹介ショートを再生`}
+        watchLabel={en ? 'Watch on YouTube' : 'YouTube で見る'}
       />
     </div>
   )}
