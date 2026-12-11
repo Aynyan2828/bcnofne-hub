@@ -1,6 +1,6 @@
 # CHANGELOG — bcnofne-hub
 
-## 2026-12-11 — トップ（日英）に Hakobune の入口（ブランチ feat/top-hakobune-card・未公開）
+## 2026-12-11 — トップ（日英）に Hakobune の入口（公開 2026-12-11・マスター OK）
 
 - TikTok のプロフィールには bcnofne.com しか置けんので、デモ動画から来た人がトップから /hakobune/ へ届くように
 - `src/content/apps/hakobune.md`：アプリの港のカード（下の主役枠へ）。札は「近日公開」、Windows 版は「準備中」。Tailscale は文字だけ（ロゴなし）
