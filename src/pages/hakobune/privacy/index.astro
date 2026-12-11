@@ -30,7 +30,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <p>アプリが、氏名・メールアドレス・位置情報・連絡先アプリのデータ・写真ライブラリ全体などを取得することはありません（お問い合わせの際にいただく連絡先を除きます）。写真に含まれる撮影日時・撮影場所などの情報は、写真ファイルの一部として元のまま送ります。アプリがその内容を読み取って利用することはありません。</p>
 
         <h3 id="os">4. OS ごとの取り扱い</h3>
-        <p class="os-hint">お使いの OS を選んでください（どのタブも同じページの中にあります）。</p>
+        <p class="os-hint" hidden>お使いの OS を選んでください（どのタブも同じページの中にあります）。</p>
         <div class="os-tabs" data-os-tabs>
           <div class="os-tabbar" role="tablist" aria-label="OS" hidden>
             <button type="button" role="tab" data-os="iphone">iPhone・iPad</button>
@@ -131,7 +131,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             <ul>
               <li>クリップボード：「コピーした物を送る」を押した時と、Windows キー + Shift + H を押した時だけ、コピーしていた文・画像・ファイルを読みます。また、iPhone・iPad から文が届いてクリップボードに入れる直前に、それまでの文を 1 つだけメモリに控えます（保存も送信もしません）。これらのほかに読むことはありません。</li>
               <li>ファイル：エクスプローラーの右クリックの「Hakobune で送る」、右下の窓へのドラッグ、「ファイルを送る…」で、ご自身が選んだファイルだけを受け取ります。</li>
-              <li>ローカルネットワーク：同じネットワークの iPhone・iPad・パソコンに見つけてもらうため、このパソコンのコンピューター名、Hakobune の識別名、IP アドレス、ポート番号を、同じネットワークの機器に知らせます（mDNS という仕組み。公衆 Wi-Fi でも同じです）。鍵を持たない相手とはつながりません。ファイアウォールの許可を求めることがあります。</li>
+              <li>ローカルネットワーク：同じネットワークの iPhone・iPad・パソコンに見つけてもらうため、このパソコンのコンピューター名、Hakobune の識別名、IP アドレス、ポート番号を、同じネットワークの機器に知らせます（Bonjour（mDNS）という仕組み。公衆 Wi-Fi でも同じです）。鍵を持たない相手とはつながりません。ファイアウォールの許可を求めることがあります。</li>
               <li>Tailscale：そのパソコンに Tailscale（ご自身で入れる別のアプリ）が入っている時は、外から送る道を作るため、Hakobune が動いている間、定期的にそのパソコンの Tailscale へ自分の名前を尋ねます。</li>
               <li>自動起動：受け取れるように、Windows にサインインした時に自動で起動します（Windows の「設定」→「アプリ」→「スタートアップ」で止められます）。受け取りのため、Windows のファイアウォールに Hakobune の受け付けの規則を作ります。</li>
             </ul>
@@ -214,9 +214,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>Microsoft（Microsoft Store）：Windows 版の配布に Microsoft Store を使います。</li>
           <li>GitHub（GitHub, Inc. の GitHub Pages）：Linux 版の「新しい版の確かめ」で読みに行く bcnofne.com の配信に使います。この通信では、お使いの IP アドレスと、アプリの版の番号（User-Agent）が GitHub に届きます。BCNOFNe はこの通信から利用者を特定したり、ほかの情報と結び付けたりしません。GitHub のプライバシーに関する声明：<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement</a></li>
         </ul>
-        <p>おしらせ枠（iPhone のアプリ）は、アプリに入れてある画像と文だけを表示し、外部と通信しません。押すと App Store か YouTube を開きます。アプリの利用状況を調べる解析の仕組み、外部の広告ネットワーク、トラッキングは入れていません（iPhone のアプリの RevenueCat による購入・売上の集計と、Linux 版の新しい版の確かめ（版の番号を読むだけ・オフにできる）だけがあります）。iPhone・iPad・Mac のアプリの利用規約は Apple 標準の使用許諾契約（EULA）に従います。</p>
+        <p>おしらせ枠（iPhone のアプリ）は、アプリに入れてある画像と文だけを表示し、外部と通信しません。押すと App Store か YouTube を開きます。アプリの利用状況を調べる解析の仕組み、外部の広告ネットワーク、トラッキングは入れていません（iPhone のアプリの RevenueCat による購入・売上の集計と、Linux 版の新しい版の確かめ（版の番号を読むだけ・オフにできる）だけがあります）。iPhone・iPad・Mac のアプリの利用規約は Apple 標準の使用許諾契約（EULA）に従います。Windows 版は Microsoft Store の標準アプリケーション ライセンス条項に従います。</p>
         <h3>7. 未成年者の利用</h3>
-        <p>未成年の方がアプリ内課金を行う場合は、保護者の方の同意のうえでご利用ください。購入の制限は、iPhone の「スクリーンタイム」や「ファミリー共有」の「承認と購入のリクエスト」で設定できます。Windows 版と Linux 版には課金がなく、年齢にかかわらず、保護者の同意が要る情報を取得することもありません。</p>
+        <p>未成年の方がアプリ内課金を行う場合は、保護者の方の同意のうえでご利用ください。購入の制限は、iPhone の「スクリーンタイム」や「ファミリー共有」の「承認と購入のリクエスト」で設定できます。Windows 版と Linux 版には課金がありません。どちらの版でも、BCNOFNe が、年齢にかかわらず保護者の同意が要る情報を取得することはありません（Linux 版の新しい版の確かめで届く通信上の情報は、6. のとおりです）。</p>
         <h3>8. 本ポリシーの変更</h3>
         <p>このポリシーを変える時は、このページを更新し、最終更新日を改めます。</p>
         <h3>9. お問い合わせ</h3>
@@ -251,7 +251,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <p>The app does not collect your name, email address, location, Contacts data or your whole photo library (except contact details you give us when you contact us). Information embedded in photos, such as when and where they were taken, is sent unchanged as part of the photo file; the app does not read or use it.</p>
 
         <h3 id="en-os">4. Handling on each OS</h3>
-        <p class="os-hint">Choose your OS (every tab is on this same page).</p>
+        <p class="os-hint" hidden>Choose your OS (every tab is on this same page).</p>
         <div class="os-tabs" data-os-tabs>
           <div class="os-tabbar" role="tablist" aria-label="OS" hidden>
             <button type="button" role="tab" data-os="iphone">iPhone / iPad</button>
@@ -352,7 +352,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             <ul>
               <li>Clipboard: the copied text, image or files are read only when you click "Send Copied Item" or press Windows + Shift + H. Also, right before received text is put on the clipboard, the text that was there is kept in memory (only one item; never saved or sent). Hakobune never reads the clipboard otherwise.</li>
               <li>Files: only the files you choose through "Send with Hakobune" in the File Explorer right-click menu, by dropping them on the bottom-right window, or with "Send File…".</li>
-              <li>Local network: so iPhones, iPads and PCs on the same network can find it, Hakobune announces this PC's computer name, its Hakobune ID, its IP address and port to devices on the same network (using mDNS; this also happens on public Wi‑Fi). Devices without a key cannot connect. Windows may ask you to allow it through the firewall.</li>
+              <li>Local network: so iPhones, iPads and PCs on the same network can find it, Hakobune announces this PC's computer name, its Hakobune ID, its IP address and port to devices on the same network (using Bonjour (mDNS); this also happens on public Wi‑Fi). Devices without a key cannot connect. Windows may ask you to allow it through the firewall.</li>
               <li>Tailscale: if Tailscale (a separate app you install yourself) is on the PC, Hakobune periodically asks that PC's Tailscale for the PC's own name while running, to set up a route from outside.</li>
               <li>Automatic start: Hakobune starts when you sign in to Windows so it can receive (you can turn this off in Windows Settings → Apps → Startup). To receive, it adds a rule for Hakobune to Windows Firewall.</li>
             </ul>
@@ -435,9 +435,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>Microsoft (Microsoft Store): We distribute the Windows app through the Microsoft Store.</li>
           <li>GitHub (GitHub Pages by GitHub, Inc.): used to serve bcnofne.com, which the Linux app reads for its new version check. This connection delivers your IP address and the app's version number (User-Agent) to GitHub. BCNOFNe does not use this connection to identify you or to link it with other information. GitHub General Privacy Statement: <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement</a></li>
         </ul>
-        <p>The notice area (in the iPhone app) shows only images and text bundled in the app and does not communicate externally. Tapping it opens the App Store or YouTube. The apps contain no usage analytics, ad networks or tracking (only purchase and sales totals through RevenueCat in the iPhone app, and the Linux app's new version check, which only reads a version number and can be turned off). The terms of use for the iPhone, iPad and Mac apps follow Apple's standard End User License Agreement (EULA).</p>
+        <p>The notice area (in the iPhone app) shows only images and text bundled in the app and does not communicate externally. Tapping it opens the App Store or YouTube. The apps contain no usage analytics, ad networks or tracking (only purchase and sales totals through RevenueCat in the iPhone app, and the Linux app's new version check, which only reads a version number and can be turned off). The terms of use for the iPhone, iPad and Mac apps follow Apple's standard End User License Agreement (EULA). The Windows app follows the Microsoft Store Standard Application License Terms.</p>
         <h3>7. Use by minors</h3>
-        <p>Minors should get a parent's or guardian's consent before making in-app purchases. Purchases can be restricted with Screen Time or Ask to Buy in Family Sharing. The Windows and Linux apps have no purchases and do not collect information that requires parental consent, regardless of age.</p>
+        <p>Minors should get a parent's or guardian's consent before making in-app purchases. Purchases can be restricted with Screen Time or Ask to Buy in Family Sharing. The Windows and Linux apps have no purchases. In both apps, BCNOFNe does not collect information that requires parental consent, regardless of age (the general connection information sent in the Linux app's new version check is described in section 6).</p>
         <h3>8. Changes to this policy</h3>
         <p>When we change this policy, we will update this page and its last-updated date.</p>
         <h3>9. Contact</h3>
@@ -496,6 +496,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     sets.forEach(function (set) {
       var bar = set.querySelector('.os-tabbar');
       bar.hidden = false;
+      var hint = set.previousElementSibling; if (hint && hint.classList.contains('os-hint')) hint.hidden = false;
       set.classList.add('is-tabbed');
       set.querySelectorAll('[data-os-panel]').forEach(function (p) {
         var b = bar.querySelector('[data-os="' + p.getAttribute('data-os-panel') + '"]');
@@ -503,13 +504,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       });
       bar.addEventListener('click', function (e) {
         var b = e.target.closest('[role="tab"]');
-        if (b) select(b.getAttribute('data-os'));
+        if (b) { var o = b.getAttribute('data-os'); select(o); if (history.replaceState) history.replaceState(null, '', '#' + (set.closest('#en') ? 'en-' : '') + o); }
       });
       bar.addEventListener('keydown', function (e) {
         if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
         var cur = ORDER.indexOf(bar.querySelector('[aria-selected="true"]').getAttribute('data-os'));
         var next = ORDER[(cur + (e.key === 'ArrowRight' ? 1 : ORDER.length - 1)) % ORDER.length];
         select(next);
+        if (history.replaceState) history.replaceState(null, '', '#' + (set.closest('#en') ? 'en-' : '') + next);
         bar.querySelector('[data-os="' + next + '"]').focus();
       });
     });
