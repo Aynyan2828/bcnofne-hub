@@ -1,5 +1,10 @@
 # CHANGELOG — bcnofne-hub
 
+## 2026-12-11 (2) — 英語トップも主役枠 2 件（Hakobune・Shikeraccho）（公開 2026-12-11・マスター OK）
+
+- マスター「英語トップも主役枠にしようぜ」。`src/pages/en/index.astro`：Apps の上に Featured を 2 つ（Hakobune＝Coming soon、Shikeraccho＝In development＋予告動画）。両方のカードは下の一覧から外した
+- `src/components/Featured.astro`：`lang="en"` でアイコンの alt・動画の再生ボタンなどを英語に（日本語トップは今まで通り）
+
 ## 2026-12-11 — トップ（日英）に Hakobune の入口（公開 2026-12-11・マスター OK）
 
 - TikTok のプロフィールには bcnofne.com しか置けんので、デモ動画から来た人がトップから /hakobune/ へ届くように
