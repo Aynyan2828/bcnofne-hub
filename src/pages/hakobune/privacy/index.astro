@@ -180,6 +180,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             <ul>
               <li>クリップボード：「コピーした物を送る」を押した時に読みます。また、届いた物をクリップボードに入れる直前に、その時クリップボードにある文を読み、「上書き前のコピーに戻す」のためにアプリの中（メモリ）にだけ持ちます（ファイルに書かず、外へ送らず、アプリを終えると消えます）。これらのほかに読むことはありません。</li>
               <li>ローカルネットワークは、iPhone やほかのパソコンから見つけてもらうための探索（mDNS）と、送り合いに使います。ファイルの右クリックの「Hakobune で送る」（Flatpak 版は「このアプリで開く」→「Hakobune で送る」）を使った時は、選んだファイルだけを受け取ります。</li>
+              <li>自動起動：受け取れるように、パソコンにログインした時に自動で起動します（.deb 版はホームフォルダの ~/.config/autostart に起動の設定を置き、Flatpak 版はデスクトップの「バックグラウンドで動くアプリ」の仕組みにお願いします）。「そのほか」の「ログインした時に立ち上げる」をオフにすると止められます。</li>
               <li>Linux 版は購入の機能を持たず、購入の手続きは行いません。Fleet をお使いの時だけ、つないだ iPhone・iPad から、Apple が署名した Hakobune の購入の記録（App Store の購入記録。商品・購入日時・期限・取引番号・国や地域などが入ります）を受け取り、Apple の署名と中身をこのパソコンの中で確かめます。保存するのは上の項目だけで、取引番号などほかの中身は保存せず、BCNOFNe やほかへ送ることもありません。</li>
             </ul>
             <h5>利用目的</h5>
@@ -403,6 +404,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             <ul>
               <li>Clipboard: read when you press "Send Copied Item". Also, just before Hakobune puts a received item on the clipboard, it reads the text currently on the clipboard and keeps it only in the app's memory so that you can go back to it ("Restore Previous Copy"); this is not written to a file, not sent anywhere, and is gone when the app quits. Hakobune never reads the clipboard otherwise.</li>
               <li>It uses the local network for discovery (mDNS), so that your iPhone and other computers can find it, and for sending. When you use "Send with Hakobune" from a file's right-click menu (in the Flatpak version, Open With → Send with Hakobune), it takes only the files you chose.</li>
+              <li>Automatic start: Hakobune starts when you log in to your computer so it can receive (the .deb version places a startup entry in ~/.config/autostart in your home folder; the Flatpak version asks the desktop's background-apps feature). You can turn this off with "Start at Login" in "More".</li>
               <li>The Linux app has no purchase feature and does not process purchases. Only when you use Fleet, it receives from your connected iPhone or iPad the Hakobune purchase record signed by Apple (an App Store purchase record containing the product, purchase date, expiry, transaction ID, country or region, and so on) and checks Apple's signature and its contents on this computer. It saves only the items listed above, does not save the transaction ID or other contents, and does not send it to BCNOFNe or anyone else.</li>
             </ul>
             <h5>Purposes</h5>
