@@ -1,5 +1,10 @@
 # CHANGELOG — bcnofne-hub
 
+## 2026-12-12 — 扶養メーターのプライバシーポリシーを RevenueCat の実物に合わせる（ブランチ fix/fuyou-meter-privacy-revenuecat・未公開）
+
+- 法務部 TASK-23e292。1.0 から PRO の課金に RevenueCat が入っとるのに「一切収集しません・通信しません」のままやった。`fuyou-meter/privacy/`：送る物（匿名 ID・商品・購入日時・端末の種類と OS 版）・RevenueCat・削除の頼み方・未成年の購入を書き足し、App Store の App プライバシー（購入履歴・関連付けなし・機能＋アナリティクス・トラッキングなし）とそろえた。連絡先は個人のメールからお問い合わせフォームへ。配信は日本だけなので日本語だけ（マスター 2026-12-12）
+- `fuyou-meter/`：「データは iPhone の中だけ」を「入力した記録は iPhone の中だけ」に（FAQ・説明・構造化データ）
+
 ## 2026-12-11 (3) — 英語トップから Shikeraccho を外す（ブランチ fix/en-drop-shikeraccho・未公開）
 
 - マスター「時化らっちょは制作が止まっとるけん、英語版にはまだ載せんでよか」。`src/pages/en/index.astro`：主役枠は Hakobune だけに。前にあった Shikeraccho の小カードも戻さん（英語ページには載せん）。日本語トップはダブルのまま
