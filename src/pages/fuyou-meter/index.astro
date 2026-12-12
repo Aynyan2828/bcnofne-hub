@@ -21,14 +21,14 @@ const FAQ_JA = [
   ['交通費は年収に入りますか？', '社会保険の壁（130・150・180 万円）は交通費込みで数え、税の壁は交通費を除いて数えます。アプリはこの違いを自動で分けて計算します。'],
   ['バイトを掛け持ちしています。合計で見られますか？', '扶養メーター PRO で、勤務先ごとの時給・交通費・割増をまとめて合計し、壁までの残りを判定できます。'],
   ['勤務先の決まりなど、自分で決めた上限も使えますか？', '使えます。名前と金額、交通費を含めるかを決めて、自分の壁を作れます（無料）。'],
-  ['データはどこに保存されますか？ログインは要りますか？', 'ログインは不要で、データは iPhone の中だけに保存します。PRO の iCloud バックアップは自分の iCloud に保存します。'],
+  ['データはどこに保存されますか？ログインは要りますか？', 'ログインは不要で、入力した記録は iPhone の中だけに保存します（PRO の購入の確認だけ Apple と RevenueCat を通ります）。PRO のバックアップは自分で選んだ保存先（iCloud Drive など）に保存します。'],
   ['無料で使えますか？', '基本の機能は無料です。扶養メーター PRO（月額 300 円、または買い切り 1,500 円）で、年末の着地予測・掛け持ちの合算・ホーム画面ウィジェット・壁が近づいた時の通知・働き損ゾーンの表示・iCloud バックアップが使えます。'],
   ['計算結果はそのまま信じて大丈夫ですか？', '計算は目安です。実際の給料や扶養の判定は、勤務先・健康保険組合・税務署の判断によります。気になる時は勤務先や専門家に確認してください。'],
 ];
 const FAQ_EN = [
   ['What is Fuyou Meter?', 'An iPhone app for part-time workers and students in Japan who want to stay under the income thresholds for dependent status (the "fuyou walls"). Log your hours and it shows how much more you can earn, in yen and in hours, before you reach the threshold that applies to you.'],
   ['Which thresholds does it use?', 'The 2026 Japanese rules: 1.3 million yen for social insurance (1.5 million for ages 19–22 other than spouses, 1.8 million for 60+), 1.36 million for the spouse and dependent deductions, 1.59 million for the special relative deduction (ages 19–22) and 1.78 million for your own income tax.'],
-  ['Is my data sent anywhere?', 'No. No login is needed and data stays on your iPhone. The optional PRO iCloud backup is saved to your own iCloud.'],
+  ['Is my data sent anywhere?', 'Your records are not. No login is needed and the records you enter stay on your iPhone. Only PRO purchases are checked through Apple and RevenueCat (an anonymous ID and purchase history, never linked to you). The optional PRO backup is saved wherever you choose, such as your own iCloud Drive.'],
 ];
 
 const jsonLd = [
@@ -46,7 +46,7 @@ const jsonLd = [
     installUrl: storeJa,
     sameAs: [storeJa],
     image: new URL(icon.src, Astro.site).href,
-    description: 'パート・学生バイトの給料を記録して、2026 年基準の扶養の壁（130・136・150・159・178・180 万円）まで「あと何円・あと何時間」働けるかを見せる iPhone アプリ。関係ある壁だけを判定、深夜・残業・休日の割増を自動計算、社保の壁は交通費込み。ログイン不要・データは iPhone の中だけ。 / An iPhone app that tracks part-time pay and shows how much more you can earn before reaching Japan\'s 2026 dependent-status income thresholds.',
+    description: 'パート・学生バイトの給料を記録して、2026 年基準の扶養の壁（130・136・150・159・178・180 万円）まで「あと何円・あと何時間」働けるかを見せる iPhone アプリ。関係ある壁だけを判定、深夜・残業・休日の割増を自動計算、社保の壁は交通費込み。ログイン不要・入力した記録は iPhone の中だけ。 / An iPhone app that tracks part-time pay and shows how much more you can earn before reaching Japan\'s 2026 dependent-status income thresholds.',
     featureList: [
       '扶養の壁まで あと何円・あと何時間 のメーター',
       'あなたに関係ある壁だけを判定（扶養の相手・年齢・学生・勤務先の人数・週の時間）',
@@ -73,7 +73,7 @@ const jsonLd = [
 ---
 <BaseLayout
   title="扶養メーター｜扶養の壁まであといくら働ける？パート・学生の給料管理アプリ"
-  description="パート・学生バイトの給料を記録して、2026 年基準の扶養の壁（130・136・178 万円ほか）まで「あと何円・あと何時間」働けるかを見せる iPhone アプリ。関係ある壁だけを判定、割増は自動計算。基本無料・ログイン不要・データは iPhone の中だけ。"
+  description="パート・学生バイトの給料を記録して、2026 年基準の扶養の壁（130・136・178 万円ほか）まで「あと何円・あと何時間」働けるかを見せる iPhone アプリ。関係ある壁だけを判定、割増は自動計算。基本無料・ログイン不要・入力した記録は iPhone の中だけ。"
   extraJsonLd={jsonLd}
 >
   {/* Safari で開くと、上に「App Store で入手」の帯が出る（Apple のスマートバナー） */}
@@ -91,7 +91,7 @@ const jsonLd = [
 
       <p><a class="btn" href={storeJa}>App Store でダウンロード</a></p>
 
-      <p>扶養メーターは、パートや学生バイトの給料を記録して、扶養の壁まで「あと何円・あと何時間」働けるかをメーターで見せる iPhone アプリです。壁の金額は 2026 年（令和8年分）の基準。機関士AI の AYN が、壁が近づいたらそっと知らせます。ログインは不要で、データは iPhone の中だけに保存します。</p>
+      <p>扶養メーターは、パートや学生バイトの給料を記録して、扶養の壁まで「あと何円・あと何時間」働けるかをメーターで見せる iPhone アプリです。壁の金額は 2026 年（令和8年分）の基準。機関士AI の AYN が、壁が近づいたらそっと知らせます。ログインは不要で、入力した記録は iPhone の中だけに保存します。</p>
 
       <h2 class="h3">できること</h2>
       <ul>
