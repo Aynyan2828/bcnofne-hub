@@ -114,7 +114,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             <h4 class="os-title">Windows</h4>
             <h5>取り扱う情報（パソコンの中だけにあり、BCNOFNe には届きません）</h5>
             <ul>
-              <li>つないだ iPhone・iPad：番号（アプリが作る乱数）、名前（利用者が iPhone の Hakobune に自分で入れた名前。空なら「iPhone」）、iPhone か iPad かの別（一覧に出す絵を選ぶためだけに使います）、つないだ日時、最後に通信した日時、その端末専用の鍵。</li>
+              <li>つないだ iPhone・iPad：番号（アプリが作る乱数）、名前（利用者が iPhone の Hakobune に自分で入れた名前。空なら「iPhone」）、iPhone か iPad かの別（一覧に出す絵を選ぶためだけに使います）、iPhone・iPad が名乗った「乗組員」の絵の名前（一覧に出す絵を選ぶためだけに使います。「おまかせ」の時は無し）、つないだ日時、最後に通信した日時、その端末専用の鍵。</li>
               <li>つないだパソコン：名前、最後に通信できた IP アドレスとポート番号、OS の種類、「乗組員」の絵の名前、そのパソコン専用の鍵。</li>
               <li>つなぐための QR コードの鍵。</li>
               <li>受け取りの記録：受け取ったファイルの名前・大きさ・時刻・保存先と、送りごとの識別番号。</li>
@@ -338,7 +338,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             <h4 class="os-title">Windows</h4>
             <h5>Information we handle (kept only on your PC; it never reaches BCNOFNe)</h5>
             <ul>
-              <li>Connected iPhones and iPads: number (a random value the app creates), name (the name you typed in Hakobune on iPhone; "iPhone" if blank), whether it is an iPhone or an iPad (only used to pick the picture shown in the list), when connected, when last in contact, and a key for that device.</li>
+              <li>Connected iPhones and iPads: number (a random value the app creates), name (the name you typed in Hakobune on iPhone; "iPhone" if blank), whether it is an iPhone or an iPad (only used to pick the picture shown in the list), the name of the "crew" picture the iPhone or iPad chose (only used to pick the picture shown in the list; none when set to Auto), when connected, when last in contact, and a key for that device.</li>
               <li>Connected PCs: name, the IP address and port last used to reach it, OS type, the name of its "crew" picture, and a key for that PC.</li>
               <li>The QR code key used for connecting.</li>
               <li>Receive records: names, sizes, times and save locations of received files, and an ID for each transfer.</li>
