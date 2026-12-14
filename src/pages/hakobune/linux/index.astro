@@ -33,7 +33,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <li>入れる先は「ユーザー」のまま「インストール」を押します。<strong>押すのは 1 回だけ</strong>で大丈夫です。もう一度押すと「already installed（もう入っています）」と出ますが、入っているので閉じてかまいません。</li>
         <li>アプリ一覧から Hakobune を開きます。</li>
       </ol>
-      <p>Flatpak 版は、受け取ったファイルを「ダウンロード」フォルダに置きます。</p>
+      <p>受け取ったファイルは、最初は「ダウンロード」フォルダに置きます。「そのほか」の「受け取りフォルダを変える…」で別のフォルダも選べます（Flatpak 版では、デスクトップのファイル選びの画面で選んだフォルダにだけ書けるようになります）。</p>
 
       <h3>Hakobune の場所（トレイ）</h3>
       <p>Hakobune は画面のパネルの時計の並びに、帆の船のマークで住んでいます。マークを押すと、iPhone とつなぐ・受け取りフォルダ・設定のメニューが出ます。窓を閉じても動き続けます。</p>
@@ -42,11 +42,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <li>Raspberry Pi：画面の右上。</li>
         <li>GNOME（Ubuntu など）：トレイを出す拡張（AppIndicator）が無いとマークが出ません。その時もアプリ一覧から Hakobune を開けば窓が出て、同じことができます。</li>
       </ul>
-      <p>初めて開いた時は「Hakobune へようこそ」の案内が出ます。あとから見る時は「そのほか」→「使い方を見る…」。ログインした時に自動で立ち上がります（「そのほか」で切れます）。</p>
+      <p>初めて開いた時は「Hakobune へようこそ」の案内が出ます。あとから見る時は「そのほか」→「使い方を見る…」。ログインした時に自動で立ち上がります（「そのほか」の「ログインした時に立ち上げる」で切れます）。Flatpak 版では、初めて開いた時にデスクトップから「裏で動かしてよいか」を聞かれることがあります。許すと、ログインした時に立ち上がります。</p>
 
       <h3>iPhone とつなぐ（QR）</h3>
       <ol>
-        <li>Hakobune のメニューか窓で「iPhone とつなぐ（QR を出す）」を押します。</li>
+        <li>Hakobune のメニューか窓で「iPhone・iPad とつなぐ（QR を出す）」を押します。</li>
         <li>iPhone の Hakobune で「パソコンを足す」を押して、画面の QR を読みます（1 回だけ。同じ Wi-Fi で）。</li>
         <li>iPhone に出る照合の 4 文字が、パソコンの画面と同じか確かめます。</li>
       </ol>
@@ -58,27 +58,29 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <li>届いたファイルは受け取りフォルダ（ふだんは「ダウンロード」）に、届いた文はクリップボードに入ります。「さっき届いた荷物」の一覧から押して、もう一度コピーすることもできます。</li>
         <li>炎の印の文は使い捨てです。コピーしたら一覧から消えます。届いた文はクリップボードの履歴（KDE の Klipper など）に残しません。</li>
         <li>届いたら画面の端に知らせが出ます。知らせの仕組みが無い画面（Raspberry Pi など）では、Hakobune の小さな知らせ窓が数秒出ます。</li>
-        <li>Linux から iPhone へ：「iPhone へ送る」の「コピーした物を送る」か「ファイルを送る…」。iPhone で Hakobune を開くと届きます。</li>
+        <li>Linux から iPhone・iPad へ：窓の「iPhone・iPad へ送る」に、つないだ端末が 1 台ずつ並びます。送りたい端末の「コピーした物」か「ファイル…」を押します（トレイの「iPhone・iPad へ送る」からも同じ）。その端末で Hakobune を開くと届きます。</li>
+        <li>ファイルの右クリックから：.deb 版はファイルの右クリック →「Hakobune で送る」、Flatpak 版は右クリック →「このアプリで開く」→「Hakobune で送る」。送り先を選ぶ窓が出ます。</li>
       </ul>
 
       <h3>パソコン同士で送る（PC とつなぐ）</h3>
-      <p>Hakobune の入ったパソコン同士（Linux・Windows など）でも送れます。つなぐのは同じ Wi-Fi で、向きは片方ずつです。</p>
+      <p>Hakobune の入ったパソコン同士（Linux・Windows・Mac）でも送れます。つなぐのは同じ Wi-Fi でします。</p>
       <ol>
-        <li>受け取るパソコンで「そのほか」→「PC とつなぐ（番号を出す）…」。8 文字の番号が出ます（1 台だけ・10 分）。</li>
-        <li>送るパソコンで「そのほか」→「PC を足す（番号を打つ）…」。相手を選んで番号を打ち、「つなぐ」。</li>
+        <li>受け取るパソコンで「そのほか」→「PC：番号を出す…」（トレイでは「PC とつなぐ（番号を出す）…」）。8 文字の番号が出ます（1 台だけ・10 分）。</li>
+        <li>送るパソコンで「そのほか」→「PC：番号を打つ…」（トレイでは「PC を足す（番号を打つ）…」）。相手を選んで番号を打ち、「つなぐ」。</li>
         <li>両方に出る照合コードを見比べて、受け取る側で「合っとる」、送る側で「同じ」を押します。違っていたら「違う」（つながりません）。</li>
-        <li>あとは送る側の「PC へ送る」から、コピーした物かファイルを送れます。逆向きにも送る時は、相手側でも同じ手順をします。</li>
+        <li>あとは送る側の「PC へ送る」から、コピーした物かファイルを送れます。両方の Hakobune が 1.0.0 以降なら、つないだ相手からもこのパソコンへ送れます（古い版の相手とは片方ずつなので、逆向きは相手側でも同じ手順をします）。</li>
+        <li>同じパソコンが受け取りと送り先の両方に入っている時は、「そのほか」で 1 枚のカード（送り合い）にまとまります。「外す…」で両方外れます。</li>
       </ol>
 
       <h3>外から送る（Pro・Hakobune Fleet）</h3>
       <p>別途ご自身で設定した Tailscale のネットワーク経由で、外出先からこのパソコンに送れます。ご利用には Tailscale のアカウントとアプリが別途必要です。Tailscale がオンの時に使えます。</p>
       <ol>
         <li>Tailscale の公式の案内に沿って、iPhone とこのパソコンに Tailscale を入れ、同じアカウントでサインインしてオンにします。</li>
-        <li>Hakobune の「そのほか」→「外からの道を iPhone に渡す（QR）…」を押します。</li>
+        <li>Hakobune の窓の「そのほか」の「アプリと外から」で「外からの道を iPhone・iPad に渡す（QR）…」を押します（トレイの「そのほか」からも出せます）。QR が読めない時は、QR の下の「リンクをコピー」で写したリンクを iPhone の Safari のアドレス欄に貼って開きます。</li>
         <li>iPhone の Hakobune の「外から送る」カードで「道の QR を読む」を押して、その QR を読みます。</li>
         <li>iPhone の Wi-Fi を切って「試しに 1 行送る」で確かめます。</li>
       </ol>
-      <p>詳しくは <a href={`${base}/hakobune/tailscale/`}>外から送る（Tailscale）のはじめ方</a> をご覧ください。大きいファイルの速さは、お使いの回線によって変わります。</p>
+      <p>詳しくは <a href={`${base}/hakobune/tailscale/#linux`}>外から送る（Tailscale）のはじめ方</a> をご覧ください。大きいファイルの速さは、お使いの回線によって変わります。</p>
 
       <h3>画面の無い Raspberry Pi で使う</h3>
       <p>モニターをつながない Raspberry Pi でも、窓の無い受け取り役（hakobune-recv）で受け取れます。.deb を入れると一緒に入っています。ほかのパソコンから ssh でつないで、次の順に進めます。</p>
@@ -124,7 +126,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>Keep "User" selected and click "Install" <strong>once</strong>. If you click it again, it says the app is already installed. It is, so you can close the message.</li>
           <li>Open Hakobune from your app list.</li>
         </ol>
-        <p>The Flatpak version saves received files in your Downloads folder.</p>
+        <p>Received files go to your Downloads folder at first. You can pick another folder with "Change Receive Folder…" under More (in the Flatpak version, Hakobune can then write only to the folder you chose in your desktop's file chooser).</p>
 
         <h3>Where Hakobune lives (the tray)</h3>
         <p>Hakobune lives as a sailboat icon in your panel, near the clock. Click it for connecting an iPhone, the receive folder and settings. It keeps running when you close the window.</p>
@@ -133,11 +135,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>Raspberry Pi: top right.</li>
           <li>GNOME (Ubuntu and similar): tray icons need the AppIndicator extension. Without it, open Hakobune from your app list to use the window instead.</li>
         </ul>
-        <p>The first time you open it, a "Welcome to Hakobune" guide appears. To see it later, choose More → "How to Use Hakobune…". Hakobune starts when you log in (you can turn this off under More).</p>
+        <p>The first time you open it, a "Welcome to Hakobune" guide appears. To see it later, choose More → "How to Use Hakobune…". Hakobune starts when you log in (turn this off with "Start at login" under More). In the Flatpak version, your desktop may ask the first time whether Hakobune may run in the background. If you allow it, Hakobune starts when you log in.</p>
 
         <h3>Connect your iPhone (QR code)</h3>
         <ol>
-          <li>Choose "Connect iPhone (Show QR Code)" from the Hakobune menu or window.</li>
+          <li>Choose "Connect iPhone/iPad (Show QR Code)" from the Hakobune menu or window.</li>
           <li>In Hakobune on your iPhone, tap "Add a Computer" and scan the QR code (just once, on the same Wi-Fi).</li>
           <li>Check that the 4-character code on your iPhone matches the one on your computer.</li>
         </ol>
@@ -149,27 +151,29 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>Files go to the receive folder (normally Downloads). Text goes to the clipboard. You can copy it again from the "Just Arrived" list.</li>
           <li>Text marked with a flame is use-once: it is removed from the list after you copy it. Received text isn't kept in clipboard history (such as KDE Klipper).</li>
           <li>A notification appears when something arrives. On screens without a notification service (such as Raspberry Pi), Hakobune shows its own small notice for a few seconds.</li>
-          <li>From Linux to your iPhone: under "Send to iPhone", choose "Send Copied Item" or "Send File…". It arrives when you open Hakobune on your iPhone.</li>
+          <li>From Linux to your iPhone or iPad: under "Send to iPhone/iPad" in the window, each connected device has its own row. Click "Copied Item" or "File…" on the device you want (the same is in the tray's "Send to iPhone/iPad"). It arrives when you open Hakobune on that device.</li>
+          <li>From a file's right-click menu: in the .deb version, right-click a file → "Send with Hakobune". In the Flatpak version, right-click → Open With → "Send with Hakobune". A window opens to choose where to send it.</li>
         </ul>
 
         <h3>Sending between computers (Connect a PC)</h3>
-        <p>Computers with Hakobune (Linux, Windows and others) can send to each other. Connect on the same Wi-Fi. Each connection goes one way.</p>
+        <p>Computers with Hakobune (Linux, Windows and Mac) can send to each other. Connect on the same Wi-Fi.</p>
         <ol>
-          <li>On the receiving computer, choose More → "Connect a PC (Show Code)…". An 8-character code appears (one computer only, for 10 minutes).</li>
-          <li>On the sending computer, choose More → "Add a PC (Enter Code)…", pick the computer, type the code and click "Connect".</li>
+          <li>On the receiving computer, choose More → "PC: Show Code…" (in the tray, "Connect a PC (Show Code)…"). An 8-character code appears (one computer only, for 10 minutes).</li>
+          <li>On the sending computer, choose More → "PC: Enter Code…" (in the tray, "Add a PC (Enter Code)…"), pick the computer, type the code and click "Connect".</li>
           <li>Compare the check code on both screens. Click "They Match" on both. If they differ, click "Different" (it won't connect).</li>
-          <li>Then send from "Send to PC" on the sending computer. To send the other way too, repeat the steps from the other side.</li>
+          <li>Then send from "Send to PC" on the sending computer. If both computers have Hakobune 1.0.0 or later, the other computer can send to this one too (with an older version, connections go one way, so repeat the steps from the other side).</li>
+          <li>When the same computer is both a receiver and a send-to target, More shows it as one card (both ways). "Remove…" removes both.</li>
         </ol>
 
         <h3>Send from anywhere (Pro / Hakobune Fleet)</h3>
         <p>Send to this computer while you are away, over your own Tailscale network, which you set up separately. Requires a separate Tailscale account and app. It works when Tailscale is on.</p>
         <ol>
           <li>Following Tailscale's official instructions, install Tailscale on your iPhone and this computer, sign in to the same account on both and turn it on.</li>
-          <li>In Hakobune, choose More → "Give Remote Route to iPhone (QR)…".</li>
+          <li>In the Hakobune window, open More and, under "App &amp; Remote", click "Give Remote Route to iPhone/iPad (QR)…" (also in the tray's More). If you can't scan it, click "Copy Link" below the QR code and open the link by pasting it into Safari's address bar on your iPhone.</li>
           <li>On your iPhone, in the Send from anywhere card in Hakobune, tap "Scan Route QR Code" and scan it.</li>
           <li>Turn off Wi-Fi on your iPhone and tap "Send a Test Line" to check.</li>
         </ol>
-        <p>See <a href={`${base}/hakobune/tailscale/#en`}>Send from anywhere (Tailscale)</a> for details. Speed for large files depends on your connection.</p>
+        <p>See <a href={`${base}/hakobune/tailscale/#en-linux`}>Send from anywhere (Tailscale)</a> for details. Speed for large files depends on your connection.</p>
 
         <h3>Using a Raspberry Pi without a screen</h3>
         <p>On a Raspberry Pi with no monitor, use the windowless receiver (hakobune-recv), which comes with the .deb. Connect from another computer over ssh and follow these steps.</p>
