@@ -99,7 +99,8 @@ export async function loadEntities() {
   return { apps, channels, music, releases, spotify, podcast, social };
 }
 
-const isReleased = (price: string) => price !== '制作中';
+// 制作中・近日公開は未配信扱い（2026-12-11 Hakobune）
+const isReleased = (price: string) => !['制作中', '近日公開'].includes(price);
 const priceOf = (price: string) => (price === '無料' || price === '基本無料' ? '0' : undefined);
 
 /** 公式ハブのトップ用の JSON-LD @graph（Organization ほか全部） */

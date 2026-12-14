@@ -40,8 +40,10 @@ const line = (title: string, url: string, summary: string) => `- [${title}](${ur
 
 export const GET: APIRoute = async () => {
   const { apps, channels, releases, spotify, social } = await loadEntities();
-  const released = apps.filter((a) => a.data.price !== '制作中');
-  const wip = apps.filter((a) => a.data.price === '制作中');
+  // 制作中・近日公開は未配信側（2026-12-11 Hakobune、structured-data.ts・apps.json.ts と揃える）
+  const UNRELEASED = ['制作中', '近日公開'];
+  const released = apps.filter((a) => !UNRELEASED.includes(a.data.price));
+  const wip = apps.filter((a) => UNRELEASED.includes(a.data.price));
   const eps = releases.filter((r) => r.data.kind !== 'single');
   const singles = sortSingles(releases.filter((r) => r.data.kind === 'single'));
 
