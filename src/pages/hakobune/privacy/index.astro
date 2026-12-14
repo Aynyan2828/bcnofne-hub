@@ -190,6 +190,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             <h5>保存場所と外部送信</h5>
             <ul>
               <li>受け取ったファイルは選んだフォルダ（最初は「ダウンロード」）に置き、文はクリップボードに入れます。画面の無いパソコンでは、文を「ダウンロード」に .txt のファイルで残します。届いたことは画面の知らせでお知らせし、知らせにはファイルの名前を表示します。</li>
+              <li>Flatpak 版で「ダウンロード」以外のフォルダを選ぶと、デスクトップのファイル選びの仕組みを通して、選んだフォルダにだけ書けるようになります。</li>
               <li>つないだ端末の一覧、鍵、設定、記録を、利用者のホームフォルダの中のアプリ用のフォルダ（.deb 版は ~/.local/share/hakobune、Flatpak 版は ~/.var/app/com.bcnofne.Hakobune の中）に保存します。.deb 版を外しても、このフォルダは残ります。消す時はこのフォルダを消してください。Flatpak 版は、外す時にデータもあわせて消す指定ができます。受け取ったファイルは、選んだフォルダに残ります。</li>
               <li>動作の記録は 4 MB、受け取りの記録は 2 MB を超えると、それまでの分を 1 つ前の分として残して新しく書き始め、その前の分は消えます。アプリ用のフォルダの中のファイルを消すことで、ご自身で消せます。</li>
               <li>Linux から iPhone へ送る物は、受け取られるまで Linux の中の「送り棚」に最長 7 日置き、受け取られたら消します。</li>
@@ -414,6 +415,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             <h5>Storage and transmission</h5>
             <ul>
               <li>Received files go to the folder you chose (Downloads by default) and text goes to the clipboard. On a computer with no screen, text is saved in Downloads as a .txt file. Arrivals are shown as on-screen notifications, which include the file name.</li>
+              <li>In the Flatpak version, if you choose a folder other than Downloads, Hakobune gets permission to write only to that folder through the desktop's file chooser.</li>
               <li>The list of connected devices, keys, settings and records are stored in the app's folder inside your home folder (~/.local/share/hakobune for the .deb version; inside ~/.var/app/com.bcnofne.Hakobune for the Flatpak version). Removing the .deb version does not remove this folder; delete the folder to remove them. The Flatpak version can be told to delete its data when you uninstall it. Files you received stay in the folder you chose.</li>
               <li>When the activity log passes 4 MB or the receive records pass 2 MB, the existing part is kept as the previous file and a new one is started; the part before that is deleted. You can delete them yourself by deleting the files in the app's folder.</li>
               <li>Items going from Linux to your iPhone wait on the send shelf on that computer for up to 7 days until they are picked up, and are deleted once picked up.</li>
