@@ -24,8 +24,7 @@ import shotCopy from '../../assets/hakobune/shot_iphone_copy.png';
 import shotIpad from '../../assets/hakobune/shot_ipad.png';
 import shotWinJa from '../../assets/hakobune/shot_windows_ja.png';
 import shotWinEn from '../../assets/hakobune/shot_windows_en.png';
-import shotLinuxJa from '../../assets/hakobune/shot_linux_ja.png';
-import shotLinuxEn from '../../assets/hakobune/shot_linux_en.png';
+import shotLinux from '../../assets/hakobune/shot_linux_pi.png';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const pageUrl = new URL(`${base}/hakobune/`, Astro.site).href;
 
@@ -118,13 +117,13 @@ const T = {
       ['押した物だけ', '自動で同期はしません。送るのは、自分で押した物だけです。'],
     ],
     shotsHead: '実際の画面',
-    shotsNote: 'シミュレーターと見本のデータで撮った画面です。Linux の画面は Xfce のデスクトップで撮りました。',
+    shotsNote: 'シミュレーターと見本のデータで撮った画面です。Linux の画面は Raspberry Pi の実機で撮り、パソコンの名前を 1 か所ぼかしています。',
     shots: [
       { img: 'copy', cap: 'iPhone：コピーした物を「ペースト」で送る', alt: 'iPhone の Hakobune。iPad とつながっていて、コピーした物を送るペーストボタンがある画面' },
       { img: 'sent', cap: 'iPhone：送った物の一覧', alt: 'iPhone の Hakobune。iPad へ送った文が送った物の一覧に 1 件並んだ画面' },
       { img: 'ipad', cap: 'iPad：iPhone とつながった画面', alt: 'iPad の Hakobune。iPhone 17 とつながっとるよ、と表示された画面' },
       { img: 'win', label: 'Windows の受け取りの窓（4 枚目）：', cap: 'Windows：届いた物が右下の窓に並ぶ', more: 'コピーした文はそのまま貼れて、写真やファイルは受け取りフォルダへ。この窓から iPhone・iPad へ送ることもできます。Windows 10・11（64 ビット）で使えて、無料です。', alt: 'Windows の Hakobune の受け取りの窓。写真・文・PDF が届いた一覧' },
-      { img: 'linux', label: 'Linux の窓（5 枚目）：', cap: 'Linux：パネルの帆の船から開く窓', more: '届いた文はクリップボードへ、写真やファイルは受け取りフォルダへ。この窓から iPhone・iPad へ送ることもできます。Raspberry Pi（64 ビット）や Bazzite などで使えて、無料です。', alt: 'Linux（Xfce のデスクトップ）の Hakobune の窓。上のパネルに帆の船のマークがあり、「受け取れるよ」と表示された画面' },
+      { img: 'linux', label: 'Linux の窓（5 枚目）：', cap: 'Linux（Raspberry Pi）：届いた物と送り先が並ぶ窓', more: '届いた文はクリップボードへ、写真やファイルは受け取りフォルダへ。この窓から iPhone・iPad へ送ることもできます。Raspberry Pi（64 ビット）や Bazzite などで使えて、無料です。', alt: 'Raspberry Pi の Hakobune の窓。届いた写真・音声ファイルの一覧と、iPhone・iPad・パソコンへ送るボタンが並んだ画面' },
     ],
     privacyHead: 'サーバーを通さず、直接',
     devHead: 'つながる機器',
@@ -170,13 +169,13 @@ const T = {
       ['Only what you tap', 'Nothing syncs on its own. Only what you tap is sent.'],
     ],
     shotsHead: 'Real screens',
-    shotsNote: 'Captured on simulators with sample data. The app screens are in Japanese; the Windows and Linux screens show the English version. The Linux screen was taken on an Xfce desktop.',
+    shotsNote: 'Captured on simulators with sample data. The app screens are in Japanese; the Windows screen shows the English version. The Linux screen is from a real Raspberry Pi, with one computer name blurred.',
     shots: [
       { img: 'copy', cap: 'iPhone: send what you copied with Paste', alt: 'Hakobune on iPhone, connected to an iPad, with the Paste button for sending copied items' },
       { img: 'sent', cap: 'iPhone: your sent items', alt: 'Hakobune on iPhone showing one text sent to an iPad in the sent list' },
       { img: 'ipad', cap: 'iPad: connected to an iPhone', alt: 'Hakobune on iPad showing it is connected to an iPhone 17' },
       { img: 'win', label: 'Windows receive window (4th screen): ', cap: 'Windows: arrivals in the corner window', more: 'Copied text is ready to paste; photos and files go to the receive folder. You can also send to your iPhone or iPad from this window. Works on Windows 10 and 11 (64-bit), free.', alt: 'Hakobune receive window on Windows listing a photo, text and PDF that arrived' },
-      { img: 'linux', label: 'Linux window (5th screen): ', cap: 'Linux: the window from the sailboat in the panel', more: 'Received text goes to the clipboard; photos and files go to the receive folder. You can also send to your iPhone or iPad from this window. Works on Raspberry Pi (64-bit), Bazzite and more, free.', alt: 'Hakobune window on Linux (Xfce desktop), with the sailboat icon in the top panel and Ready to receive shown' },
+      { img: 'linux', label: 'Linux window (5th screen): ', cap: 'Linux (Raspberry Pi): arrivals and send targets', more: 'Received text goes to the clipboard; photos and files go to the receive folder. You can also send to your iPhone or iPad from this window. Works on Raspberry Pi (64-bit), Bazzite and more, free.', alt: 'Hakobune window on a Raspberry Pi listing received photos and an audio file, with buttons to send to iPhone, iPad and computers' },
     ],
     privacyHead: 'Direct, not through a server',
     devHead: 'Works with',
@@ -192,7 +191,7 @@ const T = {
     contactHead: 'Contact',
   },
 };
-const shotOf = (l, k) => ({ copy: shotCopy, sent: shotSent, ipad: shotIpad, win: l === 'ja' ? shotWinJa : shotWinEn, linux: l === 'ja' ? shotLinuxJa : shotLinuxEn })[k];
+const shotOf = (l, k) => ({ copy: shotCopy, sent: shotSent, ipad: shotIpad, win: l === 'ja' ? shotWinJa : shotWinEn, linux: shotLinux })[k];
 ---
 <BaseLayout title="Hakobune（ハコブネ）｜iPhone・iPad・Mac・Windows・Linux で写真もコピーも送る / Send between iPhone, iPad, Mac, Windows and Linux" description="iPhone・iPad・Mac・Windows・Linux のあいだで、写真・ファイル・コピーした文を押して送り合うアプリ Hakobune。同じ Wi-Fi で直接、外出先からも（Pro・Hakobune Fleet）。基本無料。" extraJsonLd={jsonLd}>
   <main id="main" class="section hk">
