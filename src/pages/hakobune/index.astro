@@ -16,7 +16,7 @@ const FAQ_JA = [
   ['写真やファイルも送れますか？', 'はい。写真・動画・PDF などのファイルを、共有メニューから元のまま送れます。パソコンからも、ファイルや写真、コピーした物を iPhone・iPad やほかのパソコンに送れます。'],
   ['BCNOFNe のサーバーを通りますか？', '通りません。同じ Wi-Fi の中では、送る機器と受け取る機器のあいだを暗号化して直接運びます。インターネットが止まっていても、同じ Wi-Fi の中なら送れます。外出先から送る時（Pro・Hakobune Fleet）は、ご自身で設定した Tailscale のネットワーク（インターネット越し）を通りますが、中身は暗号化したままで、BCNOFNe のサーバーは通りません。'],
   ['AirDrop とどう違いますか？', 'Hakobune は AirDrop とは別の独自の仕組みです。コピーした文をそのままパソコンのクリップボードに入れられること、Windows や Linux のパソコンとも送り合えること、パソコンから置いた物を iPhone・iPad が開いた時に受け取れることが特徴です。'],
-  ['料金は？', 'iPhone・iPad の Hakobune は基本無料（1 日に送れる回数に上限あり・送り先のパソコンや iPad は 1 台まで）です。Hakobune Pro（買い切り）で回数の上限がなくなり、Hakobune Fleet（年額・月額・買い切り）で送り先を何台でもつなげます。有料プランは iPhone・iPad・Mac の Hakobune（App Store）で買えます。Windows 版・Linux 版は無料で、同じネットワークの中のパソコンどうしは無料で台数の上限なく送り合えます。'],
+  ['料金は？', 'iPhone・iPad の Hakobune は基本無料（1 日に送れる回数に上限あり・送り先のパソコンや iPad は 1 台まで）です。Hakobune Pro（買い切り）で回数の上限がなくなり、Hakobune Fleet（年額・月額・買い切り）で送り先を何台でもつなげます。有料プランは iPhone・iPad の Hakobune（App Store）で買えます。同じ Apple アカウントの Mac にも反映されます。Windows 版・Linux 版は無料で、同じネットワークの中のパソコンどうしは無料で台数の上限なく送り合えます。'],
 ];
 const FAQ_EN = [
   ['Can I send text I copied on my iPhone to my computer?', 'Yes. Tap Paste in Hakobune on iPhone or iPad, use "Send to PC" in Control Center, or use the share sheet. The text arrives on your paired computer (Mac, Windows or Linux) and goes on its clipboard. You send it with a tap; nothing syncs on its own.'],
@@ -24,11 +24,11 @@ const FAQ_EN = [
   ['Can I send photos and files too?', 'Yes. Send photos, videos, PDFs and other files from the share sheet in their original form. From a computer, you can also send files, photos and copied items to your iPhone, iPad or another computer.'],
   ['Does it go through BCNOFNe servers?', 'No. On the same Wi-Fi, what you send travels encrypted directly between the sending and receiving devices. It works on the same Wi-Fi even when the internet is down. When you send from anywhere (Pro / Hakobune Fleet), it goes over your own Tailscale network (across the internet), still encrypted, and never through BCNOFNe servers.'],
   ['How is it different from AirDrop?', 'Hakobune uses its own method, separate from AirDrop. Copied text lands straight on your computer clipboard, it also works with Windows and Linux computers, and items you leave on a computer are picked up when you open Hakobune on your iPhone or iPad.'],
-  ['How much does it cost?', 'Hakobune on iPhone and iPad is free to start, with a daily send limit and one destination computer or iPad. Hakobune Pro (one-time purchase) removes the daily limit. Hakobune Fleet (yearly, monthly or lifetime) lets you pair any number of destinations. Paid plans are bought in Hakobune on iPhone, iPad or Mac (App Store). The Windows and Linux apps are free, and computers on the same network can send to each other for free with no limit on the number of computers.'],
+  ['How much does it cost?', 'Hakobune on iPhone and iPad is free to start, with a daily send limit and one destination computer or iPad. Hakobune Pro (one-time purchase) removes the daily limit. Hakobune Fleet (yearly, monthly or lifetime) lets you pair any number of destinations. Paid plans are bought in Hakobune on iPhone or iPad (App Store) and also apply to a Mac signed in with the same Apple Account. The Windows and Linux apps are free, and computers on the same network can send to each other for free with no limit on the number of computers.'],
 ];
 const jsonLd = [
   {
-    '@type': 'MobileApplication',
+    '@type': 'SoftwareApplication',
     '@id': pageUrl + '#app',
     name: 'Hakobune',
     alternateName: ['ハコブネ', 'Hakobune: Clipboard & Files'],
@@ -73,7 +73,7 @@ const jsonLd = [
         <li><strong>押して送る</strong>：自動で同期はしません。送るのは、自分で押した物だけです。</li>
         <li><strong>外出先から</strong>：「外から送る」（Pro・Hakobune Fleet）は、別途ご自身で設定した Tailscale のネットワーク経由で、外出先からパソコン（Mac・Windows・Linux）に送れます。<a href={`${base}/hakobune/tailscale/`}>はじめ方</a></li>
       </ul>
-      <p>送る中身は、同じ Wi-Fi の中で送る機器と受け取る機器のあいだだけを暗号化して運び、BCNOFNe のサーバーは通りません。インターネットが止まっていても、同じ Wi-Fi の中なら送れます（ゲスト用やホテルの Wi-Fi など、機器どうしが見えない Wi-Fi では使えません）。アカウント登録はいりません。第三者の広告や追跡はありません（無料版には自社アプリのおしらせ枠が出ます）。BCNOFNe や課金の会社に渡るのは購入履歴だけで、課金の会社（RevenueCat）が持ちます。本人には結びつけません。Hakobune は AirDrop とは別の独自の仕組みです。</p>
+      <p>送る中身は、同じ Wi-Fi の中で送る機器と受け取る機器のあいだだけを暗号化して運び、BCNOFNe のサーバーは通りません。インターネットが止まっていても、同じ Wi-Fi の中なら送れます（ゲスト用やホテルの Wi-Fi など、機器どうしが見えない Wi-Fi では使えません）。アカウント登録はいりません。第三者の広告や追跡はありません（無料版には自社アプリのおしらせ枠が出ます）。課金の会社（RevenueCat）に送るのは、iPhone・iPad のアプリからの匿名の番号と購入の記録などだけで、本人には結びつけません（詳しくは<a href={`${base}/hakobune/privacy/`}>プライバシーポリシー</a>）。Hakobune は AirDrop とは別の独自の仕組みです。</p>
 
       <h3>料金</h3>
       <ul>
@@ -81,7 +81,7 @@ const jsonLd = [
         <li><strong>Hakobune Pro</strong>（買い切り）：回数の上限とおしらせ枠がなくなります。送り先は 1 台。</li>
         <li><strong>Hakobune Fleet</strong>（年額・月額・買い切り）：Pro の全部に加えて、送り先を何台でもつなげます。年額・月額は最初の 2 週間が無料のお試しです。</li>
       </ul>
-      <p>有料プランは iPhone・iPad・Mac の Hakobune（App Store）で購入できます。Windows 版・Linux 版は無料で、課金の機能はありません。同じネットワークの中のパソコンどうしの送り合いは、プランに関係なく無料です。</p>
+      <p>有料プランは iPhone・iPad の Hakobune（App Store）で購入できます。同じ Apple アカウントの Mac にも反映されます。Windows 版・Linux 版は無料で、課金の機能はありません。同じネットワークの中のパソコンどうしの送り合いは、プランに関係なく無料です。</p>
 
       <h3>よくある質問</h3>
       <dl class="faq">
@@ -90,7 +90,7 @@ const jsonLd = [
 
       <h3>お問い合わせ</h3>
       <p>不具合・ご要望は <a href={`${base}/#contact`}>お問い合わせ</a>からご連絡ください。</p>
-      <p><a href={`${base}/hakobune/privacy/`}>プライバシーポリシー</a> ・ <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">利用規約（Apple 標準 EULA）</a></p>
+      <p><a href={`${base}/hakobune/privacy/`}>プライバシーポリシー</a> ・ <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">利用規約（iPhone・iPad・Mac：Apple 標準 EULA）</a> ・ <a href={`${base}/hakobune/terms/`}>利用条件（Windows 版）</a></p>
       <p class="note">iPhone・iPad・Mac・AirDrop は Apple Inc. の商標です。Windows は Microsoft Corporation の商標です。Linux は Linus Torvalds 氏の登録商標です。本アプリは Apple 社・Microsoft 社の製品ではありません。Tailscale は Tailscale Inc. の商標です。Hakobune は Tailscale Inc. とは提携しておらず、公認も受けていません。</p>
 
       <hr style="margin: 3rem 0; opacity: .3;" />
@@ -109,7 +109,7 @@ const jsonLd = [
           <li><strong>You choose what to send</strong>: nothing syncs on its own. Only what you tap is sent.</li>
           <li><strong>Away from home</strong>: Send from anywhere (Pro / Hakobune Fleet) works over your own Tailscale network, which you set up separately, to send to your Mac, Windows or Linux computer while you're away. <a href={`${base}/hakobune/tailscale/#en`}>Getting started</a></li>
         </ul>
-        <p>On the same Wi-Fi, what you send is encrypted and travels only between the sending and receiving devices, never through BCNOFNe servers. It works on the same Wi-Fi even when the internet is down (it does not work on Wi-Fi where devices can't see each other, such as guest or hotel Wi-Fi). No account needed. No third-party ads or tracking (the free version shows a small promo banner for our own apps). The only thing shared with us or our payment provider is your purchase history, which is kept by our payment provider (RevenueCat) and is not linked to your identity. Hakobune uses its own method, separate from AirDrop.</p>
+        <p>On the same Wi-Fi, what you send is encrypted and travels only between the sending and receiving devices, never through BCNOFNe servers. It works on the same Wi-Fi even when the internet is down (it does not work on Wi-Fi where devices can't see each other, such as guest or hotel Wi-Fi). No account needed. No third-party ads or tracking (the free version shows a small promo banner for our own apps). Only the iPhone and iPad apps send an anonymous ID and purchase records (and similar details) to our payment provider (RevenueCat), and they are not linked to your identity (see the <a href={`${base}/hakobune/privacy/#en`}>Privacy Policy</a>). Hakobune uses its own method, separate from AirDrop.</p>
 
         <h3>Pricing</h3>
         <ul>
@@ -117,7 +117,7 @@ const jsonLd = [
           <li><strong>Hakobune Pro</strong> (one-time purchase): no daily limit and no promo banner. One destination.</li>
           <li><strong>Hakobune Fleet</strong> (yearly, monthly or lifetime): everything in Pro, plus any number of destinations. The yearly and monthly plans start with a 2-week free trial.</li>
         </ul>
-        <p>Paid plans are bought in Hakobune on iPhone, iPad or Mac (App Store). The Windows and Linux apps are free and have no purchase features. Sending between computers on the same network is free on any plan.</p>
+        <p>Paid plans are bought in Hakobune on iPhone or iPad (App Store) and also apply to a Mac signed in with the same Apple Account. The Windows and Linux apps are free and have no purchase features. Sending between computers on the same network is free on any plan.</p>
 
         <h3>FAQ</h3>
         <dl class="faq">
@@ -126,7 +126,7 @@ const jsonLd = [
 
         <h3>Contact</h3>
         <p>For bug reports or requests, please use the <a href={`${base}/#contact`}>contact form</a>.</p>
-        <p><a href={`${base}/hakobune/privacy/#en`}>Privacy Policy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (Apple Standard EULA)</a></p>
+        <p><a href={`${base}/hakobune/privacy/#en`}>Privacy Policy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (iPhone, iPad and Mac: Apple Standard EULA)</a> · <a href={`${base}/hakobune/terms/#en`}>Terms of Use (Windows app)</a></p>
         <p class="note">iPhone, iPad, Mac and AirDrop are trademarks of Apple Inc. Windows is a trademark of Microsoft Corporation. Linux is the registered trademark of Linus Torvalds. This app is not a product of Apple or Microsoft. Tailscale is a trademark of Tailscale Inc. Hakobune is an independent app and is not affiliated with, endorsed by, or sponsored by Tailscale Inc.</p>
       </div>
     </div>

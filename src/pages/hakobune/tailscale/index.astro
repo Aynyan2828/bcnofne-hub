@@ -20,6 +20,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <p>家の Wi-Fi では今までどおり同じ Wi-Fi で送ります。同じ Wi-Fi が無い所でだけ、Tailscale のネットワークを使います。送る中身は iPhone・iPad とパソコンのあいだで暗号化して運び、BCNOFNe のサーバーは通りません。</p>
 
       <h3>はじめ方</h3>
+      <p>お使いのパソコンを選んでください。</p>
       <div class="os-tabs">
         <nav class="os-tabs__bar" aria-label="はじめ方">
           <a class="os-tabs__tab os-tabs__tab--mac" href="#mac">Mac</a>
@@ -61,14 +62,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </div>
 
       <h3>パソコンどうしで外から送る</h3>
-      <p>Hakobune の入ったパソコンどうし（Mac・Windows・Linux）は、同じネットワークの中なら無料で、台数の上限なく送り合えます。外から（Tailscale 経由で）パソコンに送れるのは、受け取る側のパソコンに Hakobune Fleet の iPhone・iPad がつながっている時です（Mac は、その Mac で Hakobune Fleet を購入している時も使えます）。iPhone・iPad から Fleet の確かめが届いてから 14 日のあいだ有効で、iPhone・iPad がつながるたびに更新されます。</p>
+      <p>Hakobune の入ったパソコンどうし（Mac・Windows・Linux）は、同じネットワークの中なら無料で、台数の上限なく送り合えます。パソコンからパソコンへ外から（Tailscale 経由で）送れるのは、受け取る側のパソコンに Hakobune Fleet の iPhone・iPad がつながっている時です（Mac は、同じ Apple アカウントで Hakobune Fleet を購入している時（購入を復元した Mac）も使えます）。iPhone・iPad からパソコンへ外から送るのは、これまでどおり Pro・Hakobune Fleet で使えます。iPhone・iPad から Fleet の確かめが届いてから 14 日のあいだ有効で、iPhone・iPad がつながるたびに更新されます。</p>
 
       <h3>つながらない時</h3>
       <ul>
         <li>iPhone とパソコンの両方で Tailscale がオンになっているか</li>
         <li>パソコンがスリープしていないか（スリープ中は届きません。iPhone の送り待ちに残り、次に Hakobune を開いた時に送ります）</li>
         <li>ほかの VPN を同時に使っていないか（ぶつかることがあります）</li>
-        <li>Mac では、Hakobune の窓に「Tailscale が見つからんよ」と出ていないか。Windows・Linux では、「外からの道…（QR）…」が灰色になっていないか（灰色の時は、そのパソコンで Tailscale を入れてつなぐと押せるようになります）</li>
+        <li>Mac では、Hakobune の窓に「Tailscale が見つからんよ」と出ていないか。Windows・Linux では、Hakobune の窓の「外からの道（QR）…」が灰色になっていないか（灰色の時や、帆船のマークのメニューに出ない時は、そのパソコンで Tailscale を入れてつなぐと使えるようになります）</li>
       </ul>
       <p>大きいファイルの速さは、お使いの回線（特にモバイル回線の上り）によって変わります。</p>
 
@@ -84,6 +85,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <p>At home, Hakobune still sends over your shared Wi-Fi. It uses your Tailscale network only when there is no shared Wi-Fi. What you send is encrypted between your iPhone or iPad and your computer and never passes through BCNOFNe servers.</p>
 
         <h3>Getting started</h3>
+      <p>Choose your computer.</p>
       <div class="os-tabs">
         <nav class="os-tabs__bar" aria-label="Getting started">
           <a class="os-tabs__tab os-tabs__tab--mac" href="#en-mac">Mac</a>
@@ -125,14 +127,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </div>
 
       <h3>Sending between computers from outside</h3>
-        <p>Computers with Hakobune (Mac, Windows and Linux) can send to each other on the same network for free, with no limit on the number of computers. Sending to a computer from outside (over Tailscale) works when an iPhone or iPad with Hakobune Fleet is connected to the receiving computer (a Mac can also do this when Hakobune Fleet was purchased on that Mac). It stays valid for 14 days after the iPhone or iPad sends its Fleet confirmation, and is renewed each time the iPhone or iPad connects.</p>
+        <p>Computers with Hakobune (Mac, Windows and Linux) can send to each other on the same network for free, with no limit on the number of computers. Sending from one computer to another from outside (over Tailscale) works when an iPhone or iPad with Hakobune Fleet is connected to the receiving computer (a Mac can also do this when Hakobune Fleet was purchased with the same Apple Account and restored on that Mac). Sending from an iPhone or iPad to a computer from outside works with Pro or Hakobune Fleet as before. It stays valid for 14 days after the iPhone or iPad sends its Fleet confirmation, and is renewed each time the iPhone or iPad connects.</p>
 
       <h3>If it does not connect</h3>
         <ul>
           <li>Check that Tailscale is on, on both your iPhone and your computer.</li>
           <li>Check that your computer is awake. Items wait in your iPhone's Outbox and are sent the next time you open Hakobune.</li>
           <li>Another VPN running at the same time can conflict.</li>
-          <li>On Mac, check that the Hakobune window does not say "Tailscale not found." On Windows and Linux, check that the remote route (QR) item is not grayed out (it becomes available once Tailscale is installed and connected on that computer).</li>
+          <li>On Mac, check that the Hakobune window does not say "Tailscale not found." On Windows and Linux, check that "Remote Route (QR)…" in the Hakobune window is not grayed out (if it is grayed out, or missing from the sailboat icon's menu, install and connect Tailscale on that computer).</li>
         </ul>
         <p>Speed for large files depends on your connection, especially mobile upload speed.</p>
 

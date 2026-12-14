@@ -1,9 +1,9 @@
 ---
 title: Hakobune（ハコブネ）
-summary: iPhone でコピーした文や写真・ファイルを、押すだけでパソコンへ。同じ Wi-Fi なら直接、外出先からは自分の Tailscale 経由で（Pro・Hakobune Fleet）。BCNOFNe のサーバーは通らんし、アカウント登録もいらんばい。iPhone・Mac 版は近日公開、Windows 版も準備中。
+summary: iPhone でコピーした文や写真・ファイルを、押すだけでパソコンへ。同じ Wi-Fi なら直接、外出先からは自分の Tailscale 経由で（Pro・Hakobune Fleet）。パソコンは Mac・Windows・Linux、iPad やパソコンどうしでも送れる。BCNOFNe のサーバーは通らんし、アカウント登録もいらんばい。近日公開。
 url: https://bcnofne.com/hakobune/
 price: 近日公開
-platform: iOS・macOS
+platform: iOS・iPadOS・macOS・Windows・Linux
 category: アプリ
 icon: ../../assets/app-hakobune-icon.png
 cta: どんなアプリか見る
@@ -21,5 +21,5 @@ hook: |
   押すだけで、パソコンへ。
 ---
 
-iPhone と Mac のあいだで、写真・ファイル・コピーした文を押して送り合うアプリ。
+iPhone・iPad と Mac・Windows・Linux のパソコンのあいだで、写真・ファイル・コピーした文を押して送り合うアプリ。
 詳しくは /hakobune/ に。
