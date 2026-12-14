@@ -16,7 +16,7 @@ const FAQ_JA = [
   ['写真やファイルも送れますか？', 'はい。写真・動画・PDF などのファイルを、共有メニューから元のまま送れます。パソコンからも、ファイルや写真、コピーした物を iPhone・iPad やほかのパソコンに送れます。'],
   ['BCNOFNe のサーバーを通りますか？', '通りません。同じ Wi-Fi の中では、送る機器と受け取る機器のあいだを暗号化して直接運びます。インターネットが止まっていても、同じ Wi-Fi の中なら送れます。外出先から送る時（Pro・Hakobune Fleet）は、ご自身で設定した Tailscale のネットワーク（インターネット越し）を通りますが、中身は暗号化したままで、BCNOFNe のサーバーは通りません。'],
   ['AirDrop とどう違いますか？', 'Hakobune は AirDrop とは別の独自の仕組みです。コピーした文をそのままパソコンのクリップボードに入れられること、Windows や Linux のパソコンとも送り合えること、パソコンから置いた物を iPhone・iPad が開いた時に受け取れることが特徴です。'],
-  ['料金は？', 'iPhone・iPad の Hakobune は基本無料（1 日に送れる回数に上限あり・送り先のパソコンや iPad は 1 台まで）です。Hakobune Pro（買い切り）で回数の上限がなくなり、Hakobune Fleet（年額・月額・買い切り）で送り先を何台でもつなげます。有料プランは iPhone・iPad の Hakobune でだけ買えます。Windows 版・Linux 版は無料で、同じネットワークの中のパソコンどうしは無料で台数の上限なく送り合えます。'],
+  ['料金は？', 'iPhone・iPad の Hakobune は基本無料（1 日に送れる回数に上限あり・送り先のパソコンや iPad は 1 台まで）です。Hakobune Pro（買い切り）で回数の上限がなくなり、Hakobune Fleet（年額・月額・買い切り）で送り先を何台でもつなげます。有料プランは iPhone・iPad・Mac の Hakobune（App Store）で買えます。Windows 版・Linux 版は無料で、同じネットワークの中のパソコンどうしは無料で台数の上限なく送り合えます。'],
 ];
 const FAQ_EN = [
   ['Can I send text I copied on my iPhone to my computer?', 'Yes. Tap Paste in Hakobune on iPhone or iPad, use "Send to PC" in Control Center, or use the share sheet. The text arrives on your paired computer (Mac, Windows or Linux) and goes on its clipboard. You send it with a tap; nothing syncs on its own.'],
@@ -24,7 +24,7 @@ const FAQ_EN = [
   ['Can I send photos and files too?', 'Yes. Send photos, videos, PDFs and other files from the share sheet in their original form. From a computer, you can also send files, photos and copied items to your iPhone, iPad or another computer.'],
   ['Does it go through BCNOFNe servers?', 'No. On the same Wi-Fi, what you send travels encrypted directly between the sending and receiving devices. It works on the same Wi-Fi even when the internet is down. When you send from anywhere (Pro / Hakobune Fleet), it goes over your own Tailscale network (across the internet), still encrypted, and never through BCNOFNe servers.'],
   ['How is it different from AirDrop?', 'Hakobune uses its own method, separate from AirDrop. Copied text lands straight on your computer clipboard, it also works with Windows and Linux computers, and items you leave on a computer are picked up when you open Hakobune on your iPhone or iPad.'],
-  ['How much does it cost?', 'Hakobune on iPhone and iPad is free to start, with a daily send limit and one destination computer or iPad. Hakobune Pro (one-time purchase) removes the daily limit. Hakobune Fleet (yearly, monthly or lifetime) lets you pair any number of destinations. Paid plans can be bought only in Hakobune on iPhone or iPad. The Windows and Linux apps are free, and computers on the same network can send to each other for free with no limit on the number of computers.'],
+  ['How much does it cost?', 'Hakobune on iPhone and iPad is free to start, with a daily send limit and one destination computer or iPad. Hakobune Pro (one-time purchase) removes the daily limit. Hakobune Fleet (yearly, monthly or lifetime) lets you pair any number of destinations. Paid plans are bought in Hakobune on iPhone, iPad or Mac (App Store). The Windows and Linux apps are free, and computers on the same network can send to each other for free with no limit on the number of computers.'],
 ];
 const jsonLd = [
   {
@@ -81,7 +81,7 @@ const jsonLd = [
         <li><strong>Hakobune Pro</strong>（買い切り）：回数の上限とおしらせ枠がなくなります。送り先は 1 台。</li>
         <li><strong>Hakobune Fleet</strong>（年額・月額・買い切り）：Pro の全部に加えて、送り先を何台でもつなげます。年額・月額は最初の 2 週間が無料のお試しです。</li>
       </ul>
-      <p>有料プランは iPhone・iPad の Hakobune でだけ購入できます。Windows 版・Linux 版は無料で、課金の機能はありません。同じネットワークの中のパソコンどうしの送り合いは、プランに関係なく無料です。</p>
+      <p>有料プランは iPhone・iPad・Mac の Hakobune（App Store）で購入できます。Windows 版・Linux 版は無料で、課金の機能はありません。同じネットワークの中のパソコンどうしの送り合いは、プランに関係なく無料です。</p>
 
       <h3>よくある質問</h3>
       <dl class="faq">
@@ -117,7 +117,7 @@ const jsonLd = [
           <li><strong>Hakobune Pro</strong> (one-time purchase): no daily limit and no promo banner. One destination.</li>
           <li><strong>Hakobune Fleet</strong> (yearly, monthly or lifetime): everything in Pro, plus any number of destinations. The yearly and monthly plans start with a 2-week free trial.</li>
         </ul>
-        <p>Paid plans can be bought only in Hakobune on iPhone or iPad. The Windows and Linux apps are free and have no purchase features. Sending between computers on the same network is free on any plan.</p>
+        <p>Paid plans are bought in Hakobune on iPhone, iPad or Mac (App Store). The Windows and Linux apps are free and have no purchase features. Sending between computers on the same network is free on any plan.</p>
 
         <h3>FAQ</h3>
         <dl class="faq">
