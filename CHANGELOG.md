@@ -1,5 +1,28 @@
 # CHANGELOG — bcnofne-hub
 
+## 2026-12-12 — 扶養メーターのプライバシーポリシーを RevenueCat の実物に合わせる（公開 2026-12-13・マスター OK）
+
+- 法務部 TASK-23e292。1.0 から PRO の課金に RevenueCat が入っとるのに「一切収集しません・通信しません」のままやった。`fuyou-meter/privacy/`：送る物（匿名 ID・商品・購入日時・端末の種類と OS 版）・RevenueCat・削除の頼み方・未成年の購入を書き足し、App Store の App プライバシー（購入履歴・関連付けなし・機能＋アナリティクス・トラッキングなし）とそろえた。連絡先は個人のメールからお問い合わせフォームへ。配信は日本だけなので日本語だけ（マスター 2026-12-12）
+- `fuyou-meter/`：「データは iPhone の中だけ」を「入力した記録は iPhone の中だけ」に（FAQ・説明・構造化データ）
+
+## 2026-12-11 (3) — 英語トップから Shikeraccho を外す（ブランチ fix/en-drop-shikeraccho・未公開）
+
+- マスター「時化らっちょは制作が止まっとるけん、英語版にはまだ載せんでよか」。`src/pages/en/index.astro`：主役枠は Hakobune だけに。前にあった Shikeraccho の小カードも戻さん（英語ページには載せん）。日本語トップはダブルのまま
+
+## 2026-12-11 (2) — 英語トップも主役枠 2 件（Hakobune・Shikeraccho）（公開 2026-12-11・マスター OK）
+
+- マスター「英語トップも主役枠にしようぜ」。`src/pages/en/index.astro`：Apps の上に Featured を 2 つ（Hakobune＝Coming soon、Shikeraccho＝In development＋予告動画）。両方のカードは下の一覧から外した
+- `src/components/Featured.astro`：`lang="en"` でアイコンの alt・動画の再生ボタンなどを英語に（日本語トップは今まで通り）
+
+## 2026-12-11 — トップ（日英）に Hakobune の入口（公開 2026-12-11・マスター OK）
+
+- TikTok のプロフィールには bcnofne.com しか置けんので、デモ動画から来た人がトップから /hakobune/ へ届くように
+- `src/content/apps/hakobune.md`：アプリの港のカード（下の主役枠へ）。札は「近日公開」、Windows 版は「準備中」。Tailscale は文字だけ（ロゴなし）
+- `src/pages/index.astro`：アプリの港の上の帯に「新作 Hakobune（近日公開）→」（ショートカット集・海図帳と同じ形）
+- 主役枠を複数にできるように（2026-12-11 マスター「時化らっちょとダブルで主役」）：`index.astro` は featured: true の全部を order 順に並べる。Hakobune は featured: true・order 0 で先頭、キャッチ「コピーした文も、写真も。／押すだけで、パソコンへ。」。動画の無い主役は `Featured.astro` で 1 列（`feat--noart`）。デモ動画を公開したら hakobune.md に youtube と youtubePoster を足す
+- `src/pages/en/index.astro`：Apps の先頭に Hakobune カード（Coming soon、/hakobune/#en へ）
+- `src/pages/apps.json.ts`・`src/lib/structured-data.ts`・`src/pages/llms.txt.ts`：「近日公開」も「制作中」と同じく未配信扱い（アプリ内の相互リンクに出さん・JSON-LD に値段を出さん）。配信が始まったら hakobune.md の price を「基本無料」に
+
 ## 2026-12-02 — Sorotte のプライバシーポリシーを App Store の申告と揃える（公開 2026-12-02・マスター OK）（旧：ブランチ fix/sorotte-privacy-revenuecat・未公開 〜2026-12-02）
 
 - `src/pages/sorotte/privacy/index.astro`（日英）：RevenueCat に送る物（購入履歴・匿名の利用者 ID）を「お名前・メールと結びつけん・トラッキングに使わん」と明記、目的に「売上の集計」、購入の記録は RevenueCat が保持、を追記。最終更新日は公開する日に合わせ直す。Hakobune の書き方と同じ。TASK-b3cc59
