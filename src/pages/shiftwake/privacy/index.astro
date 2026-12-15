@@ -1,6 +1,8 @@
 ---
 // ShiftWake のプライバシーポリシーとサポート（日本語・English）。
 // 2026-10-27 aynyan2828.github.io/shiftwake/（repo shiftwake）から本文をそのまま移した。旧 URL は ASC の差し替えが済むまで残す。
+// 2026-12-15 無料版のおしらせ枠（自社アプリの案内）を書き足した。書き方は Hakobune の privacy にそろえた（TASK-dfa916）。
+// （旧：「アプリ内広告や広告目的のアプリ横断追跡は利用していません」〜2026-12-15）
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Footer from '../../../components/Footer.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -12,7 +14,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <span class="eyebrow">Privacy</span>
         <h2>ShiftWake プライバシーポリシー</h2>
       </div>
-      <p>最終更新：2026-10-15<br /><a href="#en">English version below</a> ・ <a href="#support">サポート / Support</a></p>
+      <p>最終更新：2026-12-15（無料版の「おしらせ」枠について書き足しました）<br /><a href="#en">English version below</a> ・ <a href="#support">サポート / Support</a></p>
 <h3>1. 本ポリシーの対象</h3>
 <p>本ポリシーは、Wataru Ishibashiが提供するiPhoneアプリ「ShiftWake」の情報の取扱いを説明します。Apple、RevenueCat、カレンダー同期サービス、メッセージやメールの各サービスによる取扱いには、それぞれの方針が適用されます。</p>
 <h3>2. 本アプリの概要</h3>
@@ -38,7 +40,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 アプリ削除でカレンダーの予定や外部サービスの購入記録まで削除されるとは限りません。不要な予定はカレンダーで削除してください。アプリ削除だけでは購読は解約されず、Appleの設定から管理します。</p>
 <h3>7. 第三者提供</h3>
 <p>カレンダーの内容を開発者が収集して第三者へ提供する機能はありません。一方、課金管理に必要な情報はAppleとRevenueCatが処理し、任意のメッセージ・メールは利用者の操作で外部サービスへ渡されます。これらの取扱いを含めて「外部に情報を一切渡さない」とは説明しません。
-現行実装では、アプリ内広告や広告目的のアプリ横断追跡は利用していません。</p>
+外部の広告ネットワークや、広告目的のアプリ横断追跡（トラッキング）は利用していません。無料版のホーム画面の一番下に出る「おしらせ」枠（BCNOFNe のほかのアプリの案内）は、アプリに入れてある画像と文だけを表示し、外部と通信しません。押すと App Store を開きます。有料版（Pro）では表示しません。</p>
 <h3>8. 外部サービス</h3>
 <ul>
 <li>Apple：App Store決済、購入・購読管理、OSのカレンダー/アラーム機能。<a href="https://www.apple.com/legal/privacy/">Appleプライバシーポリシー</a></li>
@@ -61,7 +63,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <span class="eyebrow">Privacy</span>
           <h2>ShiftWake Privacy Policy</h2>
         </div>
-        <p>Last updated: October 15, 2026</p>
+        <p>Last updated: December 15, 2026 (added the "Promo" banner in the free version)</p>
 <h3>1. Scope</h3>
 <p>This policy describes information handling by ShiftWake, an iPhone app provided by Wataru Ishibashi. Apple, RevenueCat and your calendar synchronization, messaging and email providers have their own policies.</p>
 <h3>2. About the app</h3>
@@ -75,7 +77,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 <h3>6. Storage and transmission</h3>
 <p>Rules, settings, reservation state, local counters and emergency settings are stored on the device. The current code does not implement sending Calendar contents or these counters to the developer&#x27;s server or RevenueCat. Alarm times and display labels, including rule/event names, are passed to the OS&#x27;s AlarmKit. Event creation writes to the device&#x27;s default calendar. Calendar synchronization follows your settings and the provider&#x27;s rules. Apple and RevenueCat process purchase-related information. Your emergency-message action passes the recipient and text to the messaging app; you review and send it. Email is transmitted when you submit it. Deleting the app may not delete Calendar events or third-party purchase records, and does not cancel subscriptions. Delete unwanted events in Calendar and manage subscriptions through Apple.</p>
 <h3>7. Third parties</h3>
-<p>The app has no feature that collects Calendar contents for the developer to distribute to third parties. However, Apple and RevenueCat process information needed for purchases, and your optional messages and email use external services. The app therefore does not claim that no information ever leaves the device. The current implementation does not use in-app ads or cross-app advertising tracking.</p>
+<p>The app has no feature that collects Calendar contents for the developer to distribute to third parties. However, Apple and RevenueCat process information needed for purchases, and your optional messages and email use external services. The app therefore does not claim that no information ever leaves the device. The app does not use third-party ad networks or cross-app advertising tracking. The "Promo" banner at the bottom of the Home screen in the free version (introducing other BCNOFNe apps) shows only images and text bundled in the app and does not communicate externally. Tapping it opens the App Store. It is not shown in the paid version (Pro).</p>
 <h3>8. External services</h3>
 <p>Apple provides App Store payment and subscription management and OS calendar/alarm functions. RevenueCat provides validation, paid-feature access, restoration, subscription management and purchase analytics. Your chosen synchronization, messaging and email providers apply their own rules.
 <a href="https://www.apple.com/legal/privacy/">Apple Privacy</a> / <a href="https://www.revenuecat.com/privacy-policy">RevenueCat Privacy</a></p>
