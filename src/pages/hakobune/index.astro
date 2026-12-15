@@ -2,6 +2,7 @@
 // Hakobune の紹介・サポートページ（App Store の「マーケティング URL」「サポート URL」に使う予定）。日本語・英語を 1 枚に。
 // 2026-12-06：作成（配信前＝ストアへのリンクはまだ置かん。配信が始まったら App Store のリンク・スマートバナーを足す）
 // Tailscale の表記は法務部の文案（2026-12-06）どおり。ロゴ・色・書体は使わん、名前は文字だけ。
+// 2026-12-16：iPhone・iPad 版の配信開始（2026-12-16 承認）に合わせて App Store のリンク・スマートバナーを足した。Mac 版は審査中の表記（旧：近日公開 〜2026-12-16）
 // 2026-12-14：iPhone と Mac だけの書き方を、iPhone・iPad・Mac・Windows・Linux とパソコンどうしに広げた（未公開）。
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -27,6 +28,9 @@ import shotWinEn from '../../assets/hakobune/shot_windows_en.png';
 import shotLinux from '../../assets/hakobune/shot_linux_pi.png';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const pageUrl = new URL(`${base}/hakobune/`, Astro.site).href;
+const APP_ID = '6842447216';
+const storeJa = `https://apps.apple.com/jp/app/id${APP_ID}`;
+const storeEn = `https://apps.apple.com/us/app/id${APP_ID}`;
 
 const FAQ_JA = [
   ['iPhone でコピーした文をパソコンに送れますか？', 'はい。iPhone・iPad の Hakobune の「ペースト」ボタン、コントロールセンターの「パソコンへ送る」、共有メニューのどれかを押すと、つないだパソコン（Mac・Windows・Linux）に届き、そのパソコンのクリップボードに入ります。押して送る作りで、勝手に同期はしません。'],
@@ -56,6 +60,9 @@ const jsonLd = [
     url: pageUrl,
     description: 'iPhone・iPad・Mac・Windows・Linux のあいだで、写真・ファイル・コピーした文を押して送り合うアプリ。 / Send photos, files and copied text between iPhone, iPad, Mac, Windows and Linux with a tap.',
     featureList: ['Send copied text to the computer clipboard (Mac, Windows, Linux)', 'Send photos and files in their original form', 'Computer to iPhone and iPad hand-off', 'Send between computers on the same network', 'Send between iPhones and iPads', 'Control Center and Shortcuts', 'Send from anywhere over your own Tailscale network (Pro / Hakobune Fleet)'],
+    downloadUrl: storeJa,
+    installUrl: storeJa,
+    sameAs: [storeJa, storeEn],
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY', description: '基本無料・Hakobune Pro／Hakobune Fleet はアプリ内課金 / Free with optional in-app purchases' },
     author: { '@type': 'Person', '@id': new URL(`${base}/`, Astro.site).href + '#owner', name: 'あゆにゃん', url: 'https://x.com/Aynyann' },
     publisher: { '@type': 'Organization', name: 'BCNOFNe〜ボクのフネ〜', url: new URL(`${base}/`, Astro.site).href },
@@ -89,7 +96,9 @@ const T = {
   ja: {
     id: 'ja',
     zuOpen: '図を拡大（別タブ）',
-    eyebrow: '基本無料\u00a0・ 近日公開',
+    eyebrow: '基本無料\u00a0・ 配信中',
+    store: 'App Store でダウンロード（iPhone・iPad）',
+    storeNote: 'Mac 版は審査中です。',
     lead: 'iPhone・iPad と Mac・Windows・Linux のパソコンのあいだで、写真・ファイル・コピーした文を、押して送り合うアプリです。',
     toEn: 'English',
     baHead: '自分あてに送るのは、もう終わり。',
@@ -141,7 +150,9 @@ const T = {
   en: {
     id: 'en',
     zuOpen: 'Enlarge (new tab)',
-    eyebrow: 'Free to start\u00a0· Coming\u00a0soon',
+    eyebrow: 'Free to start\u00a0· Available\u00a0now',
+    store: 'Download on the App Store (iPhone, iPad)',
+    storeNote: 'The Mac app is in review.',
     lead: 'Send photos, files and copied text between your iPhone or iPad and your Mac, Windows or Linux computer with a tap.',
     toEn: '日本語',
     baHead: 'Stop sending things to yourself.',
@@ -194,6 +205,8 @@ const T = {
 const shotOf = (l, k) => ({ copy: shotCopy, sent: shotSent, ipad: shotIpad, win: l === 'ja' ? shotWinJa : shotWinEn, linux: shotLinux })[k];
 ---
 <BaseLayout title="Hakobune（ハコブネ）｜iPhone・iPad・Mac・Windows・Linux で写真もコピーも送る / Send between iPhone, iPad, Mac, Windows and Linux" description="iPhone・iPad・Mac・Windows・Linux のあいだで、写真・ファイル・コピーした文を押して送り合うアプリ Hakobune。同じ Wi-Fi で直接、外出先からも（Pro・Hakobune Fleet）。基本無料。" extraJsonLd={jsonLd}>
+  {/* Safari で開くと、上に「App Store で入手」の帯が出る（Apple のスマートバナー） */}
+  <meta slot="head" name="apple-itunes-app" content={`app-id=${APP_ID}`} />
   <main id="main" class="section hk">
     {[T.ja, T.en].map((t) => (
       <div class="container paper hk-lang" lang={t.id} id={t.id === 'en' ? 'en' : 'ja'}>
@@ -209,6 +222,7 @@ const shotOf = (l, k) => ({ copy: shotCopy, sent: shotSent, ipad: shotIpad, win:
             <a class="hk-lang-link" href={t.id === 'ja' ? '#en' : '#ja'} lang={t.id === 'ja' ? 'en' : 'ja'}>{t.toEn}</a>
           </div>
           <p class="hk-lead">{t.lead}</p>
+          <p class="hk-store"><a class="btn" href={t.id === 'ja' ? storeJa : storeEn}>{t.store}</a><span class="hk-sub">{t.storeNote}</span></p>
           {ZU[t.id]?.devices && <figure class="hk-zu-fig"><Image src={ZU[t.id].devices} alt={ZU_ALT[t.id].devices} widths={[640, 960, 1440]} sizes="(max-width: 880px) 100vw, 840px" class="hk-zu" loading="eager" /><figcaption><a class="hk-zu-more" href={ZU[t.id].devices.src} target="_blank" rel="noopener">{t.zuOpen}</a></figcaption></figure>}
           {ZU[t.id]?.devices && <p class="hk-sub">{t.devNote}</p>}
         </header>
@@ -358,6 +372,8 @@ const shotOf = (l, k) => ({ copy: shotCopy, sent: shotSent, ipad: shotIpad, win:
   .hk-lang-link { align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; padding: 0 14px; border: 1px solid var(--hk-line); border-radius: 999px; font-size: 0.9rem; }
   .hk-lead { font-size: clamp(1.05rem, 3.4vw, 1.25rem); line-height: 1.8; margin-top: 1rem !important; word-break: auto-phrase; }
   .hk .hk-lead { margin-bottom: 1.25rem; }
+  .hk-store { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; margin: 0 0 1.25rem; }
+  .hk-store .hk-sub { margin: 0; }
   .hk-lang[lang="ja"] :is(p, li, figcaption, summary) { word-break: auto-phrase; }
   .hk-zu { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 2px 10px rgba(19, 41, 77, 0.12); }
   .hk-zu-fig { margin: 0; }
@@ -421,7 +437,7 @@ const shotOf = (l, k) => ({ copy: shotCopy, sent: shotSent, ipad: shotIpad, win:
   .hk-plan p { font-size: 0.95rem; line-height: 1.7; }
   .hk-plan-main { border: 2px solid var(--hk-cyan); }
   .hk-sub { font-size: 0.95rem; line-height: 1.75; }
-  @media (min-width: 900px) { .hk-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 28px; align-items: start; } .hk-hero > .hk-title, .hk-hero > .hk-lead, .hk-hero > .hk-sub { grid-column: 1; } .hk-hero > .hk-zu-fig { grid-column: 2; grid-row: 1 / span 3; margin: 0; } .hk-hero .hk-title { flex-wrap: wrap; } }
+  @media (min-width: 900px) { .hk-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 28px; align-items: start; } .hk-hero > .hk-title, .hk-hero > .hk-lead, .hk-hero > .hk-store, .hk-hero > .hk-sub { grid-column: 1; } .hk-hero > .hk-zu-fig { grid-column: 2; grid-row: 1 / span 4; margin: 0; } .hk-hero .hk-title { flex-wrap: wrap; } }
 
   .hk-faq { display: grid; gap: 10px; }
   .hk-faq details { border: 1px solid var(--hk-line); border-radius: 12px; background: #fff; }
