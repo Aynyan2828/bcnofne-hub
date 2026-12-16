@@ -19,6 +19,7 @@ import Hero from '../../components/Hero.astro';
 import VoyagerCounter from '../../components/VoyagerCounter.astro';
 import Section from '../../components/Section.astro';
 import Card from '../../components/Card.astro';
+import Featured from '../../components/Featured.astro';
 import HScroll from '../../components/HScroll.astro';
 import Footer from '../../components/Footer.astro';
 import AynNavigator from '../../components/AynNavigator.astro';
@@ -68,6 +69,7 @@ const SUBSTACK = shipsLog?.data.url ?? 'https://bcnofnelog.substack.com';
 const shiftwake = await getEntry('apps', 'shiftwake');
 const angleon = await getEntry('apps', 'angleon');
 const sorotte = await getEntry('apps', 'sorotte');
+const hakobune = await getEntry('apps', 'hakobune');
 const SHIFTWAKE_US = 'https://apps.apple.com/us/app/id6785128543';
 
 // ── note / Social ──
@@ -245,6 +247,17 @@ const SOCIAL = [
     >
       {/* Kaizu (prompt book for AI image generation) — 2026-11-13 */}
       <p class="kaizu-link"><a href={`${base}/en/prompts/`}>Kaizu — a free prompt book for AI image generation →</a></p>
+      {/* Featured (2026-12-11): Hakobune only. Shikeraccho is paused, so it is not on the English page (master, 2026-12-11) */}
+      <Featured
+        lang="en"
+        title="Hakobune"
+        badge="Free to start · Now on iPhone & iPad"
+        hook={'Copied text, photos, files.\nOne tap, and they’re on your computer.'}
+        summary="Send copied text, photos and files from your iPhone to your computer with a tap. Directly on the same Wi-Fi, or from anywhere over your own Tailscale network (Pro / Hakobune Fleet). Nothing goes through BCNOFNe servers, and no account needed. Now on the App Store for iPhone and iPad; the Mac app is in review. Windows and Linux apps are free."
+        url={`${base}/hakobune/#en`}
+        icon={hakobune?.data.icon}
+        cta="See what it does"
+      />
       <div class="grid2" data-reveal-stagger>
         {shiftwake && (
           <Card
@@ -256,13 +269,6 @@ const SOCIAL = [
             cta="View on the App Store"
           />
         )}
-        <Card
-          title="Shikeraccho"
-          badge="In development"
-          summary="A one-finger 3D shooter for iPhone and iPad. Time moves only when your ship moves — stop, and time stops too. Still being built; no release date yet."
-          url={`${base}/shikeraccho/#en`}
-          cta="See what it is"
-        />
         <Card
           title="Sorotte"
           badge="Free · in-app purchases"

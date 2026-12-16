@@ -2,39 +2,67 @@
 // Hakobune の紹介・サポートページ（App Store の「マーケティング URL」「サポート URL」に使う予定）。日本語・英語を 1 枚に。
 // 2026-12-06：作成（配信前＝ストアへのリンクはまだ置かん。配信が始まったら App Store のリンク・スマートバナーを足す）
 // Tailscale の表記は法務部の文案（2026-12-06）どおり。ロゴ・色・書体は使わん、名前は文字だけ。
+// 2026-12-16：iPhone・iPad 版の配信開始（2026-12-16 承認）に合わせて App Store のリンク・スマートバナーを足した。Mac 版は審査中の表記（旧：近日公開 〜2026-12-16）
+// 2026-12-14：iPhone と Mac だけの書き方を、iPhone・iPad・Mac・Windows・Linux とパソコンどうしに広げた（未公開）。
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Footer from '../../components/Footer.astro';
+import Reveal from '../../components/Reveal.astro';
 import icon from '../../assets/app-hakobune-icon.png';
+// 2026-12-14：LP の形に作り直し（図解＝GPT アプリの版画調・Hakobune の案内役と字入り・日本語版だけ（旧：透明水彩・字なし 〜同日）／本物の画面＝シミュレーター iPhone↔iPad・Windows はストア用の画面／Q&A は押すと開く・未公開）
+import zuSteps from '../../assets/hakobune/zu_steps.jpg';
+import zuSend from '../../assets/hakobune/zu_send.jpg';
+import zuDevices from '../../assets/hakobune/zu_devices.jpg';
+import zuDirect from '../../assets/hakobune/zu_direct.jpg';
+import zuPrice from '../../assets/hakobune/zu_price.jpg';
+import zuEnSteps from '../../assets/hakobune/zu_en_steps.jpg';
+import zuEnSend from '../../assets/hakobune/zu_en_send.jpg';
+import zuEnDevices from '../../assets/hakobune/zu_en_devices.jpg';
+import zuEnDirect from '../../assets/hakobune/zu_en_direct.jpg';
+import zuEnPrice from '../../assets/hakobune/zu_en_price.jpg';
+import shotSent from '../../assets/hakobune/shot_iphone_sent.png';
+import shotCopy from '../../assets/hakobune/shot_iphone_copy.png';
+import shotIpad from '../../assets/hakobune/shot_ipad.png';
+import shotWinJa from '../../assets/hakobune/shot_windows_ja.png';
+import shotWinEn from '../../assets/hakobune/shot_windows_en.png';
+import shotLinux from '../../assets/hakobune/shot_linux_pi.png';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const pageUrl = new URL(`${base}/hakobune/`, Astro.site).href;
+const APP_ID = '6842447216';
+const storeJa = `https://apps.apple.com/jp/app/id${APP_ID}`;
+const storeEn = `https://apps.apple.com/us/app/id${APP_ID}`;
 
 const FAQ_JA = [
-  ['iPhone でコピーした文を Mac に送れますか？', 'はい。iPhone の Hakobune の「ペースト」ボタン、コントロールセンターの「Mac へ送る」、共有メニューのどれかを押すと、つないだ Mac に届き、Mac のクリップボードに入ります。押して送る作りで、勝手に同期はしません。'],
-  ['写真やファイルも送れますか？', 'はい。写真・動画・PDF などのファイルを、共有メニューから元のまま送れます。Mac からは、メニューで選んだファイルや写真を iPhone に渡せます。'],
-  ['BCNOFNe のサーバーを通りますか？', '通りません。同じ Wi-Fi の中では、iPhone と Mac のあいだを暗号化して直接運びます。外出先から送る時（Pro・Hakobune Fleet）は、ご自身で設定した Tailscale のネットワーク（インターネット越し）を通りますが、中身は暗号化したままで、BCNOFNe のサーバーは通りません。'],
-  ['AirDrop とどう違いますか？', 'Hakobune は AirDrop とは別の独自の仕組みです。コピーした文をそのまま Mac のクリップボードに入れられること、Mac から置いた物を iPhone が開いた時に受け取れることが特徴です。'],
-  ['料金は？', '基本無料（1 日に送れる回数に上限あり・パソコンは 1 台まで）です。Hakobune Pro（買い切り）で回数の上限がなくなり、Hakobune Fleet（年額・月額・買い切り）でパソコンを何台でもつなげます。'],
+  ['iPhone でコピーした文をパソコンに送れますか？', 'はい。iPhone・iPad の Hakobune の「ペースト」ボタン、コントロールセンターの「パソコンへ送る」、共有メニューのどれかを押すと、つないだパソコン（Mac・Windows・Linux）に届き、そのパソコンのクリップボードに入ります。押して送る作りで、勝手に同期はしません。'],
+  ['どの機器で使えますか？', 'iPhone・iPad・Mac・Windows（10・11 の 64 ビット）・Linux です。iPhone・iPad とパソコンのあいだ、iPhone・iPad どうし、パソコンどうし（Mac・Windows・Linux）で送り合えます。Windows 版と Linux 版は無料です。'],
+  ['写真やファイルも送れますか？', 'はい。写真・動画・PDF などのファイルを、共有メニューから元のまま送れます。パソコンからも、ファイルや写真、コピーした物を iPhone・iPad やほかのパソコンに送れます。'],
+  ['BCNOFNe のサーバーを通りますか？', '通りません。同じ Wi-Fi の中では、送る機器と受け取る機器のあいだを暗号化して直接運びます。インターネットが止まっていても、同じ Wi-Fi の中なら送れます。外出先から送る時（Pro・Hakobune Fleet）は、ご自身で設定した Tailscale のネットワーク（インターネット越し）を通りますが、中身は暗号化したままで、BCNOFNe のサーバーは通りません。'],
+  ['AirDrop とどう違いますか？', 'Hakobune は AirDrop とは別の独自の仕組みです。コピーした文をそのままパソコンのクリップボードに入れられること、Windows や Linux のパソコンとも送り合えること、パソコンから置いた物を iPhone・iPad が開いた時に受け取れることが特徴です。'],
+  ['料金は？', 'iPhone・iPad の Hakobune は基本無料（1 日に送れる回数に上限あり・送り先のパソコンや iPad は 1 台まで）です。Hakobune Pro（買い切り）で回数の上限がなくなり、Hakobune Fleet（年額・月額・買い切り）で送り先を何台でもつなげます。有料プランは iPhone・iPad の Hakobune（App Store）で買えます。同じ Apple アカウントの Mac にも反映されます。Windows 版・Linux 版は無料で、同じネットワークの中のパソコンどうしは無料で台数の上限なく送り合えます。'],
 ];
 const FAQ_EN = [
-  ['Can I send text I copied on my iPhone to my Mac?', 'Yes. Tap Paste in Hakobune, use "Send to Mac" in Control Center, or use the share sheet. The text arrives on your paired Mac and goes on its clipboard. You send it with a tap; nothing syncs on its own.'],
-  ['Can I send photos and files too?', 'Yes. Send photos, videos, PDFs and other files from the share sheet in their original form. From the Mac, you can hand files or photos you pick in the menu to your iPhone.'],
-  ['Does it go through BCNOFNe servers?', 'No. On the same Wi-Fi, what you send travels encrypted directly between your iPhone and your Mac. When you send from anywhere (Pro / Hakobune Fleet), it goes over your own Tailscale network (across the internet), still encrypted, and never through BCNOFNe servers.'],
-  ['How is it different from AirDrop?', 'Hakobune uses its own method, separate from AirDrop. Copied text lands straight on your Mac clipboard, and items you leave on the Mac are picked up when you open Hakobune on your iPhone.'],
-  ['How much does it cost?', 'Free to start, with a daily send limit and one computer. Hakobune Pro (one-time purchase) removes the daily limit. Hakobune Fleet (yearly, monthly or lifetime) lets you pair any number of computers.'],
+  ['Can I send text I copied on my iPhone to my computer?', 'Yes. Tap Paste in Hakobune on iPhone or iPad, use "Send to PC" in Control Center, or use the share sheet. The text arrives on your paired computer (Mac, Windows or Linux) and goes on its clipboard. You send it with a tap; nothing syncs on its own.'],
+  ['Which devices does it work on?', 'iPhone, iPad, Mac, Windows (10 and 11, 64-bit) and Linux. You can send between an iPhone or iPad and a computer, between iPhones and iPads, and between computers (Mac, Windows and Linux). The Windows and Linux apps are free.'],
+  ['Can I send photos and files too?', 'Yes. Send photos, videos, PDFs and other files from the share sheet in their original form. From a computer, you can also send files, photos and copied items to your iPhone, iPad or another computer.'],
+  ['Does it go through BCNOFNe servers?', 'No. On the same Wi-Fi, what you send travels encrypted directly between the sending and receiving devices. It works on the same Wi-Fi even when the internet is down. When you send from anywhere (Pro / Hakobune Fleet), it goes over your own Tailscale network (across the internet), still encrypted, and never through BCNOFNe servers.'],
+  ['How is it different from AirDrop?', 'Hakobune uses its own method, separate from AirDrop. Copied text lands straight on your computer clipboard, it also works with Windows and Linux computers, and items you leave on a computer are picked up when you open Hakobune on your iPhone or iPad.'],
+  ['How much does it cost?', 'Hakobune on iPhone and iPad is free to start, with a daily send limit and one destination computer or iPad. Hakobune Pro (one-time purchase) removes the daily limit. Hakobune Fleet (yearly, monthly or lifetime) lets you pair any number of destinations. Paid plans are bought in Hakobune on iPhone or iPad (App Store) and also apply to a Mac signed in with the same Apple Account. The Windows and Linux apps are free, and computers on the same network can send to each other for free with no limit on the number of computers.'],
 ];
 const jsonLd = [
   {
-    '@type': 'MobileApplication',
+    '@type': 'SoftwareApplication',
     '@id': pageUrl + '#app',
     name: 'Hakobune',
     alternateName: ['ハコブネ', 'Hakobune: Clipboard & Files'],
     applicationCategory: 'UtilitiesApplication',
-    operatingSystem: 'iOS, macOS',
+    operatingSystem: 'iOS, iPadOS, macOS, Windows, Linux',
     inLanguage: ['ja', 'en'],
     url: pageUrl,
-    description: 'iPhone と Mac のあいだで、写真・ファイル・コピーした文を押して送り合うアプリ。 / Send photos, files and copied text between your iPhone and Mac with a tap.',
-    featureList: ['Send copied text to the Mac clipboard', 'Send photos and files in their original form', 'Mac to iPhone hand-off', 'Control Center and Shortcuts', 'Send from anywhere over your own Tailscale network (Pro / Hakobune Fleet)'],
+    description: 'iPhone・iPad・Mac・Windows・Linux のあいだで、写真・ファイル・コピーした文を押して送り合うアプリ。 / Send photos, files and copied text between iPhone, iPad, Mac, Windows and Linux with a tap.',
+    featureList: ['Send copied text to the computer clipboard (Mac, Windows, Linux)', 'Send photos and files in their original form', 'Computer to iPhone and iPad hand-off', 'Send between computers on the same network', 'Send between iPhones and iPads', 'Control Center and Shortcuts', 'Send from anywhere over your own Tailscale network (Pro / Hakobune Fleet)'],
+    downloadUrl: storeJa,
+    installUrl: storeJa,
+    sameAs: [storeJa, storeEn],
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY', description: '基本無料・Hakobune Pro／Hakobune Fleet はアプリ内課金 / Free with optional in-app purchases' },
     author: { '@type': 'Person', '@id': new URL(`${base}/`, Astro.site).href + '#owner', name: 'あゆにゃん', url: 'https://x.com/Aynyann' },
     publisher: { '@type': 'Organization', name: 'BCNOFNe〜ボクのフネ〜', url: new URL(`${base}/`, Astro.site).href },
@@ -45,88 +73,388 @@ const jsonLd = [
     mainEntity: [...FAQ_JA, ...FAQ_EN].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
   },
 ];
+
+
+// 図解（GPT アプリ・版画調・Hakobune の案内役キャラと字入り。日本語版・英語版とも・2026-12-14 マスター OK）
+const ZU = { ja: { devices: zuDevices, steps: zuSteps, send: zuSend, direct: zuDirect, price: zuPrice }, en: { devices: zuEnDevices, steps: zuEnSteps, send: zuEnSend, direct: zuEnDirect, price: zuEnPrice } };
+const ZU_ALT_JA = {
+  devices: '図解「つながる機器」。iPhone・iPad と Mac・Windows・Linux が矢印でつながり、真ん中で Hakobune の案内役が舵輪を握る。下に「スマホとパソコン、パソコンどうしも」',
+  steps: '図解「使い方は 3 つだけ」。1 最初に 1 回だけ：パソコンの QR をスマホで読む。2 押す：共有ボタンか、ペーストボタン。3 届く：文はクリップボードへ、写真はフォルダへ',
+  send: '図解「送れる物」。案内役が漕ぐ小舟に、写真・動画・ファイル（PDF など）・コピーした文の荷物。下に「写真もファイルも、縮めず元のまま」',
+  direct: '図解「サーバーを通さず、直接」。同じ Wi-Fi の中で、暗号化した宝箱を小舟でスマホからパソコンへ運ぶ。上のサーバーへの道には×と「サーバーは通らない」。下に「同じ Wi-Fi ならアカウント登録いらず」',
+  price: '図解「料金」。基本無料・Pro・Fleet の 3 つ。中身は下のカードと同じ',
+};
+const ZU_ALT_EN = {
+  steps: 'Illustration "Just 3 Steps". 1, once at the start: scan the QR on your computer with your phone. 2, tap: Share button or Paste button. 3, it arrives: text to the clipboard, photos to a folder',
+  devices: 'Illustration "Works With": iPhone and iPad linked by arrows to Mac, Windows and Linux, with the Hakobune guide at the ship\'s wheel in the middle. Banner: "Phone to computer, and computer to computer"',
+  send: 'Illustration "What You Can Send": the guide rows a boat carrying photos, videos, files (PDF etc.) and copied text. Banner: "Photos and files, sent as they are"',
+  direct: 'Illustration "Direct, No Server": on the same Wi-Fi, the guide carries an encrypted chest by boat from a phone to a computer; the route to a server above is crossed out with "No server in between". Banner: "No account needed on the same Wi-Fi"',
+  price: 'Illustration "Pricing": Free to start, Pro and Fleet. Same as the cards below',
+};
+const ZU_ALT = { ja: ZU_ALT_JA, en: ZU_ALT_EN };
+const T = {
+  ja: {
+    id: 'ja',
+    zuOpen: '図を拡大（別タブ）',
+    eyebrow: '基本無料\u00a0・ 配信中',
+    store: 'App Store でダウンロード（iPhone・iPad）',
+    storeNote: 'Mac 版は審査中です。',
+    lead: 'iPhone・iPad と Mac・Windows・Linux のパソコンのあいだで、写真・ファイル・コピーした文を、押して送り合うアプリです。',
+    toEn: 'English',
+    baHead: '自分あてに送るのは、もう終わり。',
+    beforeLabel: 'これまで',
+    beforeText: 'LINE やメールで自分あてに送って、パソコンで開き直す。',
+    afterLabel: 'Hakobune',
+    afterText: '押すだけで、パソコンのクリップボードや受け取りフォルダへ。',
+    stepsHead: '使い方は 3 つだけ',
+    steps: [
+      ['最初に 1 回', 'QR はパソコンの Hakobune に出ます。同じ Wi-Fi なら、アカウント登録はいりません。'],
+      ['押す', 'コントロールセンターの「パソコンへ送る」からも送れます。'],
+      ['届く', 'パソコンでそのまま貼り付けられます。'],
+    ],
+    featHead: 'できること',
+    feats: [
+      { img: 'copy', title: 'コピーした文をパソコンへ', text: '届いた文は Mac・Windows・Linux のクリップボードに入ります。' },
+      { img: 'photo', title: '写真・ファイルを元のまま', text: '写真・動画・PDF などを共有メニューから。縮めずに送ります。' },
+      { img: 'pc2phone', title: 'パソコンから iPhone・iPad へ', text: 'パソコンで送った物は、iPhone・iPad の Hakobune を開いた時に受け取ります。' },
+      { img: 'remote', title: '外出先から（Pro・Fleet）', text: 'ご自身で設定した Tailscale のネットワーク経由で、出先から家のパソコンへ。', link: true },
+    ],
+    remoteLink: '外から送る設定の手順',
+    moreFeats: [
+      ['iPhone・iPad どうし', 'AirDrop がうまくいかない時の代わりにも（受け取る側は Hakobune を開いている間に受け取ります）。'],
+      ['パソコンどうし', 'Mac・Windows・Linux のあいだで。同じネットワークの中なら無料で、台数の上限はありません。'],
+      ['押した物だけ', '自動で同期はしません。送るのは、自分で押した物だけです。'],
+    ],
+    shotsHead: '実際の画面',
+    shotsNote: 'シミュレーターと見本のデータで撮った画面です。Linux の画面は Raspberry Pi の実機で撮りました。',
+    shots: [
+      { img: 'copy', cap: 'iPhone：コピーした物を「ペースト」で送る', alt: 'iPhone の Hakobune。iPad とつながっていて、コピーした物を送るペーストボタンがある画面' },
+      { img: 'sent', cap: 'iPhone：送った物の一覧', alt: 'iPhone の Hakobune。iPad へ送った文が送った物の一覧に 1 件並んだ画面' },
+      { img: 'ipad', cap: 'iPad：iPhone とつながった画面', alt: 'iPad の Hakobune。iPhone 17 とつながっとるよ、と表示された画面' },
+      { img: 'win', label: 'Windows の受け取りの窓（4 枚目）：', cap: 'Windows：届いた物が右下の窓に並ぶ', more: 'コピーした文はそのまま貼れて、写真やファイルは受け取りフォルダへ。この窓から iPhone・iPad へ送ることもできます。Windows 10・11（64 ビット）で使えて、無料です。', alt: 'Windows の Hakobune の受け取りの窓。写真・文・PDF が届いた一覧' },
+      { img: 'linux', label: 'Linux の窓（5 枚目）：', cap: 'Linux（Raspberry Pi）：届いた物と送り先が並ぶ窓', more: '届いた文はクリップボードへ、写真やファイルは受け取りフォルダへ。この窓から iPhone・iPad へ送ることもできます。Raspberry Pi（64 ビット）や Bazzite などで使えて、無料です。', alt: 'Raspberry Pi の Hakobune の窓。届いた写真・音声ファイルの一覧と、iPhone・iPad・パソコンへ送るボタンが並んだ画面' },
+    ],
+    privacyHead: 'サーバーを通さず、直接',
+    devHead: 'つながる機器',
+    devNote: 'iPhone・iPad とパソコン、iPhone・iPad どうし、パソコンどうしで送り合えます。Windows は 10・11 の 64 ビット。Windows 版・Linux 版は無料です。',
+    priceHead: '料金',
+    plans: [
+      ['基本無料', 'iPhone・iPad の画面の下におしらせ枠が出ます。1 日に送れる回数に上限あり。iPhone・iPad から送る先のパソコンや iPad は 1 台まで。'],
+      ['Hakobune Pro', '買い切り。回数の上限とおしらせ枠がなくなります。送り先は 1 台。'],
+      ['Hakobune Fleet', '年額・月額・買い切り。Pro の全部に加えて、送り先を何台でもつなげます。年額・月額は最初の 2 週間が無料のお試しです。'],
+    ],
+    priceNote: '有料プランは iPhone・iPad の Hakobune（App Store）で購入できます。同じ Apple アカウントの Mac にも反映されます。Windows 版・Linux 版は無料で、課金の機能はありません。',
+    faqHead: 'よくある質問',
+    contactHead: 'お問い合わせ',
+  },
+  en: {
+    id: 'en',
+    zuOpen: 'Enlarge (new tab)',
+    eyebrow: 'Free to start\u00a0· Available\u00a0now',
+    store: 'Download on the App Store (iPhone, iPad)',
+    storeNote: 'The Mac app is in review.',
+    lead: 'Send photos, files and copied text between your iPhone or iPad and your Mac, Windows or Linux computer with a tap.',
+    toEn: '日本語',
+    baHead: 'Stop sending things to yourself.',
+    beforeLabel: 'Before',
+    beforeText: 'Message or email it to yourself, then open it again on your computer.',
+    afterLabel: 'Hakobune',
+    afterText: 'One tap, and it lands on your computer clipboard or in your receive folder.',
+    stepsHead: 'Just 3 steps',
+    steps: [
+      ['Once, at the start', 'The QR code appears in Hakobune on your computer. No account needed on the same Wi-Fi.'],
+      ['Tap', 'You can also send from "Send to PC" in Control Center.'],
+      ['It arrives', 'Ready to paste on your computer.'],
+    ],
+    featHead: 'What it does',
+    feats: [
+      { img: 'copy', title: 'Copied text to your computer', text: 'It lands on the clipboard of your Mac, Windows or Linux computer.' },
+      { img: 'photo', title: 'Photos and files, untouched', text: 'Photos, videos, PDFs and more from the share sheet, in their original form.' },
+      { img: 'pc2phone', title: 'From computer to iPhone or iPad', text: 'Items sent from your computer are picked up when you open Hakobune on your iPhone or iPad.' },
+      { img: 'remote', title: 'From anywhere (Pro / Fleet)', text: 'Over your own Tailscale network, set up separately, to your computer at home.', link: true },
+    ],
+    remoteLink: 'How to set up Send from anywhere',
+    moreFeats: [
+      ['Between iPhones and iPads', 'Handy when AirDrop isn\'t working (the receiving device picks items up while Hakobune is open).'],
+      ['Between computers', 'Between Mac, Windows and Linux. Free on the same network, with no limit on the number of computers.'],
+      ['Only what you tap', 'Nothing syncs on its own. Only what you tap is sent.'],
+    ],
+    shotsHead: 'Real screens',
+    shotsNote: 'Captured on simulators with sample data. The app screens are in Japanese; the Windows screen shows the English version. The Linux screen is from a real Raspberry Pi.',
+    shots: [
+      { img: 'copy', cap: 'iPhone: send what you copied with Paste', alt: 'Hakobune on iPhone, connected to an iPad, with the Paste button for sending copied items' },
+      { img: 'sent', cap: 'iPhone: your sent items', alt: 'Hakobune on iPhone showing one text sent to an iPad in the sent list' },
+      { img: 'ipad', cap: 'iPad: connected to an iPhone', alt: 'Hakobune on iPad showing it is connected to an iPhone 17' },
+      { img: 'win', label: 'Windows receive window (4th screen): ', cap: 'Windows: arrivals in the corner window', more: 'Copied text is ready to paste; photos and files go to the receive folder. You can also send to your iPhone or iPad from this window. Works on Windows 10 and 11 (64-bit), free.', alt: 'Hakobune receive window on Windows listing a photo, text and PDF that arrived' },
+      { img: 'linux', label: 'Linux window (5th screen): ', cap: 'Linux (Raspberry Pi): arrivals and send targets', more: 'Received text goes to the clipboard; photos and files go to the receive folder. You can also send to your iPhone or iPad from this window. Works on Raspberry Pi (64-bit), Bazzite and more, free.', alt: 'Hakobune window on a Raspberry Pi listing received photos and an audio file, with buttons to send to iPhone, iPad and computers' },
+    ],
+    privacyHead: 'Direct, not through a server',
+    devHead: 'Works with',
+    devNote: 'Between an iPhone or iPad and a computer, between iPhones and iPads, and between computers. Windows 10 and 11 (64-bit). The Windows and Linux apps are free.',
+    priceHead: 'Pricing',
+    plans: [
+      ['Free to start', 'A small promo banner at the bottom of the iPhone/iPad screen. A daily send limit. From an iPhone or iPad, one destination computer or iPad.'],
+      ['Hakobune Pro', 'One-time purchase. No daily limit and no promo banner. One destination.'],
+      ['Hakobune Fleet', 'Yearly, monthly or lifetime. Everything in Pro, plus any number of destinations. Yearly and monthly start with a 2-week free trial.'],
+    ],
+    priceNote: 'Paid plans are bought in Hakobune on iPhone or iPad (App Store) and also apply to a Mac signed in with the same Apple Account. The Windows and Linux apps are free and have no purchase features.',
+    faqHead: 'FAQ',
+    contactHead: 'Contact',
+  },
+};
+const shotOf = (l, k) => ({ copy: shotCopy, sent: shotSent, ipad: shotIpad, win: l === 'ja' ? shotWinJa : shotWinEn, linux: shotLinux })[k];
 ---
-<BaseLayout title="Hakobune（ハコブネ）｜iPhone と Mac で写真もコピーも送る / Send between iPhone and Mac" description="iPhone と Mac のあいだで、写真・ファイル・コピーした文を押して送り合うアプリ Hakobune。同じ Wi-Fi で直接、外出先からも（Pro・Hakobune Fleet）。基本無料。" extraJsonLd={jsonLd}>
-  <main id="main" class="section">
-    <div class="container paper" style="max-width: 720px;">
-      <div style="display:flex; align-items:center; gap:16px; margin-bottom: 1.5rem;">
-        <Image src={icon} alt="Hakobune のアイコン" width={88} height={88} style="border-radius: 20px;" />
-        <div>
-          <span class="eyebrow">iPhone・Mac App ・ 基本無料 ・ 近日公開</span>
-          <h1 style="margin:0; font-size: clamp(1.6rem, 5vw, 2.2rem);">Hakobune（ハコブネ）</h1>
-        </div>
+<BaseLayout title="Hakobune（ハコブネ）｜iPhone・iPad・Mac・Windows・Linux で写真もコピーも送る / Send between iPhone, iPad, Mac, Windows and Linux" description="iPhone・iPad・Mac・Windows・Linux のあいだで、写真・ファイル・コピーした文を押して送り合うアプリ Hakobune。同じ Wi-Fi で直接、外出先からも（Pro・Hakobune Fleet）。基本無料。" extraJsonLd={jsonLd}>
+  {/* Safari で開くと、上に「App Store で入手」の帯が出る（Apple のスマートバナー） */}
+  <meta slot="head" name="apple-itunes-app" content={`app-id=${APP_ID}`} />
+  <main id="main" class="section hk">
+    {[T.ja, T.en].map((t) => (
+      <div class="container paper hk-lang" lang={t.id} id={t.id === 'en' ? 'en' : 'ja'}>
+        <header class="hk-hero">
+          <div class="hk-title">
+            <Image src={icon} alt={t.id === 'ja' ? 'Hakobune のアイコン' : 'Hakobune icon'} width={72} height={72} class="hk-icon" />
+            <div>
+              <span class="eyebrow" data-type data-type-step="30">{t.eyebrow}</span>
+              {t.id === 'ja'
+                ? <h1><span data-type="scramble">Hakobune</span><span class="hk-nowrap">（ハコブネ）</span></h1>
+                : <h2 class="hk-h1"><span data-type="scramble">Hakobune</span></h2>}
+            </div>
+            <a class="hk-lang-link" href={t.id === 'ja' ? '#en' : '#ja'} lang={t.id === 'ja' ? 'en' : 'ja'}>{t.toEn}</a>
+          </div>
+          <p class="hk-lead">{t.lead}</p>
+          <p class="hk-store"><a class="btn" href={t.id === 'ja' ? storeJa : storeEn}>{t.store}</a><span class="hk-sub">{t.storeNote}</span></p>
+          {ZU[t.id]?.devices && <figure class="hk-zu-fig"><Image src={ZU[t.id].devices} alt={ZU_ALT[t.id].devices} widths={[640, 960, 1440]} sizes="(max-width: 880px) 100vw, 840px" class="hk-zu" loading="eager" /><figcaption><a class="hk-zu-more" href={ZU[t.id].devices.src} target="_blank" rel="noopener">{t.zuOpen}</a></figcaption></figure>}
+          {ZU[t.id]?.devices && <p class="hk-sub">{t.devNote}</p>}
+        </header>
+
+        <section data-reveal="up" class="hk-block" aria-labelledby={`ba-${t.id}`}>
+          <h2 id={`ba-${t.id}`} data-type>{t.baHead}</h2>
+          <div class="hk-ba" data-reveal-stagger>
+            <div class="hk-ba-before">
+              <p><span class="hk-tag hk-tag-muted">{t.beforeLabel}</span>{t.beforeText}</p>
+            </div>
+            <div class="hk-ba-after">
+              <p><span class="hk-tag">{t.afterLabel}</span>{t.afterText}</p>
+            </div>
+          </div>
+        </section>
+
+        <section data-reveal="up" class="hk-block" aria-labelledby={`steps-${t.id}`}>
+          <h2 id={`steps-${t.id}`} class={ZU[t.id]?.steps ? 'sr-only' : undefined}>{t.stepsHead}</h2>
+          {ZU[t.id]?.steps && <figure class="hk-zu-fig"><Image src={ZU[t.id].steps} alt={ZU_ALT[t.id].steps} widths={[640, 960, 1440]} sizes="(max-width: 880px) 100vw, 840px" class="hk-zu" loading="lazy" /><figcaption><a class="hk-zu-more" href={ZU[t.id].steps.src} target="_blank" rel="noopener">{t.zuOpen}</a></figcaption></figure>}
+          <ol class="hk-steps" data-reveal-stagger>
+            {t.steps.map(([h, d]) => <li><strong>{h}</strong><span>{d}</span></li>)}
+          </ol>
+        </section>
+
+        <section data-reveal="up" class="hk-block" aria-labelledby={`feat-${t.id}`}>
+          {ZU[t.id]?.send && <figure class="hk-zu-fig"><Image src={ZU[t.id].send} alt={ZU_ALT[t.id].send} widths={[640, 960, 1440]} sizes="(max-width: 880px) 100vw, 840px" class="hk-zu" loading="lazy" /><figcaption><a class="hk-zu-more" href={ZU[t.id].send.src} target="_blank" rel="noopener">{t.zuOpen}</a></figcaption></figure>}
+          <h2 id={`feat-${t.id}`} class={ZU[t.id]?.send ? 'sr-only' : undefined} data-type={ZU[t.id]?.send ? undefined : ''}>{t.featHead}</h2>
+          <div class="hk-feats" data-reveal-stagger>
+            {t.feats.filter((f) => !(ZU[t.id]?.send && f.img === 'photo')).map((f) => (
+              <article class="hk-feat">
+                <h3>{f.title}</h3>
+                <p>{f.text}{f.link && <> <a href={`${base}/hakobune/tailscale/${t.id === 'en' ? '#en' : ''}`}>{t.remoteLink}</a></>}</p>
+              </article>
+            ))}
+          </div>
+          <ul class="hk-more">
+            {t.moreFeats.map(([h, d]) => <li><strong>{h}</strong>{d}</li>)}
+          </ul>
+        </section>
+
+        <section data-reveal="up" class="hk-block" aria-labelledby={`shots-${t.id}`}>
+          <h2 id={`shots-${t.id}`} data-type>{t.shotsHead}</h2>
+          <div class="hk-shots" data-hk-shots tabindex="0" role="region" aria-label={t.shotsHead}>
+            {t.shots.map((s) => (
+              <figure class={(s.img === 'win' || s.img === 'linux') ? 'hk-shot hk-shot-win' : s.img === 'ipad' ? 'hk-shot hk-shot-ipad' : 'hk-shot'}>
+                <Image src={shotOf(t.id, s.img)} alt={s.alt} widths={[360, 600]} sizes="(max-width: 640px) 60vw, 240px" loading="lazy" />
+                <figcaption>{s.cap}{s.more && <span class="hk-shot-more">{s.more}</span>}</figcaption>
+              </figure>
+            ))}
+          </div>
+          {t.shots.filter((s) => s.more).map((s) => <p class="hk-shots-winnote"><strong>{s.label}</strong>{s.more}</p>)}
+          <p class="note">{t.shotsNote}</p>
+          {/* デモ動画は YouTube に公開した後にここへ埋め込む（2026-12-14 マスター：まだ未公開） */}
+        </section>
+
+        <section data-reveal="up" class="hk-block hk-privacy" aria-labelledby={`priv-${t.id}`}>
+          <h2 id={`priv-${t.id}`} class={ZU[t.id]?.direct ? 'sr-only' : undefined}>{t.privacyHead}</h2>
+          {ZU[t.id]?.direct && <figure class="hk-zu-fig"><Image src={ZU[t.id].direct} alt={ZU_ALT[t.id].direct} widths={[640, 960, 1440]} sizes="(max-width: 880px) 100vw, 840px" class="hk-zu" loading="lazy" /><figcaption><a class="hk-zu-more" href={ZU[t.id].direct.src} target="_blank" rel="noopener">{t.zuOpen}</a></figcaption></figure>}
+          {t.id === 'ja'
+            ? <ul class="hk-priv-list">
+                <li>送る中身は、送る機器と受け取る機器のあいだだけを暗号化して運びます。BCNOFNe のサーバーは通りません。</li>
+                <li>インターネットが止まっていても、同じ Wi-Fi の中なら送れます。ゲスト用やホテルの Wi-Fi など、機器どうしが見えない Wi-Fi では使えません。</li>
+                <li>同じ Wi-Fi で使う分には、アカウント登録はいりません。Hakobune は AirDrop とは別の独自の仕組みです。</li>
+                <li>第三者の広告や追跡はありません（無料版には自社アプリのおしらせ枠が出ます）。課金の会社（RevenueCat）に送るのは、iPhone・iPad のアプリからの匿名の番号と購入の記録などだけで、本人には結びつけません（詳しくは<a href={`${base}/hakobune/privacy/`}>プライバシーポリシー</a>）。</li>
+              </ul>
+            : <ul class="hk-priv-list">
+                <li>What you send is encrypted and travels only between the sending and receiving devices, never through BCNOFNe servers.</li>
+                <li>It works on the same Wi-Fi even when the internet is down. It does not work on Wi-Fi where devices can&#39;t see each other, such as guest or hotel Wi-Fi.</li>
+                <li>No account needed on the same Wi-Fi. Hakobune uses its own method, separate from AirDrop.</li>
+                <li>No third-party ads or tracking (the free version shows a small promo banner for our own apps). Only the iPhone and iPad apps send an anonymous ID and purchase records (and similar details) to our payment provider (RevenueCat), and they are not linked to your identity (see the <a href={`${base}/hakobune/privacy/#en`}>Privacy Policy</a>).</li>
+              </ul>}
+        </section>
+
+        <section data-reveal="up" class="hk-block" aria-labelledby={`price-${t.id}`}>
+          <h2 id={`price-${t.id}`} class={ZU[t.id]?.price ? 'sr-only' : undefined}>{t.priceHead}</h2>
+          {ZU[t.id]?.price && <figure class="hk-zu-fig"><Image src={ZU[t.id].price} alt={ZU_ALT[t.id].price} widths={[640, 960, 1440]} sizes="(max-width: 880px) 100vw, 840px" class="hk-zu" loading="lazy" /><figcaption><a class="hk-zu-more" href={ZU[t.id].price.src} target="_blank" rel="noopener">{t.zuOpen}</a></figcaption></figure>}
+          <div class="hk-plans" data-reveal-stagger>
+            {t.plans.map(([n, d], i) => (
+              <div class={i === 2 ? 'hk-plan hk-plan-main' : 'hk-plan'}>
+                <h3>{n}</h3>
+                <p>{d}</p>
+              </div>
+            ))}
+          </div>
+          <p class="hk-sub">{t.priceNote}</p>
+        </section>
+
+        <section data-reveal="up" class="hk-block" aria-labelledby={`faq-${t.id}`}>
+          <h2 id={`faq-${t.id}`} data-type>{t.faqHead}</h2>
+          <div class="hk-faq" data-reveal-stagger>
+            {(t.id === 'ja' ? FAQ_JA : FAQ_EN).map(([q, a]) => (
+              <details>
+                <summary>{q}</summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section data-reveal="up" class="hk-block" aria-labelledby={`contact-${t.id}`}>
+          <h2 id={`contact-${t.id}`} data-type>{t.contactHead}</h2>
+          {t.id === 'ja'
+            ? <>
+                <p>不具合・ご要望は <a href={`${base}/#contact`}>お問い合わせ</a>からご連絡ください。</p>
+                <p><a href={`${base}/hakobune/privacy/`}>プライバシーポリシー</a> ・ <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">利用規約（iPhone・iPad・Mac：Apple 標準 EULA）</a> ・ <a href={`${base}/hakobune/terms/`}>利用条件（Windows 版）</a></p>
+                <p class="note">iPhone・iPad・Mac・AirDrop は Apple Inc. の商標です。Windows は Microsoft Corporation の商標です。Linux は Linus Torvalds 氏の登録商標です。本アプリは Apple 社・Microsoft 社の製品ではありません。Tailscale は Tailscale Inc. の商標です。Hakobune は Tailscale Inc. とは提携しておらず、公認も受けていません。</p>
+              </>
+            : <>
+                <p>For bug reports or requests, please use the <a href={`${base}/#contact`}>contact form</a>.</p>
+                <p><a href={`${base}/hakobune/privacy/#en`}>Privacy Policy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (iPhone, iPad and Mac: Apple Standard EULA)</a> · <a href={`${base}/hakobune/terms/#en`}>Terms of Use (Windows app)</a></p>
+                <p class="note">iPhone, iPad, Mac and AirDrop are trademarks of Apple Inc. Windows is a trademark of Microsoft Corporation. Linux is the registered trademark of Linus Torvalds. This app is not a product of Apple or Microsoft. Tailscale is a trademark of Tailscale Inc. Hakobune is an independent app and is not affiliated with, endorsed by, or sponsored by Tailscale Inc.</p>
+              </>}
+        </section>
       </div>
-      <p><a href="#en">English below</a></p>
-
-      <p>Hakobune は、iPhone と Mac のあいだで、写真・ファイル・コピーしたもの（文・URL・画像）を、押して送り合うアプリです。</p>
-
-      <h3>できること</h3>
-      <ul>
-        <li><strong>コピーした文を Mac へ</strong>：「ペースト」ボタン・コントロールセンターの「Mac へ送る」・共有メニューから。届いた文は Mac のクリップボードに入り、そのまま貼れます。</li>
-        <li><strong>写真・ファイルを元のまま</strong>：写真・動画・PDF などを共有メニューから送ります。</li>
-        <li><strong>Mac から iPhone へ</strong>：Mac のメニューで選んだファイル・写真・コピーした物を置いておくと、iPhone の Hakobune を開いた時に受け取ります。</li>
-        <li><strong>押して送る</strong>：自動で同期はしません。送るのは、自分で押した物だけです。</li>
-        <li><strong>外出先から</strong>：「外から送る」（Pro・Hakobune Fleet）は、別途ご自身で設定した Tailscale のネットワーク経由で、外出先から Mac に送れます。<a href={`${base}/hakobune/tailscale/`}>はじめ方</a></li>
-      </ul>
-      <p>送る中身は、同じ Wi-Fi の中で iPhone と Mac のあいだだけを暗号化して運び、BCNOFNe のサーバーは通りません。アカウント登録はいりません。第三者の広告や追跡はありません（無料版には自社アプリのおしらせ枠が出ます）。BCNOFNe や課金の会社に渡るのは購入履歴だけで、課金の会社（RevenueCat）が持ちます。本人には結びつけません。Hakobune は AirDrop とは別の独自の仕組みです。</p>
-
-      <h3>料金</h3>
-      <ul>
-        <li><strong>無料</strong>：1 日に送れる回数に上限あり・パソコンは 1 台まで。</li>
-        <li><strong>Hakobune Pro</strong>（買い切り）：回数の上限とおしらせ枠がなくなります。パソコンは 1 台。</li>
-        <li><strong>Hakobune Fleet</strong>（年額・月額・買い切り）：Pro の全部に加えて、パソコンを何台でもつなげます。</li>
-      </ul>
-
-      <h3>よくある質問</h3>
-      <dl class="faq">
-        {FAQ_JA.map(([q, a]) => (<><dt>{q}</dt><dd>{a}</dd></>))}
-      </dl>
-
-      <h3>お問い合わせ</h3>
-      <p>不具合・ご要望は <a href={`${base}/#contact`}>お問い合わせ</a>からご連絡ください。</p>
-      <p><a href={`${base}/hakobune/privacy/`}>プライバシーポリシー</a> ・ <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">利用規約（Apple 標準 EULA）</a></p>
-      <p class="note">iPhone・Mac・AirDrop は Apple Inc. の商標です。本アプリは Apple 社の製品ではありません。Tailscale は Tailscale Inc. の商標です。Hakobune は Tailscale Inc. とは提携しておらず、公認も受けていません。</p>
-
-      <hr style="margin: 3rem 0; opacity: .3;" />
-
-      <div lang="en" id="en">
-        <h2>Hakobune — Send between iPhone and Mac</h2>
-        <p>Hakobune lets you send photos, files and things you copied (text, URLs, images) between your iPhone and your Mac with a tap. Coming soon.</p>
-
-        <h3>What it does</h3>
-        <ul>
-          <li><strong>Copied text to your Mac</strong>: use Paste in the app, "Send to Mac" in Control Center, or the share sheet. The text lands on your Mac clipboard, ready to paste.</li>
-          <li><strong>Photos and files, untouched</strong>: send photos, videos, PDFs and more from the share sheet in their original form.</li>
-          <li><strong>From Mac to iPhone</strong>: leave files, photos or copied items from the Mac menu, and your iPhone picks them up when you open Hakobune.</li>
-          <li><strong>You choose what to send</strong>: nothing syncs on its own. Only what you tap is sent.</li>
-          <li><strong>Away from home</strong>: Send from anywhere (Pro / Hakobune Fleet) works over your own Tailscale network, which you set up separately. <a href={`${base}/hakobune/tailscale/#en`}>Getting started</a></li>
-        </ul>
-        <p>On the same Wi-Fi, what you send is encrypted and travels only between your iPhone and your Mac, never through BCNOFNe servers. No account needed. No third-party ads or tracking (the free version shows a small promo banner for our own apps). The only thing shared with us or our payment provider is your purchase history, which is kept by our payment provider (RevenueCat) and is not linked to your identity. Hakobune uses its own method, separate from AirDrop.</p>
-
-        <h3>Pricing</h3>
-        <ul>
-          <li><strong>Free</strong>: a daily send limit and one computer.</li>
-          <li><strong>Hakobune Pro</strong> (one-time purchase): no daily limit and no promo banner. One computer.</li>
-          <li><strong>Hakobune Fleet</strong> (yearly, monthly or lifetime): everything in Pro, plus any number of computers.</li>
-        </ul>
-
-        <h3>FAQ</h3>
-        <dl class="faq">
-          {FAQ_EN.map(([q, a]) => (<><dt>{q}</dt><dd>{a}</dd></>))}
-        </dl>
-
-        <h3>Contact</h3>
-        <p>For bug reports or requests, please use the <a href={`${base}/#contact`}>contact form</a>.</p>
-        <p><a href={`${base}/hakobune/privacy/#en`}>Privacy Policy</a> · <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use (Apple Standard EULA)</a></p>
-        <p class="note">iPhone, Mac and AirDrop are trademarks of Apple Inc. This app is not an Apple product. Tailscale is a trademark of Tailscale Inc. Hakobune is an independent app and is not affiliated with, endorsed by, or sponsored by Tailscale Inc.</p>
-      </div>
-    </div>
+    ))}
   </main>
   <Footer />
+  <Reveal />
 </BaseLayout>
 
+<script>
+  const hkMq = window.matchMedia('(min-width: 900px)');
+  const hkShots = () => document.querySelectorAll('[data-hk-shots]').forEach((el) => {
+    if (!el.dataset.hkLabel) el.dataset.hkLabel = el.getAttribute('aria-label') || '';
+    if (hkMq.matches) { el.removeAttribute('tabindex'); el.removeAttribute('role'); el.removeAttribute('aria-label'); }
+    else { el.setAttribute('tabindex', '0'); el.setAttribute('role', 'region'); el.setAttribute('aria-label', el.dataset.hkLabel); }
+  });
+  hkShots(); hkMq.addEventListener('change', hkShots);
+</script>
+
 <style>
-  .faq dt { font-weight: 700; margin-top: 1.1rem; }
-  .faq dd { margin: 0.35rem 0 0; opacity: 0.9; }
-  .note { font-size: 0.85rem; opacity: 0.75; margin-top: 1.5rem; }
+  /* Hakobune LP：紙（.paper）の上。配色はネイビー×シアン×白、字は Yusei Magic（見出し） */
+  .hk { --hk-navy: #13294d; --hk-cyan: #0f7f95; --hk-cyan-soft: #d9f3f7; --hk-line: #d5deee; }
+  .hk-lang { max-width: 880px; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2.5rem, 7vw, 4rem); }
+  .hk-lang + .hk-lang { margin-top: clamp(3rem, 8vw, 5rem); }
+  /* 紙を外して海を見せる：カードの間から背景の海がのぞく。最初のヒーローだけ白い紙のまま（2026-12-14 マスター） */
+  .hk-lang.paper { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; padding: 0; gap: clamp(1rem, 3vw, 1.5rem); }
+  .hk-hero { background: rgba(251, 252, 255, 0.76); -webkit-backdrop-filter: blur(10px) saturate(1.1); backdrop-filter: blur(10px) saturate(1.1); border-radius: 20px; padding: clamp(1.25rem, 5vw, 2.25rem); box-shadow: 0 14px 36px -20px rgba(19, 41, 77, 0.45), 0 2px 6px -3px rgba(19, 41, 77, 0.12); }
+  .hk h2 { font-family: var(--font-display); color: var(--hk-navy); font-size: clamp(1.35rem, 4.2vw, 1.75rem); margin: 0 0 1rem; }
+  .hk h3 { font-family: var(--font-display); color: var(--hk-navy); font-size: 1.1rem; margin: 0.75rem 0 0.25rem; }
+  .hk p { margin: 0.5rem 0 0; }
+
+  .hk-title { display: flex; align-items: center; gap: 14px; }
+  .hk-title > div { flex: 1; }
+  .hk-icon { border-radius: 18px; }
+  .hk-title h1, .hk-h1 { margin: 0; font-size: clamp(1.6rem, 5.5vw, 2.3rem); font-family: var(--font-display); color: var(--hk-navy); }
+  .hk-lang-link { align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; padding: 0 14px; border: 1px solid var(--hk-line); border-radius: 999px; font-size: 0.9rem; }
+  .hk-lead { font-size: clamp(1.05rem, 3.4vw, 1.25rem); line-height: 1.8; margin-top: 1rem !important; word-break: auto-phrase; }
+  .hk .hk-lead { margin-bottom: 1.25rem; }
+  .hk-store { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; margin: 0 0 1.25rem; }
+  .hk-store .hk-sub { margin: 0; }
+  .hk-lang[lang="ja"] :is(p, li, figcaption, summary) { word-break: auto-phrase; }
+  .hk-zu { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 2px 10px rgba(19, 41, 77, 0.12); }
+  .hk-zu-fig { margin: 0; }
+  .hk-zu-fig figcaption { text-align: right; margin-top: 0.35rem; font-size: 0.875rem; }
+  .hk-zu-more { display: inline-block; padding: 0.6rem 0; min-height: 44px; }
+  .hk-nowrap { white-space: nowrap; }
+  .hk-shots:focus-visible { outline: 3px solid var(--hk-cyan); outline-offset: 4px; }
+  .hk-privacy .hk-zu { margin-bottom: 1.25rem; }
+  @media (max-width: 640px) { .hk-zu-fig > img { margin-left: -12px; margin-right: -12px; width: calc(100% + 24px); max-width: none; } .hk-zu { border-radius: 10px; } }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+  .hk-ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .hk-feat, .hk-shot { margin: 0; }
+  .hk-ba p { margin: 0; line-height: 1.7; }
+  .hk-ba-before, .hk-ba-after { border-radius: 14px; padding: 16px 18px; }
+  .hk-ba-before { background: #eef0f4; color: #4a5163; }
+  .hk-ba-after { background: var(--hk-cyan-soft); border: 2px solid var(--hk-cyan); color: var(--hk-navy); }
+  .hk-ba .hk-tag { margin-bottom: 6px; }
+  .hk-tag { display: inline-block; font-size: 0.9rem; background: var(--hk-cyan); color: #fff; border-radius: 6px; padding: 1px 8px; margin-right: 8px; }
+  .hk-tag-muted { background: #6b7387; }
+
+  .hk-steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .hk-steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; align-items: start; }
+  .hk-steps li::before { content: counter(s); grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; background: var(--hk-navy); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1.1rem; }
+  .hk-steps strong { font-family: var(--font-display); font-weight: 400; color: var(--hk-navy); font-size: 1.1rem; }
+  .hk-steps span { line-height: 1.75; }
+
+  .hk-feats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .hk-lang[lang="en"] :is(p, li, figcaption, summary, .eyebrow, .hk-faq, .hk-zu-more) { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .hk-zu-more { text-wrap: balance; }
+  .hk-lang[lang="en"] .hk-more strong { font-family: var(--font-display); }
+  .hk-priv-list { margin: 1rem 0 0; padding-left: 1.2em; display: grid; gap: 0.6rem; line-height: 1.75; }
+  .hk-feat p { line-height: 1.75; }
+  .hk-more { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 10px; }
+  .hk-more li { border-left: 3px solid var(--hk-cyan); padding: 4px 0 4px 12px; line-height: 1.75; }
+  .hk-more strong { font-weight: 400; font-family: var(--font-display); color: var(--hk-navy); margin-right: 8px; }
+
+  .hk-shots { -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); display: flex; gap: 16px; overflow-x: auto; padding-bottom: 8px; padding-right: 18%; scroll-snap-type: x mandatory; }
+  .hk-shot { flex: 0 0 auto; width: min(72vw, 240px); scroll-snap-align: start; }
+  .hk-shot img { width: 100%; border-radius: 22px; border: 1px solid var(--hk-line); }
+  .hk-shot-ipad { width: min(82vw, 340px); }
+  .hk-shot-win { width: min(70vw, 260px); }
+  .hk-shot-win img { border-radius: 10px; }
+  .hk-shot figcaption { font-size: 0.92rem; line-height: 1.6; margin-top: 0.5rem; }
+  @media (min-width: 900px) { .hk-shots { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 20px; align-items: end; overflow: visible; padding-right: 0; -webkit-mask-image: none; mask-image: none; } .hk-shot, .hk-shot-ipad, .hk-shot-win { width: auto; } .hk-shot figcaption { min-height: 3.2em; } .hk-shot-win { grid-column: 1 / -1; display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 28px; align-items: center; margin-top: 12px; } .hk-shot-win figcaption { min-height: 0; font-size: 1.1rem; font-family: var(--font-display); color: var(--hk-navy); } .hk-shot-win .hk-shot-more { display: block; } .hk-shots-winnote { display: none; } }
+  .hk-shot-more { display: none; margin-top: 0.6rem; font-size: 1rem; line-height: 1.75; color: var(--c-ink, #1b2233); }
+  .hk .hk-shot-more, .hk-shots-winnote { font-family: var(--font-sans); }
+  .hk-shots-winnote { margin: 0.75rem 0 0; line-height: 1.75; }
+  .hk-shots-winnote strong { font-weight: 400; font-family: var(--font-display); color: var(--hk-navy); }
+  .hk-lang[lang="en"] .hk-shot-more, .hk-lang[lang="en"] .hk-shots-winnote { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .hk-lang[lang="en"] .hk-shot-win figcaption { font-family: var(--font-display); }
+
+  .hk-block { background: rgba(255, 255, 255, 0.7); -webkit-backdrop-filter: blur(10px) saturate(1.1); backdrop-filter: blur(10px) saturate(1.1); border: 1px solid var(--hk-line); border-radius: 20px; padding: clamp(1.1rem, 3.5vw, 1.75rem); box-shadow: 0 10px 28px -18px rgba(19, 41, 77, 0.35), 0 2px 6px -3px rgba(19, 41, 77, 0.12); margin-top: 0; }
+  .hk-privacy { border: 0; background: var(--hk-navy); color: #f4f8fc; border-radius: 18px; padding: clamp(1.25rem, 4vw, 2rem); }
+  .hk-privacy h2 { color: #fff; }
+  .hk-privacy a { color: #9fe3ee; }
+
+  .hk-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .hk-plan { border: 1px solid var(--hk-line); border-radius: 14px; padding: 14px; background: #fff; }
+  .hk-plan h3 { margin-top: 0; }
+  .hk-plan p { font-size: 0.95rem; line-height: 1.7; }
+  .hk-plan-main { border: 2px solid var(--hk-cyan); }
+  .hk-sub { font-size: 0.95rem; line-height: 1.75; }
+  @media (min-width: 900px) { .hk-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 28px; align-items: start; } .hk-hero > .hk-title, .hk-hero > .hk-lead, .hk-hero > .hk-store, .hk-hero > .hk-sub { grid-column: 1; } .hk-hero > .hk-zu-fig { grid-column: 2; grid-row: 1 / span 4; margin: 0; } .hk-hero .hk-title { flex-wrap: wrap; } }
+
+  .hk-faq { display: grid; gap: 10px; }
+  .hk-faq details { border: 1px solid var(--hk-line); border-radius: 12px; background: #fff; }
+  .hk-faq summary { cursor: pointer; list-style: none; min-height: 48px; padding: 12px 44px 12px 16px; position: relative; line-height: 1.6; color: var(--hk-navy); }
+  .hk-faq summary::-webkit-details-marker { display: none; }
+  .hk-faq summary::after { content: '+'; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 1.3rem; color: var(--hk-cyan); transition: transform 0.2s ease; }
+  .hk-faq details[open] summary::after { content: '−'; }
+  .hk-faq summary:focus-visible { outline: 3px solid var(--hk-cyan); outline-offset: 2px; border-radius: 12px; }
+  .hk-faq details p { padding: 0 16px 14px; line-height: 1.8; margin: 0; }
+
+  .note { font-size: 0.875rem; opacity: 0.9; }
+
+  @media (max-width: 640px) {
+    .hk-ba, .hk-feats { grid-template-columns: minmax(0, 1fr); }
+    .hk-plans { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hk-faq summary::after { transition: none; }
+  }
 </style>

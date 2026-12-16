@@ -28,7 +28,7 @@ const apps = defineCollection({
       icon: image().optional(),
       image: image().optional(), // カード上部のサムネイル（横長推奨）
       // ── Featured Project（Apps 港の主役）────────────────────────────
-      // featured: true にした1本が大きな FEATURED PROJECT 枠に出る。
+      // featured: true にした物が大きな FEATURED PROJECT 枠に出る（2026-12-11 から複数可、order 順）。
       // 主役を差し替えたい時は、古い方の featured を消して新しい方に true を付けるだけ。
       featured: z.boolean().default(false),
       // 主役枠の2〜3行キャッチ（改行で分ける）。未指定なら summary を使う。
