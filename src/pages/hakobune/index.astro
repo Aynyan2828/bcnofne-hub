@@ -4,6 +4,7 @@
 // Tailscale の表記は法務部の文案（2026-12-06）どおり。ロゴ・色・書体は使わん、名前は文字だけ。
 // 2026-12-16：iPhone・iPad 版の配信開始（2026-12-16 承認）に合わせて App Store のリンク・スマートバナーを足した。Mac 版は審査中の表記（旧：近日公開 〜2026-12-16）
 // 2026-12-14：iPhone と Mac だけの書き方を、iPhone・iPad・Mac・Windows・Linux とパソコンどうしに広げた（未公開）。
+// 2026-12-16：Linux 版の公開に合わせて、ストアの下に Linux 版の入れ方へのリンクを足した。
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Footer from '../../components/Footer.astro';
@@ -99,6 +100,7 @@ const T = {
     eyebrow: '基本無料\u00a0・ 配信中',
     store: 'App Store でダウンロード（iPhone・iPad）',
     storeNote: 'Mac 版は審査中です。',
+    linux: 'Linux 版（無料）の入れ方',
     lead: 'iPhone・iPad と Mac・Windows・Linux のパソコンのあいだで、写真・ファイル・コピーした文を、押して送り合うアプリです。',
     toEn: 'English',
     baHead: '自分あてに送るのは、もう終わり。',
@@ -153,6 +155,7 @@ const T = {
     eyebrow: 'Free to start\u00a0· Available\u00a0now',
     store: 'Download on the App Store (iPhone, iPad)',
     storeNote: 'The Mac app is in review.',
+    linux: 'Get the Linux app (free)',
     lead: 'Send photos, files and copied text between your iPhone or iPad and your Mac, Windows or Linux computer with a tap.',
     toEn: '日本語',
     baHead: 'Stop sending things to yourself.',
@@ -222,7 +225,7 @@ const shotOf = (l, k) => ({ copy: shotCopy, sent: shotSent, ipad: shotIpad, win:
             <a class="hk-lang-link" href={t.id === 'ja' ? '#en' : '#ja'} lang={t.id === 'ja' ? 'en' : 'ja'}>{t.toEn}</a>
           </div>
           <p class="hk-lead">{t.lead}</p>
-          <p class="hk-store"><a class="btn" href={t.id === 'ja' ? storeJa : storeEn}>{t.store}</a><span class="hk-sub">{t.storeNote}</span></p>
+          <p class="hk-store"><a class="btn" href={t.id === 'ja' ? storeJa : storeEn}>{t.store}</a><span class="hk-sub">{t.storeNote} <a href={`${base}/hakobune/linux/${t.id === 'ja' ? '' : '#en'}`}>{t.linux}</a></span></p>
           {ZU[t.id]?.devices && <figure class="hk-zu-fig"><Image src={ZU[t.id].devices} alt={ZU_ALT[t.id].devices} widths={[640, 960, 1440]} sizes="(max-width: 880px) 100vw, 840px" class="hk-zu" loading="eager" /><figcaption><a class="hk-zu-more" href={ZU[t.id].devices.src} target="_blank" rel="noopener">{t.zuOpen}</a></figcaption></figure>}
           {ZU[t.id]?.devices && <p class="hk-sub">{t.devNote}</p>}
         </header>
