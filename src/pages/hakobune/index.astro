@@ -31,6 +31,9 @@ const pageUrl = new URL(`${base}/hakobune/`, Astro.site).href;
 const APP_ID = '6842447216';
 const storeJa = `https://apps.apple.com/jp/app/id${APP_ID}`;
 const storeEn = `https://apps.apple.com/us/app/id${APP_ID}`;
+// 2026-12-16：Windows 版（Microsoft Store・2026-12-15 公開）のリンクを足した
+const msStoreJa = 'https://apps.microsoft.com/detail/9NB19Z512QKQ?hl=ja-jp&gl=JP';
+const msStoreEn = 'https://apps.microsoft.com/detail/9NB19Z512QKQ?hl=en-us&gl=US';
 
 const FAQ_JA = [
   ['iPhone でコピーした文をパソコンに送れますか？', 'はい。iPhone・iPad の Hakobune の「ペースト」ボタン、コントロールセンターの「パソコンへ送る」、共有メニューのどれかを押すと、つないだパソコン（Mac・Windows・Linux）に届き、そのパソコンのクリップボードに入ります。押して送る作りで、勝手に同期はしません。'],
@@ -62,7 +65,7 @@ const jsonLd = [
     featureList: ['Send copied text to the computer clipboard (Mac, Windows, Linux)', 'Send photos and files in their original form', 'Computer to iPhone and iPad hand-off', 'Send between computers on the same network', 'Send between iPhones and iPads', 'Control Center and Shortcuts', 'Send from anywhere over your own Tailscale network (Pro / Hakobune Fleet)'],
     downloadUrl: storeJa,
     installUrl: storeJa,
-    sameAs: [storeJa, storeEn],
+    sameAs: [storeJa, storeEn, msStoreJa],
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY', description: '基本無料・Hakobune Pro／Hakobune Fleet はアプリ内課金 / Free with optional in-app purchases' },
     author: { '@type': 'Person', '@id': new URL(`${base}/`, Astro.site).href + '#owner', name: 'あゆにゃん', url: 'https://x.com/Aynyann' },
     publisher: { '@type': 'Organization', name: 'BCNOFNe〜ボクのフネ〜', url: new URL(`${base}/`, Astro.site).href },
@@ -98,6 +101,7 @@ const T = {
     zuOpen: '図を拡大（別タブ）',
     eyebrow: '基本無料\u00a0・ 配信中',
     store: 'App Store でダウンロード（iPhone・iPad）',
+    storeWin: 'Microsoft Store で入手（Windows）',
     storeNote: 'Mac 版は審査中です。',
     lead: 'iPhone・iPad と Mac・Windows・Linux のパソコンのあいだで、写真・ファイル・コピーした文を、押して送り合うアプリです。',
     toEn: 'English',
@@ -131,7 +135,7 @@ const T = {
       { img: 'copy', cap: 'iPhone：コピーした物を「ペースト」で送る', alt: 'iPhone の Hakobune。iPad とつながっていて、コピーした物を送るペーストボタンがある画面' },
       { img: 'sent', cap: 'iPhone：送った物の一覧', alt: 'iPhone の Hakobune。iPad へ送った文が送った物の一覧に 1 件並んだ画面' },
       { img: 'ipad', cap: 'iPad：iPhone とつながった画面', alt: 'iPad の Hakobune。iPhone 17 とつながっとるよ、と表示された画面' },
-      { img: 'win', label: 'Windows の受け取りの窓（4 枚目）：', cap: 'Windows：届いた物が右下の窓に並ぶ', more: 'コピーした文はそのまま貼れて、写真やファイルは受け取りフォルダへ。この窓から iPhone・iPad へ送ることもできます。Windows 10・11（64 ビット）で使えて、無料です。', alt: 'Windows の Hakobune の受け取りの窓。写真・文・PDF が届いた一覧' },
+      { img: 'win', label: 'Windows の受け取りの窓（4 枚目）：', cap: 'Windows：届いた物が右下の窓に並ぶ', more: 'コピーした文はそのまま貼れて、写真やファイルは受け取りフォルダへ。この窓から iPhone・iPad へ送ることもできます。Windows 10・11（64 ビット）で使えて、無料です。Microsoft Store から入れられます。', alt: 'Windows の Hakobune の受け取りの窓。写真・文・PDF が届いた一覧' },
       { img: 'linux', label: 'Linux の窓（5 枚目）：', cap: 'Linux（Raspberry Pi）：届いた物と送り先が並ぶ窓', more: '届いた文はクリップボードへ、写真やファイルは受け取りフォルダへ。この窓から iPhone・iPad へ送ることもできます。Raspberry Pi（64 ビット）や Bazzite などで使えて、無料です。', alt: 'Raspberry Pi の Hakobune の窓。届いた写真・音声ファイルの一覧と、iPhone・iPad・パソコンへ送るボタンが並んだ画面' },
     ],
     privacyHead: 'サーバーを通さず、直接',
@@ -152,6 +156,7 @@ const T = {
     zuOpen: 'Enlarge (new tab)',
     eyebrow: 'Free to start\u00a0· Available\u00a0now',
     store: 'Download on the App Store (iPhone, iPad)',
+    storeWin: 'Get it from Microsoft Store (Windows)',
     storeNote: 'The Mac app is in review.',
     lead: 'Send photos, files and copied text between your iPhone or iPad and your Mac, Windows or Linux computer with a tap.',
     toEn: '日本語',
@@ -185,7 +190,7 @@ const T = {
       { img: 'copy', cap: 'iPhone: send what you copied with Paste', alt: 'Hakobune on iPhone, connected to an iPad, with the Paste button for sending copied items' },
       { img: 'sent', cap: 'iPhone: your sent items', alt: 'Hakobune on iPhone showing one text sent to an iPad in the sent list' },
       { img: 'ipad', cap: 'iPad: connected to an iPhone', alt: 'Hakobune on iPad showing it is connected to an iPhone 17' },
-      { img: 'win', label: 'Windows receive window (4th screen): ', cap: 'Windows: arrivals in the corner window', more: 'Copied text is ready to paste; photos and files go to the receive folder. You can also send to your iPhone or iPad from this window. Works on Windows 10 and 11 (64-bit), free.', alt: 'Hakobune receive window on Windows listing a photo, text and PDF that arrived' },
+      { img: 'win', label: 'Windows receive window (4th screen): ', cap: 'Windows: arrivals in the corner window', more: 'Copied text is ready to paste; photos and files go to the receive folder. You can also send to your iPhone or iPad from this window. Works on Windows 10 and 11 (64-bit), free from the Microsoft Store.', alt: 'Hakobune receive window on Windows listing a photo, text and PDF that arrived' },
       { img: 'linux', label: 'Linux window (5th screen): ', cap: 'Linux (Raspberry Pi): arrivals and send targets', more: 'Received text goes to the clipboard; photos and files go to the receive folder. You can also send to your iPhone or iPad from this window. Works on Raspberry Pi (64-bit), Bazzite and more, free.', alt: 'Hakobune window on a Raspberry Pi listing received photos and an audio file, with buttons to send to iPhone, iPad and computers' },
     ],
     privacyHead: 'Direct, not through a server',
@@ -222,7 +227,7 @@ const shotOf = (l, k) => ({ copy: shotCopy, sent: shotSent, ipad: shotIpad, win:
             <a class="hk-lang-link" href={t.id === 'ja' ? '#en' : '#ja'} lang={t.id === 'ja' ? 'en' : 'ja'}>{t.toEn}</a>
           </div>
           <p class="hk-lead">{t.lead}</p>
-          <p class="hk-store"><a class="btn" href={t.id === 'ja' ? storeJa : storeEn}>{t.store}</a><span class="hk-sub">{t.storeNote}</span></p>
+          <p class="hk-store"><a class="btn" href={t.id === 'ja' ? storeJa : storeEn}>{t.store}</a><a class="btn" href={t.id === 'ja' ? msStoreJa : msStoreEn}>{t.storeWin}</a><span class="hk-sub">{t.storeNote}</span></p>
           {ZU[t.id]?.devices && <figure class="hk-zu-fig"><Image src={ZU[t.id].devices} alt={ZU_ALT[t.id].devices} widths={[640, 960, 1440]} sizes="(max-width: 880px) 100vw, 840px" class="hk-zu" loading="eager" /><figcaption><a class="hk-zu-more" href={ZU[t.id].devices.src} target="_blank" rel="noopener">{t.zuOpen}</a></figcaption></figure>}
           {ZU[t.id]?.devices && <p class="hk-sub">{t.devNote}</p>}
         </header>
