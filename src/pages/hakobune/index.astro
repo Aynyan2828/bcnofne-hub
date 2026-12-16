@@ -105,6 +105,7 @@ const T = {
     storeWin: 'Microsoft Store で入手（Windows）',
     storeNote: 'Mac 版は審査中です。',
     linux: 'Linux 版（無料）の入れ方',
+    winGuide: 'Windows 版の使い方',
     lead: 'iPhone・iPad と Mac・Windows・Linux のパソコンのあいだで、写真・ファイル・コピーした文を、押して送り合うアプリです。',
     toEn: 'English',
     baHead: '自分あてに送るのは、もう終わり。',
@@ -161,6 +162,7 @@ const T = {
     storeWin: 'Get it from Microsoft Store (Windows)',
     storeNote: 'The Mac app is in review.',
     linux: 'Get the Linux app (free)',
+    winGuide: 'How to use the Windows app',
     lead: 'Send photos, files and copied text between your iPhone or iPad and your Mac, Windows or Linux computer with a tap.',
     toEn: '日本語',
     baHead: 'Stop sending things to yourself.',
@@ -230,7 +232,7 @@ const shotOf = (l, k) => ({ copy: shotCopy, sent: shotSent, ipad: shotIpad, win:
             <a class="hk-lang-link" href={t.id === 'ja' ? '#en' : '#ja'} lang={t.id === 'ja' ? 'en' : 'ja'}>{t.toEn}</a>
           </div>
           <p class="hk-lead">{t.lead}</p>
-          <p class="hk-store"><a class="btn" href={t.id === 'ja' ? storeJa : storeEn}>{t.store}</a><a class="btn" href={t.id === 'ja' ? msStoreJa : msStoreEn}>{t.storeWin}</a><span class="hk-sub">{t.storeNote} <a href={`${base}/hakobune/linux/${t.id === 'ja' ? '' : '#en'}`}>{t.linux}</a></span></p>
+          <p class="hk-store"><a class="btn" href={t.id === 'ja' ? storeJa : storeEn}>{t.store}</a><a class="btn" href={t.id === 'ja' ? msStoreJa : msStoreEn}>{t.storeWin}</a><span class="hk-sub">{t.storeNote} <a href={`${base}/hakobune/windows/${t.id === 'ja' ? '' : '#en'}`}>{t.winGuide}</a> ・ <a href={`${base}/hakobune/linux/${t.id === 'ja' ? '' : '#en'}`}>{t.linux}</a></span></p>
           {ZU[t.id]?.devices && <figure class="hk-zu-fig"><Image src={ZU[t.id].devices} alt={ZU_ALT[t.id].devices} widths={[640, 960, 1440]} sizes="(max-width: 880px) 100vw, 840px" class="hk-zu" loading="eager" /><figcaption><a class="hk-zu-more" href={ZU[t.id].devices.src} target="_blank" rel="noopener">{t.zuOpen}</a></figcaption></figure>}
           {ZU[t.id]?.devices && <p class="hk-sub">{t.devNote}</p>}
         </header>

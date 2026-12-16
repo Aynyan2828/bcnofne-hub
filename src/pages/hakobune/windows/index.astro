@@ -31,7 +31,7 @@ const T = {
   ja: {
     id: 'ja', other: '#en', otherLabel: 'English',
     title: 'Windows 版の使い方',
-    lead: 'iPhone・iPad から写真・ファイル・コピーした文を、Windows のパソコンへ送れます（無料）。Windows から iPhone へも送れます。',
+    lead: 'iPhone・iPad から写真・ファイル・コピーした文を、Windows のパソコンへ送れます。Windows から iPhone へも送れます。Windows 版は無料です。',
     privacy: '中身は iPhone とパソコンのあいだで暗号化して運び、BCNOFNe のサーバーは通りません。',
     back: 'Hakobune のページ',
     flow: ['入れる', 'iPhone とつなぐ', '送る・受け取る'],
@@ -92,7 +92,7 @@ const T = {
     pcSteps: [
       ['番号を出す', '受け取るパソコンで「そのほか」→「PC：番号を出す…」。8 文字の番号が出ます（10 分）。'],
       ['番号を打つ', '送るパソコンで「そのほか」→「PC：番号を打つ…」。相手を選んで番号を打ち、「つなぐ」を押します。'],
-      ['見比べる', '両方に出る照合コードが同じなら、両方で同じと答えます。違っていたら「違う」（つながりません）。'],
+      ['見比べる', '両方に出る照合コードが同じなら、両方で一致のボタン（「合っとる」または「同じ」）を押します。違っていたら「違う」（つながりません）。'],
       ['送る', 'あとは送る側の「PC へ送る」から、コピーした物かファイルを送れます。'],
     ],
     pcMore: [
@@ -128,7 +128,7 @@ const T = {
   en: {
     id: 'en', other: '#ja', otherLabel: '日本語',
     title: 'Hakobune for Windows',
-    lead: 'Send photos, files and copied text from your iPhone or iPad to your Windows PC (free). It can send to your iPhone too.',
+    lead: 'Send photos, files and copied text from your iPhone or iPad to your Windows PC. It can send to your iPhone too. The Windows app is free.',
     privacy: 'What you send is encrypted between your iPhone and your computer and never passes through BCNOFNe servers.',
     back: 'About Hakobune',
     flow: ['Install', 'Connect your iPhone', 'Send and receive'],
@@ -225,8 +225,8 @@ const T = {
 };
 // 写真の上の番号の丸（[番号, 左 %, 上 %]）。写真の切り方を変えたら合わせ直す
 const MARK = {
-  ja: { pair: [[2, 86, 30], [3, 14, 79]], main: [[1, 62, 16.5], [2, 55, 65.5]], pc: [[1, 85, 19.5]] },
-  en: { pair: [[2, 86, 30], [3, 14, 79]], main: [[1, 62, 16.5], [2, 55, 65.5]], pc: [[1, 85, 19.5]] },
+  ja: { pair: [[2, 86, 30], [3, 14, 79]], main: [[1, 62, 16.5], [2, 55, 65.5]], pc: [[1, 88, 54]] },
+  en: { pair: [[2, 86, 30], [3, 14, 79]], main: [[1, 62, 16.5], [2, 55, 65.5]], pc: [[1, 88, 54]] },
 };
 const IMG = {
   ja: { main: jaMain, pair: jaPair, pc: jaPc, more: jaMore, tray: jaTray, send: jaSend },

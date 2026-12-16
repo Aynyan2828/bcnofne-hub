@@ -59,6 +59,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <figure class="ts-shot"><div class="ts-frame"><Image src={jaRoute} alt="Windows の Hakobune の「外から送る道」の窓。QR コードの場所と「リンクをコピー」のボタンがある" width={360} widths={[360, 720]} sizes="(min-width: 640px) 320px, 80vw" /><span class="ts-qr" style="top:15.2%" aria-hidden="true">ここに QR が出ます（このページでは伏せています）</span></div><figcaption>出てくる QR の窓（iPhone で読む）</figcaption></figure>
       <p>Microsoft Store から入れた Hakobune は、受け取りに要る Windows のファイアウォールの許可（Hakobune だけ）を、入れる時に自動で作ります。つながらない時は、お使いのセキュリティソフトの設定も見てください。</p>
       <p>QR が読めない時は、iPhone の「手で入れる」に、Windows の Tailscale アプリに表示されているこのパソコンの名前（〜.ts.net）を入れてください。</p>
+      <p><a href={`${base}/hakobune/windows/`}>Windows 版の使い方（入れ方・つなぎ方）</a></p>
         </section>
         <section class="os-tabs__panel os-tabs__panel--linux" id="linux" aria-label="Linux">
       <ol>
@@ -132,6 +133,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <figure class="ts-shot"><div class="ts-frame"><Image src={enRoute} alt="The Remote Route window in Hakobune for Windows, with the place for the QR code and a Copy Link button" width={360} widths={[360, 720]} sizes="(min-width: 640px) 320px, 80vw" /><span class="ts-qr" style="top:15.5%" aria-hidden="true">The QR code appears here (hidden on this page)</span></div><figcaption>The QR window that opens (scan it with your iPhone)</figcaption></figure>
         <p>When installed from the Microsoft Store, Hakobune creates the Windows Firewall permission it needs to receive (for Hakobune only) automatically during installation. If it still cannot connect, also check the settings of your security software.</p>
         <p>If you cannot scan the QR code, tap "Enter Manually" on your iPhone and type your PC's name (ending in .ts.net) as shown in the Tailscale app on your PC.</p>
+        <p><a href={`${base}/hakobune/windows/#en`}>How to use the Windows app (install and connect)</a></p>
         </section>
         <section class="os-tabs__panel os-tabs__panel--linux" id="en-linux" aria-label="Linux">
         <ol>
