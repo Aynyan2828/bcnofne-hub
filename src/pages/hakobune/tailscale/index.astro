@@ -5,21 +5,31 @@
 // 書かん物：ホスト名・Tailscale の住所（100. で始まる数字）・ポート・tailnet の名前。
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Footer from '../../../components/Footer.astro';
+import { Image } from 'astro:assets';
+import Reveal from '../../../components/Reveal.astro';
+import icon from '../../../assets/app-hakobune-icon.png';
+import jaRow from '../../../assets/hakobune/windows/ja_tsrow.png';
+import jaRoute from '../../../assets/hakobune/windows/ja_route.png';
+import enRow from '../../../assets/hakobune/windows/en_tsrow.png';
+import enRoute from '../../../assets/hakobune/windows/en_route.png';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// 2026-12-16：Linux・Windows の使い方ページと同じカードの形（lx-*）にして、Windows の節に画面の写真（見本のデータ・QR は伏せ）を足した（旧：紙 1 枚に文だけ 〜2026-12-16）。文言は変えとらん。
 ---
 <BaseLayout title="Hakobune 外から送る（Tailscale）のはじめ方 / Send from anywhere" description="Hakobune の「外から送る」（Pro・Hakobune Fleet）を、ご自身で設定した Tailscale のネットワークで Mac・Windows・Linux に使うはじめ方（日本語・English）。">
-  <main id="main" class="section">
-    <div class="container paper" style="max-width: 720px;">
-      <div class="section-head section-head--left" style="text-align:left">
-        <span class="eyebrow">Hakobune</span>
-        <h2>外から送る（Pro・Hakobune Fleet）</h2>
-      </div>
-      <p><a href="#en">English below</a> ・ <a href={`${base}/hakobune/`}>Hakobune のページ</a></p>
-
+  <main id="main" class="section lx">
+    <div class="container lx-lang" lang="ja" id="ja">
+      <header class="lx-card lx-hero">
+        <div class="lx-hero-top">
+          <Image src={icon} alt="" width={56} height={56} class="lx-icon" />
+          <div class="lx-hero-name"><span class="eyebrow">Hakobune</span><h1>外から送る（Pro・Hakobune Fleet）</h1></div>
+          <a class="lx-pill" href="#en" lang="en">English</a>
+        </div>
       <p>「外から送る」（Pro・Hakobune Fleet）は、別途ご自身で設定した Tailscale のネットワーク経由で、外出先から Mac・Windows・Linux のパソコンに送れます。Tailscale がオンの時に使えます。<br />ご利用には Tailscale のアカウントとアプリが別途必要です。</p>
       <p>家の Wi-Fi では今までどおり同じ Wi-Fi で送ります。同じ Wi-Fi が無い所でだけ、Tailscale のネットワークを使います。送る中身は iPhone・iPad とパソコンのあいだで暗号化して運び、BCNOFNe のサーバーは通りません。</p>
-
-      <h3>はじめ方</h3>
+        <p class="lx-small"><a href={`${base}/hakobune/`}>Hakobune のページ</a></p>
+      </header>
+      <section class="lx-card" data-reveal="up" aria-labelledby="ja-start">
+      <h2 id="ja-start">はじめ方</h2>
       <p>お使いのパソコンを選んでください。</p>
       <div class="os-tabs">
         <nav class="os-tabs__bar" aria-label="はじめ方">
@@ -45,6 +55,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <li>iPhone の Hakobune の「外から送る」カードで「道の QR を読む」を押して、パソコンの QR を読みます。</li>
         <li>iPhone の Wi-Fi を切って「試しに 1 行送る」を押します。「外から（Tailscale の道で）届いたよ」と出たら準備完了です。</li>
       </ol>
+      <figure class="ts-wide"><Image src={jaRow} alt="Windows の Hakobune の「そのほか・つないだ相手」の窓の「使い方と外から」の段。「外からの道（QR）…」のボタンがある" width={520} widths={[520, 1040]} sizes="(min-width: 640px) 460px, 90vw" /><figcaption>「そのほか」の窓の「外からの道（QR）…」</figcaption></figure>
+      <figure class="ts-shot"><div class="ts-frame"><Image src={jaRoute} alt="Windows の Hakobune の「外から送る道」の窓。QR コードの場所と「リンクをコピー」のボタンがある" width={360} widths={[360, 720]} sizes="(min-width: 640px) 320px, 80vw" /><span class="ts-qr" style="top:15.2%" aria-hidden="true">ここに QR が出ます（このページでは伏せています）</span></div><figcaption>出てくる QR の窓（iPhone で読む）</figcaption></figure>
       <p>Microsoft Store から入れた Hakobune は、受け取りに要る Windows のファイアウォールの許可（Hakobune だけ）を、入れる時に自動で作ります。つながらない時は、お使いのセキュリティソフトの設定も見てください。</p>
       <p>QR が読めない時は、iPhone の「手で入れる」に、Windows の Tailscale アプリに表示されているこのパソコンの名前（〜.ts.net）を入れてください。</p>
         </section>
@@ -60,11 +72,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <p>QR が読めない時は、iPhone の「手で入れる」に、Linux の Tailscale に表示されているこのパソコンの名前（〜.ts.net）を入れてください。</p>
         </section>
       </div>
-
-      <h3>パソコンどうしで外から送る</h3>
+      </section>
+      <section class="lx-card" data-reveal="up">
+      <h2>パソコンどうしで外から送る</h2>
       <p>Hakobune の入ったパソコンどうし（Mac・Windows・Linux）は、同じネットワークの中なら無料で、台数の上限なく送り合えます。パソコンからパソコンへ外から（Tailscale 経由で）送れるのは、受け取る側のパソコンに Hakobune Fleet の iPhone・iPad がつながっている時です（Mac は、同じ Apple アカウントで Hakobune Fleet を購入している時（購入を復元した Mac）も使えます）。iPhone・iPad から Fleet の確かめが届いてから 14 日のあいだ有効で、iPhone・iPad がつながるたびに更新されます。なお、iPhone・iPad からパソコンへ外から送るのは、Pro・Hakobune Fleet で使えます（この 14 日の決まりはありません）。</p>
-
-      <h3>つながらない時</h3>
+      </section>
+      <section class="lx-card" data-reveal="up">
+      <h2>つながらない時</h2>
       <ul>
         <li>iPhone とパソコンの両方で Tailscale がオンになっているか</li>
         <li>パソコンがスリープしていないか（スリープ中は届きません。iPhone の送り待ちに残り、次に Hakobune を開いた時に送ります）</li>
@@ -72,19 +86,23 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <li>Mac では、Hakobune の窓に「Tailscale が見つからんよ」と出ていないか。Windows・Linux では、Hakobune の窓の「外からの道（QR）…」が灰色になっていないか（灰色の時や、帆船のマークのメニューに出ない時は、そのパソコンで Tailscale を入れてつなぐと使えるようになります）</li>
       </ul>
       <p>大きいファイルの速さは、お使いの回線（特にモバイル回線の上り）によって変わります。</p>
-
       <h3>注意</h3>
       <p>Tailscale は Tailscale Inc. の商標です。Hakobune は Tailscale Inc. とは提携しておらず、公認も受けていません。Tailscale の使い方・料金・規約は Tailscale の公式の案内をご覧ください。</p>
-
-      <hr style="margin: 3rem 0; opacity: .3;" />
-
-      <div lang="en" id="en">
-        <h2>Send from anywhere (Pro / Hakobune Fleet)</h2>
-        <p><a href={`${base}/hakobune/#en`}>About Hakobune</a></p>
+      </section>
+    </div>
+    <div class="container lx-lang" lang="en" id="en">
+      <header class="lx-card lx-hero">
+        <div class="lx-hero-top">
+          <Image src={icon} alt="" width={56} height={56} class="lx-icon" />
+          <div class="lx-hero-name"><span class="eyebrow">Hakobune</span><h2 class="lx-h1">Send from anywhere (Pro / Hakobune Fleet)</h2></div>
+          <a class="lx-pill" href="#ja" lang="ja">日本語</a>
+        </div>
         <p>Send from anywhere (Pro / Hakobune Fleet) works over your own Tailscale network, which you set up separately, so you can send to your Mac, Windows PC or Linux computer while you're away. It works when Tailscale is on.<br />Requires a separate Tailscale account and app.</p>
         <p>At home, Hakobune still sends over your shared Wi-Fi. It uses your Tailscale network only when there is no shared Wi-Fi. What you send is encrypted between your iPhone or iPad and your computer and never passes through BCNOFNe servers.</p>
-
-        <h3>Getting started</h3>
+        <p class="lx-small"><a href={`${base}/hakobune/#en`}>About Hakobune</a></p>
+      </header>
+      <section class="lx-card" data-reveal="up" aria-labelledby="en-start">
+      <h2 id="en-start">Getting started</h2>
       <p>Choose your computer.</p>
       <div class="os-tabs">
         <nav class="os-tabs__bar" aria-label="Getting started">
@@ -110,6 +128,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>On your iPhone, in the Send from Anywhere card in Hakobune, tap "Scan Route QR Code" and scan the code on your PC.</li>
           <li>Turn off Wi-Fi on your iPhone and tap "Send a Test Line". When it says it was delivered remotely via Tailscale, you are ready.</li>
         </ol>
+        <figure class="ts-wide"><Image src={enRow} alt="The Help and Remote row of the More and Connections window in Hakobune for Windows, with the Remote Route (QR)… button" width={520} widths={[520, 1040]} sizes="(min-width: 640px) 460px, 90vw" /><figcaption>"Remote Route (QR)…" in the More window</figcaption></figure>
+        <figure class="ts-shot"><div class="ts-frame"><Image src={enRoute} alt="The Remote Route window in Hakobune for Windows, with the place for the QR code and a Copy Link button" width={360} widths={[360, 720]} sizes="(min-width: 640px) 320px, 80vw" /><span class="ts-qr" style="top:15.5%" aria-hidden="true">The QR code appears here (hidden on this page)</span></div><figcaption>The QR window that opens (scan it with your iPhone)</figcaption></figure>
         <p>When installed from the Microsoft Store, Hakobune creates the Windows Firewall permission it needs to receive (for Hakobune only) automatically during installation. If it still cannot connect, also check the settings of your security software.</p>
         <p>If you cannot scan the QR code, tap "Enter Manually" on your iPhone and type your PC's name (ending in .ts.net) as shown in the Tailscale app on your PC.</p>
         </section>
@@ -125,11 +145,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <p>If you cannot scan the QR code, tap "Enter Manually" on your iPhone and type your computer's name (ending in .ts.net) as shown by Tailscale on your Linux computer.</p>
         </section>
       </div>
-
-      <h3>Sending between computers from outside</h3>
+      </section>
+      <section class="lx-card" data-reveal="up">
+      <h2>Sending between computers from outside</h2>
         <p>Computers with Hakobune (Mac, Windows and Linux) can send to each other on the same network for free, with no limit on the number of computers. Sending from one computer to another from outside (over Tailscale) works when an iPhone or iPad with Hakobune Fleet is connected to the receiving computer (a Mac can also do this when Hakobune Fleet was purchased with the same Apple Account and restored on that Mac). It stays valid for 14 days after the iPhone or iPad sends its Fleet confirmation, and is renewed each time the iPhone or iPad connects. Sending from an iPhone or iPad to a computer from outside works with Pro or Hakobune Fleet (the 14-day rule does not apply).</p>
-
-      <h3>If it does not connect</h3>
+      </section>
+      <section class="lx-card" data-reveal="up">
+      <h2>If it does not connect</h2>
         <ul>
           <li>Check that Tailscale is on, on both your iPhone and your computer.</li>
           <li>Check that your computer is awake. Items wait in your iPhone's Outbox and are sent the next time you open Hakobune.</li>
@@ -137,12 +159,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>On Mac, check that the Hakobune window does not say "Tailscale not found." On Windows and Linux, check that "Remote Route (QR)…" in the Hakobune window is not grayed out (if it is grayed out, or missing from the sailboat icon's menu, install and connect Tailscale on that computer).</li>
         </ul>
         <p>Speed for large files depends on your connection, especially mobile upload speed.</p>
-
         <h3>Note</h3>
         <p>Tailscale is a trademark of Tailscale Inc. Hakobune is an independent app and is not affiliated with, endorsed by, or sponsored by Tailscale Inc. See Tailscale's official documentation for how to use it, its pricing and its terms.</p>
-      </div>
+      </section>
     </div>
   </main>
+  <Reveal />
   <Footer />
 </BaseLayout>
 
@@ -172,5 +194,100 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   @media (prefers-color-scheme: dark) {
     .os-tabs__tab { border-color: rgba(255,255,255,.35); }
   }
+
+  /* ここから下：Linux・Windows の使い方ページと同じカード（lx-*）の見た目（2026-12-16） */
+  /* 配色は Hakobune のページと同じ：ネイビー×シアン×白。見出しは Yusei Magic、コマンドは等幅 */
+  .lx { --lx-navy: #13294d; --lx-cyan: #0f7f95; --lx-cyan-soft: #d9f3f7; --lx-line: #d5deee; }
+  .lx-lang { max-width: 880px; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1rem, 3vw, 1.5rem); }
+  .lx-lang + .lx-lang { margin-top: clamp(3rem, 8vw, 5rem); }
+  .lx-card { background: rgba(255, 255, 255, 0.78); -webkit-backdrop-filter: blur(10px) saturate(1.1); backdrop-filter: blur(10px) saturate(1.1); border: 1px solid var(--lx-line); border-radius: 20px; padding: clamp(1.1rem, 3.5vw, 1.75rem); box-shadow: 0 10px 28px -18px rgba(19, 41, 77, 0.35), 0 2px 6px -3px rgba(19, 41, 77, 0.12); }
+  .lx h1, .lx .lx-h1, .lx h2 { font-family: var(--font-display); color: var(--lx-navy); font-weight: 400; }
+  .lx h1, .lx .lx-h1 { font-size: clamp(1.6rem, 5.5vw, 2.3rem); margin: 0.25rem 0 0.5rem; }
+  .lx h2 { font-size: clamp(1.3rem, 4vw, 1.6rem); margin: 0 0 0.75rem; }
+  .lx h3 { font-family: var(--font-display); font-weight: 400; color: var(--lx-navy); font-size: 1.1rem; margin: 1.25rem 0 0.25rem; }
+  .lx p { margin: 0.5rem 0 0; line-height: 1.8; }
+  .lx-lang[lang="ja"] :is(p, li, summary, figcaption) { word-break: auto-phrase; }
+  .lx-lang[lang="en"] :is(p, li, summary, .eyebrow) { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .lx-small { font-size: 0.9rem; opacity: 0.9; }
+
+  .lx-hero-top { display: flex; align-items: center; gap: 14px; }
+  .lx-hero-name { flex: 1; min-width: 0; }
+  .lx-icon { border-radius: 14px; flex: none; }
+  .lx-pill { align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid var(--lx-line); border-radius: 999px; font-size: 0.9rem; background: #fff; }
+  .lx-flow { list-style: none; counter-reset: f; display: flex; flex-wrap: wrap; gap: 8px 10px; padding: 0; margin: 1rem 0 0; }
+  .lx-flow li { counter-increment: f; }
+  .lx-flow a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 8px; border-radius: 999px; background: var(--lx-cyan-soft); color: var(--lx-navy); font-family: var(--font-display); text-decoration: none; }
+  .lx-flow a:hover { background: #c4ecf2; }
+  .lx-flow a::before { content: counter(f); width: 28px; height: 28px; border-radius: 50%; background: var(--lx-navy); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem; }
+
+  .lx-os { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 1rem; }
+  .lx-os-card { border: 1px solid var(--lx-line); border-radius: 14px; background: #fff; padding: 14px; min-width: 0; }
+  .lx-os-card h3 { margin: 0; }
+  .lx-os-card .lx-small { margin-top: 2px; }
+  .lx-os-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .lx-cmd { margin: 10px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--lx-navy); color: #eaf6fb; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.85rem; line-height: 1.7; white-space: pre; overflow-x: auto; }
+  .lx-cmdrow { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; }
+  .lx-cmdrow .lx-cmd { flex: 1; min-width: 0; margin: 0; }
+  .lx-copy { flex: none; min-height: 44px; min-width: 88px; padding: 0 14px; border-radius: 10px; border: 0; background: var(--lx-cyan); color: #fff; font-size: 0.95rem; cursor: pointer; }
+  .lx-copy:hover { background: #0b6a7d; }
+  .lx-copy:focus-visible { outline: 3px solid var(--lx-navy); outline-offset: 2px; }
+  @media (max-width: 520px) {
+    .lx-os-head { flex-direction: column; align-items: stretch; }
+    .lx-os-head .lx-copy { width: 100%; }
+    .lx-cmdrow { flex-direction: column; align-items: stretch; }
+  }
+  .lx-arch :global(code) { font-weight: 700; color: var(--lx-navy); }
+  .lx-after { font-family: var(--font-display); color: var(--lx-navy); }
+  .lx-lang[lang="en"] .lx-after { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-weight: 600; }
+
+  .lx-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; margin-top: 0.75rem; }
+  .lx-shot, .lx-tray, .lx-wide { margin: 0; }
+  .lx-shot { order: 2; }
+  .lx-shot-frame { position: relative; width: 100%; max-width: 400px; margin: 0 auto; border-radius: 10px; border: 1px solid var(--lx-line); overflow: hidden; box-shadow: 0 8px 22px -14px rgba(19, 41, 77, 0.5); }
+  .lx-shot-frame img { display: block; width: 100%; height: auto; }
+  .lx-mark { position: absolute; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; background: var(--lx-navy); color: #fff; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(19, 41, 77, 0.45); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1rem; }
+  .lx-qr-sample { position: absolute; left: 15%; top: 31.2%; width: 70%; height: 42%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 12%; font-size: 0.85rem; line-height: 1.6; color: #5a6b85; }
+  .lx-tray img { display: block; width: 100%; max-width: 400px; height: auto; border-radius: 8px; }
+  .lx-wide img { display: block; width: 100%; max-width: 600px; height: auto; border-radius: 10px; border: 1px solid var(--lx-line); margin: 0.75rem 0; }
+  @media (min-width: 760px) {
+    .lx-split { grid-template-columns: 340px minmax(0, 1fr); gap: 28px; }
+    .lx-shot { order: 0; }
+  }
+
+  .lx-steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .lx-steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; align-items: start; }
+  .lx-steps li::before { content: counter(s); grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; background: var(--lx-navy); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1.1rem; }
+  .lx-steps strong, .lx-points strong { font-family: var(--font-display); font-weight: 400; color: var(--lx-navy); font-size: 1.1rem; }
+  .lx-steps span, .lx-points span { line-height: 1.75; }
+  .lx-points { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .lx-points li { border-left: 3px solid var(--lx-cyan); padding: 2px 0 2px 12px; display: grid; }
+  .lx-lang[lang="en"] :is(.lx-steps, .lx-points) span { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .lx-warn { background: #fff6e8; border: 1px solid #f0c98a; border-radius: 10px; padding: 10px 12px; font-size: 0.95rem; }
+  .lx-check { margin: 0.25rem 0 0; padding-left: 1.25rem; line-height: 1.8; }
+
+  .lx-more { display: grid; gap: 10px; margin-top: 1rem; }
+  .lx-more details { border: 1px solid var(--lx-line); border-radius: 12px; background: #fff; }
+  .lx-more summary { cursor: pointer; list-style: none; min-height: 48px; padding: 12px 44px 12px 16px; position: relative; line-height: 1.6; color: var(--lx-navy); }
+  .lx-more summary::-webkit-details-marker { display: none; }
+  .lx-more summary::after { content: '+'; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 1.3rem; color: var(--lx-cyan); }
+  .lx-more details[open] summary::after { content: '−'; }
+  .lx-more summary:focus-visible { outline: 3px solid var(--lx-cyan); outline-offset: 2px; border-radius: 12px; }
+  .lx-more-body { padding: 0 16px 14px; }
+  .lx-more-body p:first-child { margin-top: 0; }
+  .lx-more-body > :global(p) { margin-top: 0.6rem; }
+  .lx-more-body :global(ol) { margin: 0.5rem 0 0; padding-left: 1.25rem; line-height: 1.8; }
+  .lx-more-body :global(li + li) { margin-top: 0.35rem; }
+  .lx :global(code) { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.9em; overflow-wrap: anywhere; }
+
+
+  /* 外から送るページだけ：手順の中の画面の写真 */
+  .lx .os-tabs__panel ol { padding-left: 1.25rem; line-height: 1.8; }
+  .lx .os-tabs__panel li + li { margin-top: 0.35rem; }
+  .ts-wide, .ts-shot { margin: 1rem 0 0; }
+  .ts-wide img { display: block; width: 100%; max-width: 460px; height: auto; border-radius: 10px; border: 1px solid var(--lx-line); }
+  .ts-frame { position: relative; width: 100%; max-width: 320px; border-radius: 10px; border: 1px solid var(--lx-line); overflow: hidden; box-shadow: 0 8px 22px -14px rgba(19, 41, 77, 0.5); }
+  .ts-frame img { display: block; width: 100%; height: auto; }
+  .ts-qr { position: absolute; left: 19.2%; width: 61.4%; height: 31.6%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 8%; font-size: 0.8rem; line-height: 1.6; color: #5a6b85; }
+  .lx figcaption { font-size: 0.85rem; opacity: 0.85; margin-top: 0.35rem; }
 </style>
 

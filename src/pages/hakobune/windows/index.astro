@@ -1,0 +1,483 @@
+---
+// Hakobune Windows 版の使い方ページ（日本語・English）。2026-12-16 作成（マスター「Linux のページと同じ形で画像付きに」）。
+// 形と色は Linux 版の使い方ページ（/hakobune/linux/）と同じ（lx-* の見た目をそのまま写した）。
+// 画面の写真は Windows 版の本物の画面の HTML を見本のデータで書き出した物（okuru-windows/windows/examples/guide_shots.rs）。QR は伏せ、名前・番号・照合の文字は見本。
+// 入れ方は Microsoft Store（Store ID 9NB19Z512QKQ・2026-12-15 公開・無料）。
+// Tailscale の表記は法務部の決まりどおり：名前は文字だけ・ロゴなし・非提携の一文・安全や速さを保証せん。
+// 書かん物：Tailscale の住所（100. で始まる数字）・ポート・tailnet の名前。
+import { Image } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Footer from '../../../components/Footer.astro';
+import Reveal from '../../../components/Reveal.astro';
+import icon from '../../../assets/app-hakobune-icon.png';
+import jaMain from '../../../assets/hakobune/windows/ja_main.png';
+import jaPair from '../../../assets/hakobune/windows/ja_pair.png';
+import jaPc from '../../../assets/hakobune/windows/ja_pc.png';
+import jaMore from '../../../assets/hakobune/windows/ja_more.png';
+import jaTray from '../../../assets/hakobune/windows/ja_tray.png';
+import jaSend from '../../../assets/hakobune/windows/ja_send.png';
+import enMain from '../../../assets/hakobune/windows/en_main.png';
+import enPair from '../../../assets/hakobune/windows/en_pair.png';
+import enPc from '../../../assets/hakobune/windows/en_pc.png';
+import enMore from '../../../assets/hakobune/windows/en_more.png';
+import enTray from '../../../assets/hakobune/windows/en_tray.png';
+import enSend from '../../../assets/hakobune/windows/en_send.png';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const STORE = { ja: 'https://apps.microsoft.com/detail/9NB19Z512QKQ?hl=ja-jp&gl=JP', en: 'https://apps.microsoft.com/detail/9NB19Z512QKQ?hl=en-us&gl=US' };
+const DEEP = 'ms-windows-store://pdp/?productid=9NB19Z512QKQ';
+const WINGET = 'winget install --id 9NB19Z512QKQ --source msstore';
+
+const T = {
+  ja: {
+    id: 'ja', other: '#en', otherLabel: 'English',
+    title: 'Windows 版の使い方',
+    lead: 'iPhone・iPad から写真・ファイル・コピーした文を、Windows のパソコンへ送れます（無料）。Windows から iPhone へも送れます。',
+    privacy: '中身は iPhone とパソコンのあいだで暗号化して運び、BCNOFNe のサーバーは通りません。',
+    back: 'Hakobune のページ',
+    flow: ['入れる', 'iPhone とつなぐ', '送る・受け取る'],
+    installHead: '1. 入れる',
+    installLead: 'Microsoft Store から入れます（無料・Windows 10・11 の 64 ビット）。',
+    store: 'Microsoft Store で入手',
+    afterInstall: '入れたら、スタートから Hakobune を開きます。次からは Windows にサインインした時に自分で立ち上がります。',
+    copy: 'コピー', copied: 'コピーした',
+    installMore: [
+      { s: '「Microsoft Store で見る」が押せない・Store が開かない時', b: [
+        'キーボードの ⊞（Windows キー）＋ R を押して、次の 1 行を貼って Enter を押すと、Store の Hakobune のページが開きます。',
+        { cmd: DEEP },
+        '「アプリは開始されませんでした」と出る時は、Store のアプリそのものが動いていません。Store を使わずに入れるには、スタートを右クリック →「ターミナル」を開いて、次の 1 行を貼って Enter を押します。',
+        { cmd: WINGET },
+        '「正常にインストールされました」と出たら、スタートで「Hakobune」を探して開きます。',
+      ] },
+      { s: '新しい版・消し方', b: [
+        '新しい版は Microsoft Store が自動で入れ替えます。つないだ iPhone や設定はそのまま残ります。',
+        '消す時は、設定 → アプリ → インストールされているアプリ → Hakobune の「…」→「アンインストール」です。',
+      ] },
+    ],
+    trayHead: '入れたら：Hakobune の場所（帆の船のマーク）',
+    trayAlt: 'Windows のタスクバーの右下。時計の並びに帆の船のマークがあり、見えない時は ^ を押すと中にある',
+    trayLead: 'Hakobune は画面の右下、時計の並びで動いています。帆の船のマークを押すと窓が開き、右クリックするとメニューが出ます。',
+    trayItems: [
+      ['見えない時', '時計の左の「^」を押すと、隠れたマークの中にあります。'],
+      ['いつも見えるようにする', '設定 → 個人用設定 → タスクバー →「その他のシステム トレイ アイコン」で Hakobune をオンにします。^ の中の帆の船をタスクバーへドラッグしてもかまいません。'],
+    ],
+    pairHead: '2. iPhone とつなぐ（最初の 1 回だけ）',
+    pairAlt: 'Hakobune の「iPhone・iPad とつなぐ」画面。QR コードの場所と、照合の 4 文字が出ている',
+    pairSteps: [
+      ['QR を出す', '右下の窓の「iPhone・iPad とつなぐ」を押すと、この画面が出ます（最初に開いた時の案内からも出せます）。'],
+      ['iPhone で読む', 'iPhone の Hakobune の「パソコンを足す」で QR を読みます（同じ Wi-Fi で）。'],
+      ['4 文字を見比べる', 'iPhone に出る 4 文字が、パソコンの画面と同じなら完了です。違う時はつながずに閉じます。'],
+    ],
+    qrSample: 'ここに QR が出ます（このページでは伏せています）',
+    pairWarn: 'QR にはつなぐための鍵が入っています。人に見せたり、写真を送ったりしないでください。',
+    sendHead: '3. 送る・受け取る',
+    mainAlt: 'Hakobune の右下の窓。上に「受け取れるよ」、その下に「さっき届いた荷物」の一覧と、iPhone・iPad や PC へ送るボタンが並ぶ',
+    sendLead: 'iPhone からは、写真やファイルの「共有」→ Hakobune。文はコピーして Hakobune から送れます。',
+    sendItems: [
+      ['届いた物', 'ファイルは「ダウンロード」フォルダに、文はクリップボードに入ります。そのまま Ctrl + V で貼れます。この窓から開いたり、もう一度コピーしたりもできます。'],
+      ['Windows から送る', '相手の「コピーした物」か「ファイル…」を押します。窓にファイルを落としても送れます。'],
+    ],
+    sendMore: [
+      { s: 'もっと：右クリックから送る・キーで送る・炎の印', b: [
+        'エクスプローラーでファイルを右クリック →「Hakobune で送る」。送り先を選ぶ窓が出ます（下の画面）。',
+        { img: 'send' },
+        '⊞（Windows キー）＋ Shift ＋ H でも、コピーした物を送る窓が出ます。',
+        '炎の印の文は使い捨てです。コピーしたら一覧から消えます。届いた文は Windows のクリップボード履歴に残しません。',
+        'iPhone・iPad へ送った物は、その端末で Hakobune を開くと届きます。',
+      ] },
+    ],
+    sendAlt: '「1 個を Hakobune で送る」の窓。送り先に iPhone・iPad と PC が並ぶ',
+    pcHead: 'パソコン同士で送る',
+    pcLead: 'Hakobune の入ったパソコン同士（Windows・Linux・Mac。Mac は Mac 版の公開後）でも送れます。同じ Wi-Fi でつなぎます。',
+    pcAlt: 'Hakobune の「PC とつなぐ」画面。8 文字の番号が大きく出ている',
+    pcSteps: [
+      ['番号を出す', '受け取るパソコンで「そのほか」→「PC：番号を出す…」。8 文字の番号が出ます（10 分）。'],
+      ['番号を打つ', '送るパソコンで「そのほか」→「PC：番号を打つ…」。相手を選んで番号を打ち、「つなぐ」を押します。'],
+      ['見比べる', '両方に出る照合コードが同じなら、両方で同じと答えます。違っていたら「違う」（つながりません）。'],
+      ['送る', 'あとは送る側の「PC へ送る」から、コピーした物かファイルを送れます。'],
+    ],
+    pcMore: [
+      { s: 'もっと：逆向き・まとまったカード', b: [
+        '両方の Hakobune が 1.0.0 以降なら、つないだ相手からもこのパソコンへ送れます。古い版の相手とは片方ずつなので、逆向きは相手側でも同じ手順をします。',
+        '同じパソコンが受け取りと送り先の両方に入っている時は、「そのほか」で 1 枚のカード（送り先・受け取り）にまとまります。「外す…」で両方外れます。',
+      ] },
+    ],
+    detailHead: 'くわしく',
+    detail: [
+      { id: 'folder', s: '受け取りフォルダを変える・乗組員を選ぶ・名前を変える', img: 'more', alt: 'Hakobune の「そのほか・つないだ相手」画面。乗組員の顔の一覧、つないだ相手、受け取りフォルダの設定が並ぶ', b: [
+        '右下の窓の「そのほか」で、この画面が開きます。',
+        '「フォルダを変える…」で、ダウンロード以外のフォルダも選べます。',
+        '「この PC の乗組員」で、つないだ iPhone・iPad・パソコンの一覧に出る顔を選べます。「この PC の名前…」で、相手の画面に出る名前を変えられます。',
+        '最初に開いた時に出る案内は、「使い方…」でまた見られます。サインインした時に立ち上げるのを止めるのは、設定 → アプリ → スタートアップ です。',
+      ] },
+      { id: 'remote', s: '外から送る（Pro・Hakobune Fleet）', b: [
+        'この機能は iPhone・iPad の Hakobune の Pro か Hakobune Fleet（App Store で購入）で使えます。Windows 版そのものは無料のままです。',
+        '別途ご自身で設定した Tailscale のネットワーク経由で、外出先からこのパソコンに送れます。ご利用には Tailscale のアカウントとアプリが別途必要です。Tailscale がオンの時に使えます。',
+        `やり方は <a href="${base}/hakobune/tailscale/#windows">外から送る（Tailscale）のはじめ方</a> をご覧ください。大きいファイルの速さは、お使いの回線によって変わります。`,
+      ] },
+    ],
+    troubleHead: 'つながらない時',
+    trouble: [
+      'iPhone とパソコンが同じ Wi-Fi にいるか（外から送る時は、両方で Tailscale がオンか）',
+      'パソコンがスリープしていないか（スリープ中は届きません）',
+      '右下の帆の船を押して、窓の上に「受け取れるよ」と出ているか',
+      'Microsoft Store から入れた Hakobune は、受け取りに要る Windows のファイアウォールの許可（Hakobune だけ）を入れる時に自動で作ります。それでもつながらない時は、お使いのセキュリティソフトの設定も見てください。',
+    ],
+    shotNote: '画面の写真は Windows 版の画面を見本のデータで出した物で、届いた物・名前・番号・照合の文字は見本です。お使いのパソコンでは文字の形が少し違って見えます。',
+    note: 'Tailscale は Tailscale Inc. の商標です。Hakobune は Tailscale Inc. とは提携しておらず、公認も受けていません。Tailscale の使い方・料金・規約は Tailscale の公式の案内をご覧ください。Windows と Microsoft Store は Microsoft の商標です。',
+  },
+  en: {
+    id: 'en', other: '#ja', otherLabel: '日本語',
+    title: 'Hakobune for Windows',
+    lead: 'Send photos, files and copied text from your iPhone or iPad to your Windows PC (free). It can send to your iPhone too.',
+    privacy: 'What you send is encrypted between your iPhone and your computer and never passes through BCNOFNe servers.',
+    back: 'About Hakobune',
+    flow: ['Install', 'Connect your iPhone', 'Send and receive'],
+    installHead: '1. Install',
+    installLead: 'Get it from the Microsoft Store (free, Windows 10 and 11, 64-bit).',
+    store: 'Get it from Microsoft Store',
+    afterInstall: 'Then open Hakobune from Start. After that it starts by itself when you sign in to Windows.',
+    copy: 'Copy', copied: 'Copied',
+    installMore: [
+      { s: 'If "View in Microsoft Store" does nothing or the Store won’t open', b: [
+        'Press ⊞ (Windows key) + R, paste this line and press Enter to open Hakobune in the Store.',
+        { cmd: DEEP },
+        'If it says the app didn’t start, the Store app itself isn’t working. To install without the Store, right-click Start, open "Terminal", paste this line and press Enter.',
+        { cmd: WINGET },
+        'When it says it installed successfully, search for "Hakobune" in Start and open it.',
+      ] },
+      { s: 'Updates and uninstalling', b: [
+        'The Microsoft Store installs new versions automatically. Your paired iPhones and settings are kept.',
+        'To uninstall, go to Settings → Apps → Installed apps, click "…" next to Hakobune and choose "Uninstall".',
+      ] },
+    ],
+    trayHead: 'After installing: where Hakobune lives (the sailboat icon)',
+    trayAlt: 'The bottom right of the Windows taskbar, with the sailboat icon next to the clock, and inside the ^ menu when hidden',
+    trayLead: 'Hakobune runs at the bottom right of the screen, next to the clock. Click the sailboat to open its window; right-click it for the menu.',
+    trayItems: [
+      ['If you can’t see it', 'Click "^" to the left of the clock. It is among the hidden icons.'],
+      ['Keep it visible', 'Go to Settings → Personalization → Taskbar → "Other system tray icons" and turn on Hakobune, or drag the sailboat from the ^ menu onto the taskbar.'],
+    ],
+    pairHead: '2. Connect your iPhone (once)',
+    pairAlt: 'The "Connect iPhone/iPad" screen in Hakobune, with the place for the QR code and a 4-character check code',
+    pairSteps: [
+      ['Show the QR code', 'Click "Connect iPhone/iPad" in the corner window to open this screen (also in the first-run guide).'],
+      ['Scan it on your iPhone', 'In Hakobune on your iPhone, tap "Add a Computer" and scan it (on the same Wi-Fi).'],
+      ['Compare 4 characters', 'If the 4 characters on your iPhone match the computer, you are done. If not, close it without connecting.'],
+    ],
+    qrSample: 'The QR code appears here (hidden on this page)',
+    pairWarn: 'The QR code contains the pairing key. Don’t show it to others or send a photo of it.',
+    sendHead: '3. Send and receive',
+    mainAlt: 'The Hakobune corner window: "Ready to receive" at the top, the "Just Arrived" list, and buttons to send to an iPhone, iPad or PC',
+    sendLead: 'From your iPhone, in Photos or Files, tap Share → Hakobune. Text can be copied and sent from Hakobune.',
+    sendItems: [
+      ['What arrives', 'Files go to your Downloads folder and text goes to the clipboard, ready to paste with Ctrl + V. You can also open them or copy them again from this window.'],
+      ['Send from Windows', 'Click "Copied Item" or "File…" next to the device, or drop files onto the window.'],
+    ],
+    sendMore: [
+      { s: 'More: right-click, shortcut key, flame text', b: [
+        'In File Explorer, right-click a file → "Send with Hakobune". A window opens to choose where to send it (below).',
+        { img: 'send' },
+        '⊞ (Windows key) + Shift + H also opens the window to send what you copied.',
+        'Text marked with a flame is use-once: it is removed from the list after you copy it. Received text isn’t kept in Windows clipboard history.',
+        'Items sent to an iPhone or iPad arrive when you open Hakobune on that device.',
+      ] },
+    ],
+    sendAlt: 'The "Send 1 item with Hakobune" window listing an iPhone and a PC as destinations',
+    pcHead: 'Send between computers',
+    pcLead: 'Computers with Hakobune (Windows, Linux and Mac, once the Mac app is released) can send to each other. Connect on the same Wi-Fi.',
+    pcAlt: 'The "Connect a PC" screen in Hakobune, showing a large 8-character code',
+    pcSteps: [
+      ['Show a code', 'On the receiving computer, choose More → "PC: Show Code…". An 8-character code appears (for 10 minutes).'],
+      ['Enter the code', 'On the sending computer, choose More → "PC: Enter Code…", pick the computer, type the code and click "Connect".'],
+      ['Compare', 'If the check codes on both screens match, confirm on both. If they differ, choose "Different" (it won’t connect).'],
+      ['Send', 'Then send a copied item or a file from "Send to PC" on the sending computer.'],
+    ],
+    pcMore: [
+      { s: 'More: both ways, one card', b: [
+        'If both computers have Hakobune 1.0.0 or later, the other computer can send to this one too. With an older version, connections go one way, so repeat the steps from the other side.',
+        'When the same computer is both a receiver and a send-to target, More shows it as one card (send & receive). "Remove…" removes both.',
+      ] },
+    ],
+    detailHead: 'More details',
+    detail: [
+      { id: 'en-folder', s: 'Change the receive folder, pick a crew member, rename this PC', img: 'more', alt: 'The More & Connections screen in Hakobune, with the crew faces, connected devices and receive folder settings', b: [
+        'Click "More" in the corner window to open this screen.',
+        'Use "Change Folder…" to pick a folder other than Downloads.',
+        'Under "This PC’s Crew", pick the face shown for this PC on your connected devices. "Rename This PC…" changes the name they see.',
+        'To see the first-run guide again, click "How to Use…". To stop Hakobune starting at sign-in, go to Settings → Apps → Startup.',
+      ] },
+      { id: 'en-remote', s: 'Send from anywhere (Pro / Hakobune Fleet)', b: [
+        'This feature needs Hakobune Pro or Hakobune Fleet in Hakobune on iPhone or iPad (bought on the App Store). The Windows app itself stays free.',
+        'Send to this computer while you are away, over your own Tailscale network, which you set up separately. Requires a separate Tailscale account and app. It works when Tailscale is on.',
+        `See <a href="${base}/hakobune/tailscale/#en-windows">Send from anywhere (Tailscale)</a> for how to set it up. Speed for large files depends on your connection.`,
+      ] },
+    ],
+    troubleHead: 'If it does not connect',
+    trouble: [
+      'Are your iPhone and PC on the same Wi-Fi? (When sending from anywhere: is Tailscale on for both?)',
+      'Is your PC awake? Nothing arrives while it sleeps.',
+      'Click the sailboat at the bottom right. Does the window say "Ready to receive"?',
+      'When installed from the Microsoft Store, Hakobune creates the Windows Firewall permission it needs to receive (for Hakobune only) automatically. If it still cannot connect, also check your security software’s settings.',
+    ],
+    shotNote: 'Screenshots show the Windows app’s screens with sample data; the items, names, codes and check characters are samples. Fonts look slightly different on your PC.',
+    note: 'Tailscale is a trademark of Tailscale Inc. Hakobune is an independent app and is not affiliated with, endorsed by, or sponsored by Tailscale Inc. See Tailscale’s official documentation for how to use it, its pricing and its terms. Windows and Microsoft Store are trademarks of Microsoft.',
+  },
+};
+// 写真の上の番号の丸（[番号, 左 %, 上 %]）。写真の切り方を変えたら合わせ直す
+const MARK = {
+  ja: { pair: [[2, 86, 30], [3, 14, 79]], main: [[1, 62, 16.5], [2, 55, 65.5]], pc: [[1, 85, 19.5]] },
+  en: { pair: [[2, 86, 30], [3, 14, 79]], main: [[1, 62, 16.5], [2, 55, 65.5]], pc: [[1, 85, 19.5]] },
+};
+const IMG = {
+  ja: { main: jaMain, pair: jaPair, pc: jaPc, more: jaMore, tray: jaTray, send: jaSend },
+  en: { main: enMain, pair: enPair, pc: enPc, more: enMore, tray: enTray, send: enSend },
+};
+type Piece = string | { cmd: string } | { img: 'send' };
+---
+<BaseLayout title="Hakobune Windows 版の使い方 / Hakobune for Windows" description="Hakobune の Windows 版（Windows 10・11）の入れ方と使い方。Microsoft Store から無料で入ります（日本語・English）。">
+  <main id="main" class="section lx">
+    {[T.ja, T.en].map((t) => {
+      const im = IMG[t.id as 'ja' | 'en'];
+      const mk = MARK[t.id as 'ja' | 'en'];
+      const piece = (x: Piece) => (typeof x === 'string'
+        ? <p set:html={x} />
+        : 'cmd' in x
+          ? <div class="lx-cmdrow"><pre class="lx-cmd"><code>{x.cmd}</code></pre><button type="button" class="lx-copy" data-copy={x.cmd} data-done={t.copied} hidden>{t.copy}</button></div>
+          : <figure class="lx-wide lx-send"><Image src={im.send} alt={t.sendAlt} width={520} widths={[520, 1040]} sizes="(min-width: 640px) 460px, 90vw" /></figure>);
+      return (
+      <div class="container lx-lang" lang={t.id} id={t.id}>
+        <header class="lx-card lx-hero">
+          <div class="lx-hero-top">
+            <Image src={icon} alt="" width={56} height={56} class="lx-icon" />
+            <div class="lx-hero-name">
+              <span class="eyebrow">Hakobune</span>
+              {t.id === 'ja' ? <h1>{t.title}</h1> : <h2 class="lx-h1">{t.title}</h2>}
+            </div>
+            <a class="lx-pill" href={t.other} lang={t.id === 'ja' ? 'en' : 'ja'}>{t.otherLabel}</a>
+          </div>
+          <p>{t.lead}</p>
+          <p class="lx-small">{t.privacy}</p>
+          <ol class="lx-flow" aria-label={t.id === 'ja' ? '流れ' : 'Steps'}>
+            {t.flow.map((f, i) => <li><a href={`#${t.id}-${['install', 'pair', 'send'][i]}`}>{f}</a></li>)}
+          </ol>
+          <p class="lx-small"><a href={`${base}/hakobune/${t.id === 'en' ? '#en' : ''}`}>{t.back}</a></p>
+        </header>
+
+        <section class="lx-card" data-reveal="up" aria-labelledby={`${t.id}-install`}>
+          <h2 id={`${t.id}-install`}>{t.installHead}</h2>
+          <p>{t.installLead}</p>
+          <p class="wn-store"><a class="btn" href={STORE[t.id as 'ja' | 'en']}>{t.store}</a></p>
+          <p class="lx-after">{t.afterInstall}</p>
+          <div class="lx-more">
+            {t.installMore.map((d) => (
+              <details><summary>{d.s}</summary><div class="lx-more-body">{d.b.map((x) => piece(x as Piece))}</div></details>
+            ))}
+          </div>
+        </section>
+
+        <section class="lx-card" data-reveal="up" aria-labelledby={`${t.id}-tray`}>
+          <h2 id={`${t.id}-tray`}>{t.trayHead}</h2>
+          <figure class="lx-tray"><Image src={im.tray} alt={t.trayAlt} width={580} widths={[580, 1160]} sizes="(min-width: 640px) 520px, 90vw" /></figure>
+          <p>{t.trayLead}</p>
+          <ul class="lx-points">
+            {t.trayItems.map(([h, d]) => <li><strong>{h}</strong><span>{d}</span></li>)}
+          </ul>
+        </section>
+
+        <section class="lx-card" data-reveal="up" aria-labelledby={`${t.id}-pair`}>
+          <h2 id={`${t.id}-pair`}>{t.pairHead}</h2>
+          <div class="lx-split">
+            <figure class="lx-shot">
+              <div class="lx-shot-frame">
+                <Image src={im.pair} alt={t.pairAlt} width={400} widths={[400, 800]} sizes="(min-width: 640px) 340px, 92vw" />
+                <span class="lx-qr-sample wn-qr" aria-hidden="true">{t.qrSample}</span>
+                {mk.pair.map(([n, x, y]) => <span class="lx-mark" style={`left:${x}%;top:${y}%`} aria-hidden="true">{n}</span>)}
+              </div>
+            </figure>
+            <ol class="lx-steps">
+              {t.pairSteps.map(([h, d]) => <li><strong>{h}</strong><span>{d}</span></li>)}
+            </ol>
+          </div>
+          <p class="lx-warn">{t.pairWarn}</p>
+        </section>
+
+        <section class="lx-card" data-reveal="up" aria-labelledby={`${t.id}-send`}>
+          <h2 id={`${t.id}-send`}>{t.sendHead}</h2>
+          <p>{t.sendLead}</p>
+          <div class="lx-split">
+            <figure class="lx-shot">
+              <div class="lx-shot-frame">
+                <Image src={im.main} alt={t.mainAlt} width={400} widths={[400, 800]} sizes="(min-width: 640px) 340px, 92vw" />
+                {mk.main.map(([n, x, y]) => <span class="lx-mark" style={`left:${x}%;top:${y}%`} aria-hidden="true">{n}</span>)}
+              </div>
+            </figure>
+            <ol class="lx-steps">
+              {t.sendItems.map(([h, d]) => <li><strong>{h}</strong><span>{d}</span></li>)}
+            </ol>
+          </div>
+          <div class="lx-more">
+            {t.sendMore.map((d) => (
+              <details><summary>{d.s}</summary><div class="lx-more-body">{d.b.map((x) => piece(x as Piece))}</div></details>
+            ))}
+          </div>
+        </section>
+
+        <section class="lx-card" data-reveal="up" aria-labelledby={`${t.id}-pc`}>
+          <h2 id={`${t.id}-pc`}>{t.pcHead}</h2>
+          <p>{t.pcLead}</p>
+          <div class="lx-split">
+            <figure class="lx-shot">
+              <div class="lx-shot-frame">
+                <Image src={im.pc} alt={t.pcAlt} width={400} widths={[400, 800]} sizes="(min-width: 640px) 340px, 92vw" />
+                {mk.pc.map(([n, x, y]) => <span class="lx-mark" style={`left:${x}%;top:${y}%`} aria-hidden="true">{n}</span>)}
+              </div>
+            </figure>
+            <ol class="lx-steps">
+              {t.pcSteps.map(([h, d]) => <li><strong>{h}</strong><span>{d}</span></li>)}
+            </ol>
+          </div>
+          <div class="lx-more">
+            {t.pcMore.map((d) => (
+              <details><summary>{d.s}</summary><div class="lx-more-body">{d.b.map((x) => <p set:html={x} />)}</div></details>
+            ))}
+          </div>
+        </section>
+
+        <section class="lx-card" data-reveal="up" aria-labelledby={`${t.id}-detail`}>
+          <h2 id={`${t.id}-detail`}>{t.detailHead}</h2>
+          <div class="lx-more">
+            {t.detail.map((d) => (
+              <details id={d.id}>
+                <summary>{d.s}</summary>
+                <div class="lx-more-body">
+                  {d.img && <figure class="lx-wide"><Image src={im.more} alt={d.alt} width={520} widths={[520, 1040]} sizes="(min-width: 760px) 460px, 90vw" /></figure>}
+                  {d.b.map((x) => <p set:html={x} />)}
+                </div>
+              </details>
+            ))}
+          </div>
+          <h3>{t.troubleHead}</h3>
+          <ul class="lx-check">
+            {t.trouble.map((x) => <li>{x}</li>)}
+          </ul>
+          <p class="lx-small">{t.shotNote}</p>
+          <p class="lx-small">{t.note}</p>
+        </section>
+      </div>
+      );
+    })}
+  </main>
+  <Reveal />
+  <Footer />
+</BaseLayout>
+
+<script>
+  // コピーのボタン：スクリプトが動く時だけ出す（動かん時はコマンドを選んで写せる）
+  const done = new WeakMap<HTMLButtonElement, number>();
+  document.querySelectorAll<HTMLButtonElement>('.lx-copy').forEach((b) => {
+    if (!navigator.clipboard) return;
+    b.hidden = false;
+    const label = b.textContent ?? '';
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy ?? '');
+        b.textContent = b.dataset.done ?? label;
+        clearTimeout(done.get(b));
+        done.set(b, window.setTimeout(() => { b.textContent = label; }, 1800));
+      } catch {
+        /* 写せん時は何もせん（コマンドは選んで写せる） */
+      }
+    });
+  });
+</script>
+
+<style>
+  /* 配色は Hakobune のページと同じ：ネイビー×シアン×白。見出しは Yusei Magic、コマンドは等幅 */
+  .lx { --lx-navy: #13294d; --lx-cyan: #0f7f95; --lx-cyan-soft: #d9f3f7; --lx-line: #d5deee; }
+  .lx-lang { max-width: 880px; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1rem, 3vw, 1.5rem); }
+  .lx-lang + .lx-lang { margin-top: clamp(3rem, 8vw, 5rem); }
+  .lx-card { background: rgba(255, 255, 255, 0.78); -webkit-backdrop-filter: blur(10px) saturate(1.1); backdrop-filter: blur(10px) saturate(1.1); border: 1px solid var(--lx-line); border-radius: 20px; padding: clamp(1.1rem, 3.5vw, 1.75rem); box-shadow: 0 10px 28px -18px rgba(19, 41, 77, 0.35), 0 2px 6px -3px rgba(19, 41, 77, 0.12); }
+  .lx h1, .lx .lx-h1, .lx h2 { font-family: var(--font-display); color: var(--lx-navy); font-weight: 400; }
+  .lx h1, .lx .lx-h1 { font-size: clamp(1.6rem, 5.5vw, 2.3rem); margin: 0.25rem 0 0.5rem; }
+  .lx h2 { font-size: clamp(1.3rem, 4vw, 1.6rem); margin: 0 0 0.75rem; }
+  .lx h3 { font-family: var(--font-display); font-weight: 400; color: var(--lx-navy); font-size: 1.1rem; margin: 1.25rem 0 0.25rem; }
+  .lx p { margin: 0.5rem 0 0; line-height: 1.8; }
+  .lx-lang[lang="ja"] :is(p, li, summary, figcaption) { word-break: auto-phrase; }
+  .lx-lang[lang="en"] :is(p, li, summary, .eyebrow) { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .lx-small { font-size: 0.9rem; opacity: 0.9; }
+
+  .lx-hero-top { display: flex; align-items: center; gap: 14px; }
+  .lx-hero-name { flex: 1; min-width: 0; }
+  .lx-icon { border-radius: 14px; flex: none; }
+  .lx-pill { align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid var(--lx-line); border-radius: 999px; font-size: 0.9rem; background: #fff; }
+  .lx-flow { list-style: none; counter-reset: f; display: flex; flex-wrap: wrap; gap: 8px 10px; padding: 0; margin: 1rem 0 0; }
+  .lx-flow li { counter-increment: f; }
+  .lx-flow a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 8px; border-radius: 999px; background: var(--lx-cyan-soft); color: var(--lx-navy); font-family: var(--font-display); text-decoration: none; }
+  .lx-flow a:hover { background: #c4ecf2; }
+  .lx-flow a::before { content: counter(f); width: 28px; height: 28px; border-radius: 50%; background: var(--lx-navy); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem; }
+
+  .lx-os { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 1rem; }
+  .lx-os-card { border: 1px solid var(--lx-line); border-radius: 14px; background: #fff; padding: 14px; min-width: 0; }
+  .lx-os-card h3 { margin: 0; }
+  .lx-os-card .lx-small { margin-top: 2px; }
+  .lx-os-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .lx-cmd { margin: 10px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--lx-navy); color: #eaf6fb; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.85rem; line-height: 1.7; white-space: pre; overflow-x: auto; }
+  .lx-cmdrow { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; }
+  .lx-cmdrow .lx-cmd { flex: 1; min-width: 0; margin: 0; }
+  .lx-copy { flex: none; min-height: 44px; min-width: 88px; padding: 0 14px; border-radius: 10px; border: 0; background: var(--lx-cyan); color: #fff; font-size: 0.95rem; cursor: pointer; }
+  .lx-copy:hover { background: #0b6a7d; }
+  .lx-copy:focus-visible { outline: 3px solid var(--lx-navy); outline-offset: 2px; }
+  @media (max-width: 520px) {
+    .lx-os-head { flex-direction: column; align-items: stretch; }
+    .lx-os-head .lx-copy { width: 100%; }
+    .lx-cmdrow { flex-direction: column; align-items: stretch; }
+  }
+  .lx-arch :global(code) { font-weight: 700; color: var(--lx-navy); }
+  .lx-after { font-family: var(--font-display); color: var(--lx-navy); }
+  .lx-lang[lang="en"] .lx-after { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-weight: 600; }
+
+  .lx-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; margin-top: 0.75rem; }
+  .lx-shot, .lx-tray, .lx-wide { margin: 0; }
+  .lx-shot { order: 2; }
+  .lx-shot-frame { position: relative; width: 100%; max-width: 400px; margin: 0 auto; border-radius: 10px; border: 1px solid var(--lx-line); overflow: hidden; box-shadow: 0 8px 22px -14px rgba(19, 41, 77, 0.5); }
+  .lx-shot-frame img { display: block; width: 100%; height: auto; }
+  .lx-mark { position: absolute; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; background: var(--lx-navy); color: #fff; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(19, 41, 77, 0.45); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1rem; }
+  .lx-qr-sample { position: absolute; left: 15%; top: 31.2%; width: 70%; height: 42%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 12%; font-size: 0.85rem; line-height: 1.6; color: #5a6b85; }
+  .lx-tray img { display: block; width: 100%; max-width: 400px; height: auto; border-radius: 8px; }
+  .lx-wide img { display: block; width: 100%; max-width: 600px; height: auto; border-radius: 10px; border: 1px solid var(--lx-line); margin: 0.75rem 0; }
+  @media (min-width: 760px) {
+    .lx-split { grid-template-columns: 340px minmax(0, 1fr); gap: 28px; }
+    .lx-shot { order: 0; }
+  }
+
+  .lx-steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .lx-steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; align-items: start; }
+  .lx-steps li::before { content: counter(s); grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; background: var(--lx-navy); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1.1rem; }
+  .lx-steps strong, .lx-points strong { font-family: var(--font-display); font-weight: 400; color: var(--lx-navy); font-size: 1.1rem; }
+  .lx-steps span, .lx-points span { line-height: 1.75; }
+  .lx-points { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .lx-points li { border-left: 3px solid var(--lx-cyan); padding: 2px 0 2px 12px; display: grid; }
+  .lx-lang[lang="en"] :is(.lx-steps, .lx-points) span { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .lx-warn { background: #fff6e8; border: 1px solid #f0c98a; border-radius: 10px; padding: 10px 12px; font-size: 0.95rem; }
+  .lx-check { margin: 0.25rem 0 0; padding-left: 1.25rem; line-height: 1.8; }
+
+  .lx-more { display: grid; gap: 10px; margin-top: 1rem; }
+  .lx-more details { border: 1px solid var(--lx-line); border-radius: 12px; background: #fff; }
+  .lx-more summary { cursor: pointer; list-style: none; min-height: 48px; padding: 12px 44px 12px 16px; position: relative; line-height: 1.6; color: var(--lx-navy); }
+  .lx-more summary::-webkit-details-marker { display: none; }
+  .lx-more summary::after { content: '+'; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 1.3rem; color: var(--lx-cyan); }
+  .lx-more details[open] summary::after { content: '−'; }
+  .lx-more summary:focus-visible { outline: 3px solid var(--lx-cyan); outline-offset: 2px; border-radius: 12px; }
+  .lx-more-body { padding: 0 16px 14px; }
+  .lx-more-body p:first-child { margin-top: 0; }
+  .lx-more-body > :global(p) { margin-top: 0.6rem; }
+  .lx-more-body :global(ol) { margin: 0.5rem 0 0; padding-left: 1.25rem; line-height: 1.8; }
+  .lx-more-body :global(li + li) { margin-top: 0.35rem; }
+  .lx :global(code) { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.9em; overflow-wrap: anywhere; }
+  /* Windows 版だけの足し */
+  .wn-store { margin: 1rem 0 0; }
+  .lx .wn-qr { left: 19.2%; top: 23.7%; width: 61.4%; height: 41.9%; padding: 0 8%; }
+  .lx-send img { max-width: 460px; }
+  .lx .lx-tray img { max-width: 520px; }
+  .lx .lx-more { grid-template-columns: minmax(0, 1fr); }
+</style>
