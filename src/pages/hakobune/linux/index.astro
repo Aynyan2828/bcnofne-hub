@@ -1,6 +1,6 @@
 ---
 // Hakobune Linux 版の使い方ページ（日本語・English）。下書き：2026-12-07（feat/hakobune-linux-guide）。2026-12-16 Linux 1.0.0 の公開で main へ。
-// 2026-12-16 作り直し（マスター「長文は読みづらい・画像を使って・直接落とすコードも」）：
+// 2026-12-16 作り直し（依頼主「長文は読みづらい・画像を使って・直接落とすコードも」）：
 //   入れ方は OS ごとにコピーして貼るだけのコマンド、手順は Raspberry Pi の実画面（見本のデータ・QR はぼかし）つきの短い形、
 //   細かい話は押すと開く形に回した（旧：全部を長い文で並べた形 〜2026-12-16）。
 // 落とす先は GitHub の hakobune-linux のリリース。名前に版の入らん別名（hakobune_arm64.deb など）を毎回の版に付けるので、
@@ -11,6 +11,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Footer from '../../../components/Footer.astro';
 import Reveal from '../../../components/Reveal.astro';
+import icon from '../../../assets/app-hakobune-icon.png';
 import jaMain from '../../../assets/hakobune/linux/ja_main.png';
 import jaPair from '../../../assets/hakobune/linux/ja_pair.png';
 import jaPc from '../../../assets/hakobune/linux/ja_pc.png';
@@ -35,7 +36,8 @@ const T = {
   ja: {
     id: 'ja', other: '#en', otherLabel: 'English',
     title: 'Linux 版の使い方',
-    lead: 'iPhone・iPad から写真・ファイル・コピーした文を Linux のパソコンへ送る、受け取り役のアプリです（無料）。Linux から iPhone へも送れます。中身は iPhone とパソコンのあいだで暗号化して運び、BCNOFNe のサーバーは通りません。',
+    lead: 'iPhone・iPad から写真・ファイル・コピーした文を、Linux のパソコンへ送れます（無料）。Linux から iPhone へも送れます。',
+    privacy: '中身は iPhone とパソコンのあいだで暗号化して運び、BCNOFNe のサーバーは通りません。',
     back: 'Hakobune のページ',
     flow: ['入れる', 'iPhone とつなぐ', '送る・受け取る'],
     installHead: '1. 入れる',
@@ -45,6 +47,7 @@ const T = {
       { key: 'pc', name: 'Ubuntu・Debian など', sub: 'ふつうのパソコン（x86_64）' },
       { key: 'flat', name: 'Bazzite・Steam Deck など', sub: 'Flatpak（x86_64・デスクトップモード）' },
     ],
+    archHint: 'どれか分からん時は、端末で <code>uname -m</code> と打ちます。<code>aarch64</code> なら Raspberry Pi の枠、<code>x86_64</code> ならほかの 2 つのどちらか（Bazzite・Steam Deck は Flatpak）です。',
     copy: 'コピー', copied: 'コピーした',
     afterInstall: '入れたら、アプリ一覧（メニュー）から Hakobune を開きます。次からはログインした時に自分で立ち上がります。',
     installMore: [
@@ -53,25 +56,26 @@ const T = {
         '.deb はダブルクリックすると、ソフトウェアを入れる画面が開きます。',
         '.flatpak はダブルクリックすると、Bazzite では Warehouse や Discover が開きます。入れる先は「ユーザー」のまま「インストール」を<strong>1 回だけ</strong>押します。もう一度押すと「already installed（もう入っています）」と出ますが、入っているので閉じてかまいません。',
       ] },
-      { s: '落としたファイルが本物か確かめる', b: [
-        '落としたファイルと同じフォルダで、次を実行します。<code>OK</code> と出れば、公開した物と同じです。',
-        `<pre class="lx-cmd-inline"><code>${CHECK}</code></pre>`,
+      { s: '落としたファイルが壊れていないか確かめる', b: [
+        '落としたファイルと同じフォルダで、次を実行します。<code>OK</code> と出れば、途中で壊れずに落とせています。',
+        { cmd: CHECK },
       ] },
     ],
     pairHead: '2. iPhone とつなぐ（最初の 1 回だけ）',
-    pairAlt: 'Hakobune の「iPhone・iPad とつなぐ」画面。QR コードと照合の 4 文字が出ている（QR はぼかしてあります）',
+    pairAlt: 'Hakobune の「iPhone・iPad とつなぐ」画面。QR コードの場所と、照合の 4 文字が出ている',
     pairSteps: [
-      ['QR を出す', 'Hakobune の窓の「iPhone・iPad とつなぐ」を押します。'],
+      ['QR を出す', 'Hakobune の窓の左下の「iPhone・iPad とつなぐ」を押すと、この画面が出ます。'],
       ['iPhone で読む', 'iPhone の Hakobune の「パソコンを足す」で QR を読みます（同じ Wi-Fi で）。'],
-      ['4 文字を見比べる', 'iPhone に出る 4 文字が、パソコンの画面と同じなら完了です。'],
+      ['4 文字を見比べる', 'iPhone に出る 4 文字が、パソコンの画面と同じなら完了です。違う時はつながずに閉じます。'],
     ],
+    qrSample: 'ここに QR が出ます（このページでは伏せています）',
     pairWarn: 'QR にはつなぐための鍵が入っています。人に見せたり、写真を送ったりしないでください。',
     sendHead: '3. 送る・受け取る',
     mainAlt: 'Hakobune の窓。上に「受け取れるよ」、その下に「さっき届いた荷物」の一覧と、iPhone・iPad へ送るボタンが並ぶ',
+    sendLead: 'iPhone からは、写真やファイルの「共有」→ Hakobune。文はコピーして Hakobune から送れます。',
     sendItems: [
-      ['iPhone から送る', '写真やファイルの「共有」→ Hakobune。'],
-      ['届いた物', 'ファイルは「ダウンロード」フォルダに、文はクリップボードに入ります。窓の「さっき届いた荷物」からも開けます。'],
-      ['Linux から送る', '窓の「iPhone・iPad へ送る」で、相手の「コピーした物」か「ファイル…」を押します。'],
+      ['届いた物', 'ファイルは「ダウンロード」フォルダに、文はクリップボードに入ります。ここから開いたり、もう一度コピーしたりできます。'],
+      ['Linux から送る', '相手の「コピーした物」か「ファイル…」を押します。トレイの「iPhone・iPad へ送る」からも同じです。'],
     ],
     sendMore: [
       { s: 'もっと：右クリックから送る・炎の印・知らせ', b: [
@@ -94,8 +98,9 @@ const T = {
     pcAlt: 'Hakobune の「PC とつなぐ」画面。8 文字の番号が大きく出ている',
     pcSteps: [
       ['番号を出す', '受け取るパソコンで「そのほか」→「PC：番号を出す…」。8 文字の番号が出ます（10 分）。'],
-      ['番号を打つ', '送るパソコンで「そのほか」→「PC：番号を打つ…」。相手を選んで番号を打ちます。'],
-      ['見比べる', '両方に出る照合コードが同じなら、受け取る側で「合っとる」、送る側で「同じ」を押します。'],
+      ['番号を打つ', '送るパソコンで「そのほか」→「PC：番号を打つ…」。相手を選んで番号を打ち、「つなぐ」を押します。'],
+      ['見比べる', '両方に出る照合コードが同じなら、受け取る側で「合っとる」、送る側で「同じ」を押します。違っていたら「違う」（つながりません）。'],
+      ['送る', 'あとは送る側の「PC へ送る」から、コピーした物かファイルを送れます。'],
     ],
     pcMore: [
       { s: 'もっと：逆向き・まとまったカード', b: [
@@ -119,7 +124,13 @@ const T = {
       ] },
       { id: 'headless', s: '画面の無い Raspberry Pi で使う', b: [
         'モニターをつながない Raspberry Pi でも、窓の無い受け取り役（hakobune-recv）で受け取れます。.deb を入れると一緒に入っています。ほかのパソコンから ssh でつないで進めます。',
-        '<ol><li>上の「Raspberry Pi」のコマンドで .deb を入れます。</li><li>iPhone とつなぎます：常に受け取れるようにしてある時は、先に <code>systemctl --user stop hakobune-recv</code> で止めます。<code>hakobune-recv --pair-window --qr</code> を実行すると、端末に QR が出ます。iPhone の Hakobune で「パソコンを足す」を押して読み、照合の 4 文字が同じか確かめたら、Ctrl+C で止めます。</li><li>常に受け取れるようにします：<code>systemctl --user enable --now hakobune-recv</code></li><li>ログインしていない間も動かすには：<code>sudo loginctl enable-linger $USER</code></li></ol>',
+        '1. 上の「Raspberry Pi」のコマンドで .deb を入れます。',
+        '2. iPhone とつなぎます。次を実行すると端末に QR が出ます。iPhone の Hakobune で「パソコンを足す」を押して読み、照合の 4 文字が同じか確かめたら、Ctrl+C で止めます（常に受け取る形で動かしている時は、先に <code>systemctl --user stop hakobune-recv</code> で止めます）。',
+        { cmd: 'hakobune-recv --pair-window --qr' },
+        '3. 常に受け取れるようにします。',
+        { cmd: 'systemctl --user enable --now hakobune-recv' },
+        '4. ログインしていない間も動かすには：',
+        { cmd: 'sudo loginctl enable-linger $USER' },
         '届いたファイルは「ダウンロード」フォルダに置きます。画面が無いのでクリップボードは使えず、届いた文は「ダウンロード」に .txt のファイルで残ります。窓とトレイのある Hakobune と、窓の無い受け取り役は、どちらか片方だけを動かしてください。',
         '端末に出る QR と文字にはつなぐための鍵が入っています。人に見せたり、写真を送ったりしないでください。QR と文字は、端末から動かした時だけ出ます（常に受け取る形で動かしている時は出しません）。窓の無い受け取り役には、次の「新しい版のお知らせ」はありません。時々このページで版を確かめてください。',
       ] },
@@ -135,13 +146,14 @@ const T = {
       'パソコンがスリープしていないか（スリープ中は届きません）',
       'アプリ一覧から Hakobune を開いて、窓の上に「受け取れるよ」と出ているか',
     ],
-    shotNote: '画面の写真は Raspberry Pi の物です。ほかのパソコンでも中身は同じです（見本のデータ）。',
+    shotNote: '画面の写真は Raspberry Pi の物で、届いた物・番号・照合の文字は見本です。右上の名前と受け取りフォルダは Raspberry Pi の初期値です。ほかのパソコンでも中身は同じです。',
     note: 'Tailscale は Tailscale Inc. の商標です。Hakobune は Tailscale Inc. とは提携しておらず、公認も受けていません。Tailscale の使い方・料金・規約は Tailscale の公式の案内をご覧ください。Raspberry Pi は Raspberry Pi Ltd の商標です。Steam Deck は Valve Corporation の商標です。',
   },
   en: {
     id: 'en', other: '#ja', otherLabel: '日本語',
     title: 'Hakobune for Linux',
-    lead: 'A free app that receives photos, files and copied text from your iPhone or iPad on your Linux computer. It can send to your iPhone too. What you send is encrypted between your iPhone and your computer and never passes through BCNOFNe servers.',
+    lead: 'Send photos, files and copied text from your iPhone or iPad to your Linux computer (free). It can send to your iPhone too.',
+    privacy: 'What you send is encrypted between your iPhone and your computer and never passes through BCNOFNe servers.',
     back: 'About Hakobune',
     flow: ['Install', 'Connect your iPhone', 'Send and receive'],
     installHead: '1. Install',
@@ -151,6 +163,7 @@ const T = {
       { key: 'pc', name: 'Ubuntu, Debian and similar', sub: 'Regular PC (x86_64)' },
       { key: 'flat', name: 'Bazzite, Steam Deck and similar', sub: 'Flatpak (x86_64, Desktop Mode)' },
     ],
+    archHint: 'Not sure which? Type <code>uname -m</code> in a terminal. <code>aarch64</code> means the Raspberry Pi box; <code>x86_64</code> means one of the other two (Flatpak for Bazzite and Steam Deck).',
     copy: 'Copy', copied: 'Copied',
     afterInstall: 'Then open Hakobune from your app list. After that it starts by itself when you log in.',
     installMore: [
@@ -159,25 +172,26 @@ const T = {
         'Double-click a .deb to open your software installer.',
         'Double-click a .flatpak to open an installer (on Bazzite, for example Warehouse or Discover). Keep "User" selected and click "Install" <strong>once</strong>. If you click it again, it says the app is already installed. It is, so you can close the message.',
       ] },
-      { s: 'Check that the download is genuine', b: [
-        'Run this in the folder with the downloaded file. If it says <code>OK</code>, the file matches the published one.',
-        `<pre class="lx-cmd-inline"><code>${CHECK}</code></pre>`,
+      { s: 'Check that the download is intact', b: [
+        'Run this in the folder with the downloaded file. If it says <code>OK</code>, the file downloaded without damage.',
+        { cmd: CHECK },
       ] },
     ],
     pairHead: '2. Connect your iPhone (once)',
-    pairAlt: 'The "Connect iPhone/iPad" screen in Hakobune, showing a QR code and a 4-character check code (the QR code is blurred)',
+    pairAlt: 'The "Connect iPhone/iPad" screen in Hakobune, with the place for the QR code and a 4-character check code',
     pairSteps: [
-      ['Show the QR code', 'In the Hakobune window, click "Connect iPhone/iPad".'],
+      ['Show the QR code', 'Click "Connect iPhone/iPad" at the bottom left of the Hakobune window to open this screen.'],
       ['Scan it on your iPhone', 'In Hakobune on your iPhone, tap "Add a Computer" and scan it (on the same Wi-Fi).'],
-      ['Compare 4 characters', 'If the 4 characters on your iPhone match the computer, you are done.'],
+      ['Compare 4 characters', 'If the 4 characters on your iPhone match the computer, you are done. If not, close it without connecting.'],
     ],
+    qrSample: 'The QR code appears here (hidden on this page)',
     pairWarn: 'The QR code contains the pairing key. Don’t show it to others or send a photo of it.',
     sendHead: '3. Send and receive',
     mainAlt: 'The Hakobune window: "Ready to receive" at the top, the "Just Arrived" list, and buttons to send to an iPhone or iPad',
+    sendLead: 'From your iPhone, in Photos or Files, tap Share → Hakobune. Text can be copied and sent from Hakobune.',
     sendItems: [
-      ['Send from your iPhone', 'In Photos or Files, tap Share → Hakobune.'],
-      ['What arrives', 'Files go to your Downloads folder and text goes to the clipboard. You can also open them from "Just Arrived".'],
-      ['Send from Linux', 'Under "Send to iPhone/iPad", click "Copied Item" or "File…" next to the device.'],
+      ['What arrives', 'Files go to your Downloads folder and text goes to the clipboard. Open them or copy them again from here.'],
+      ['Send from Linux', 'Click "Copied Item" or "File…" next to the device. The tray’s "Send to iPhone/iPad" does the same.'],
     ],
     sendMore: [
       { s: 'More: right-click, flame text, notices', b: [
@@ -200,8 +214,9 @@ const T = {
     pcAlt: 'The "Connect a PC" screen in Hakobune, showing a large 8-character code',
     pcSteps: [
       ['Show a code', 'On the receiving computer, choose More → "PC: Show Code…". An 8-character code appears (for 10 minutes).'],
-      ['Enter the code', 'On the sending computer, choose More → "PC: Enter Code…", pick the computer and type the code.'],
-      ['Compare', 'If the check codes on both screens match, click "They Match" on both.'],
+      ['Enter the code', 'On the sending computer, choose More → "PC: Enter Code…", pick the computer, type the code and click "Connect".'],
+      ['Compare', 'If the check codes on both screens match, click "They Match" on both. If they differ, click "Different" (it won’t connect).'],
+      ['Send', 'Then send a copied item or a file from "Send to PC" on the sending computer.'],
     ],
     pcMore: [
       { s: 'More: both ways, one card', b: [
@@ -225,7 +240,13 @@ const T = {
       ] },
       { id: 'en-headless', s: 'Use a Raspberry Pi without a screen', b: [
         'On a Raspberry Pi with no monitor, use the windowless receiver (hakobune-recv), which comes with the .deb. Connect from another computer over ssh.',
-        '<ol><li>Install the .deb with the Raspberry Pi commands above.</li><li>Pair your iPhone: if it is already set to keep receiving, stop it first with <code>systemctl --user stop hakobune-recv</code>. Then run <code>hakobune-recv --pair-window --qr</code> and a QR code appears in the terminal. In Hakobune on your iPhone, tap "Add a Computer", scan it, check that the 4-character code matches, then stop it with Ctrl+C.</li><li>Keep it receiving: <code>systemctl --user enable --now hakobune-recv</code></li><li>To keep it running while you are not logged in: <code>sudo loginctl enable-linger $USER</code></li></ol>',
+        '1. Install the .deb with the Raspberry Pi commands above.',
+        '2. Pair your iPhone. Run this and a QR code appears in the terminal. In Hakobune on your iPhone, tap "Add a Computer", scan it, check that the 4-character code matches, then stop it with Ctrl+C (if it is already set to keep receiving, stop it first with <code>systemctl --user stop hakobune-recv</code>).',
+        { cmd: 'hakobune-recv --pair-window --qr' },
+        '3. Keep it receiving:',
+        { cmd: 'systemctl --user enable --now hakobune-recv' },
+        '4. To keep it running while you are not logged in:',
+        { cmd: 'sudo loginctl enable-linger $USER' },
         'Received files go to the Downloads folder. With no screen there is no clipboard, so received text is saved in Downloads as a .txt file. Run only one of the two: Hakobune with its window and tray, or the windowless receiver.',
         'The QR code and text shown in the terminal contain the pairing key. Do not show them to anyone or send photos of them. They appear only when you run it from a terminal (not when it runs as a background service). The windowless receiver does not have the new version notice, so check this page from time to time.',
       ] },
@@ -241,9 +262,14 @@ const T = {
       'Is your computer awake? Nothing arrives while it sleeps.',
       'Open Hakobune from your app list. Does the window say "Ready to receive"?',
     ],
-    shotNote: 'Screenshots are from a Raspberry Pi with sample data. It looks the same on other computers.',
+    shotNote: 'Screenshots are from a Raspberry Pi. The items, codes and check characters are samples, and the name at the top right and the receive folder are Raspberry Pi defaults. It looks the same on other computers.',
     note: 'Tailscale is a trademark of Tailscale Inc. Hakobune is an independent app and is not affiliated with, endorsed by, or sponsored by Tailscale Inc. See Tailscale’s official documentation for how to use it, its pricing and its terms. Raspberry Pi is a trademark of Raspberry Pi Ltd. Steam Deck is a trademark of Valve Corporation.',
   },
+};
+// 写真の上の番号の丸（[番号, 左 %, 上 %]）。写真の切り方を変えたら合わせ直す
+const MARK = {
+  ja: { pair: [[2, 92, 31], [3, 38, 82.5]], main: [[1, 93, 19.9], [2, 93, 65.8]], pc: [[1, 61, 52]] },
+  en: { pair: [[2, 92, 31], [3, 38, 85]], main: [[1, 93, 19.9], [2, 93, 65.8]], pc: [[1, 62, 52.7]] },
 };
 const IMG = {
   ja: { main: jaMain, pair: jaPair, pc: jaPc, more: jaMore, tray: jaTray },
@@ -254,17 +280,22 @@ const IMG = {
   <main id="main" class="section lx">
     {[T.ja, T.en].map((t) => {
       const im = IMG[t.id as 'ja' | 'en'];
+      const mk = MARK[t.id as 'ja' | 'en'];
       return (
       <div class="container lx-lang" lang={t.id} id={t.id}>
         <header class="lx-card lx-hero">
           <div class="lx-hero-top">
-            <span class="eyebrow">Hakobune</span>
+            <Image src={icon} alt="" width={56} height={56} class="lx-icon" />
+            <div class="lx-hero-name">
+              <span class="eyebrow">Hakobune</span>
+              {t.id === 'ja' ? <h1>{t.title}</h1> : <h2 class="lx-h1">{t.title}</h2>}
+            </div>
             <a class="lx-pill" href={t.other} lang={t.id === 'ja' ? 'en' : 'ja'}>{t.otherLabel}</a>
           </div>
-          {t.id === 'ja' ? <h1>{t.title}</h1> : <h2 class="lx-h1">{t.title}</h2>}
           <p>{t.lead}</p>
+          <p class="lx-small">{t.privacy}</p>
           <ol class="lx-flow" aria-label={t.id === 'ja' ? '流れ' : 'Steps'}>
-            {t.flow.map((f) => <li>{f}</li>)}
+            {t.flow.map((f, i) => <li><a href={`#${t.id}-${['install', 'pair', 'send'][i]}`}>{f}</a></li>)}
           </ol>
           <p class="lx-small"><a href={`${base}/hakobune/${t.id === 'en' ? '#en' : ''}`}>{t.back}</a></p>
         </header>
@@ -286,68 +317,80 @@ const IMG = {
               </div>
             ))}
           </div>
+          <p class="lx-small" set:html={t.archHint} />
           <p class="lx-after">{t.afterInstall}</p>
           <div class="lx-more">
             {t.installMore.map((d) => (
-              <details><summary>{d.s}</summary><div class="lx-more-body">{d.b.map((x) => <p set:html={x} />)}</div></details>
+              <details><summary>{d.s}</summary><div class="lx-more-body">{d.b.map((x) => (typeof x === 'string' ? <p set:html={x} /> : <div class="lx-cmdrow"><pre class="lx-cmd"><code>{x.cmd}</code></pre><button type="button" class="lx-copy" data-copy={x.cmd} data-done={t.copied} hidden>{t.copy}</button></div>))}</div></details>
             ))}
-          </div>
-        </section>
-
-        <section class="lx-card" data-reveal="up" aria-labelledby={`${t.id}-pair`}>
-          <h2 id={`${t.id}-pair`}>{t.pairHead}</h2>
-          <div class="lx-split">
-            <figure class="lx-shot"><Image src={im.pair} alt={t.pairAlt} width={400} widths={[400]} sizes="(min-width: 760px) 260px, 70vw" /></figure>
-            <div>
-              <ol class="lx-steps">
-                {t.pairSteps.map(([h, d]) => <li><strong>{h}</strong><span>{d}</span></li>)}
-              </ol>
-              <p class="lx-warn">{t.pairWarn}</p>
-            </div>
-          </div>
-        </section>
-
-        <section class="lx-card" data-reveal="up" aria-labelledby={`${t.id}-send`}>
-          <h2 id={`${t.id}-send`}>{t.sendHead}</h2>
-          <div class="lx-split">
-            <figure class="lx-shot"><Image src={im.main} alt={t.mainAlt} width={400} widths={[400]} sizes="(min-width: 760px) 260px, 70vw" /></figure>
-            <div>
-              <ul class="lx-points">
-                {t.sendItems.map(([h, d]) => <li><strong>{h}</strong><span>{d}</span></li>)}
-              </ul>
-              <div class="lx-more">
-                {t.sendMore.map((d) => (
-                  <details><summary>{d.s}</summary><div class="lx-more-body">{d.b.map((x) => <p set:html={x} />)}</div></details>
-                ))}
-              </div>
-            </div>
           </div>
         </section>
 
         <section class="lx-card" data-reveal="up" aria-labelledby={`${t.id}-tray`}>
           <h2 id={`${t.id}-tray`}>{t.trayHead}</h2>
-          <figure class="lx-tray"><Image src={im.tray} alt={t.trayAlt} width={590} widths={[590]} sizes="295px" /></figure>
+          <figure class="lx-tray"><Image src={im.tray} alt={t.trayAlt} width={590} widths={[590]} sizes="(min-width: 640px) 590px, 90vw" /></figure>
           <p>{t.trayLead}</p>
           <ul class="lx-points">
             {t.trayItems.map(([h, d]) => <li><strong>{h}</strong><span>{d}</span></li>)}
           </ul>
         </section>
 
+        <section class="lx-card" data-reveal="up" aria-labelledby={`${t.id}-pair`}>
+          <h2 id={`${t.id}-pair`}>{t.pairHead}</h2>
+          <div class="lx-split">
+            <figure class="lx-shot">
+              <div class="lx-shot-frame">
+                <Image src={im.pair} alt={t.pairAlt} width={400} widths={[400]} sizes="(min-width: 640px) 400px, 92vw" />
+                <span class="lx-qr-sample" aria-hidden="true">{t.qrSample}</span>
+                {mk.pair.map(([n, x, y]) => <span class="lx-mark" style={`left:${x}%;top:${y}%`} aria-hidden="true">{n}</span>)}
+              </div>
+            </figure>
+            <ol class="lx-steps">
+              {t.pairSteps.map(([h, d]) => <li><strong>{h}</strong><span>{d}</span></li>)}
+            </ol>
+          </div>
+          <p class="lx-warn">{t.pairWarn}</p>
+        </section>
+
+        <section class="lx-card" data-reveal="up" aria-labelledby={`${t.id}-send`}>
+          <h2 id={`${t.id}-send`}>{t.sendHead}</h2>
+          <p>{t.sendLead}</p>
+          <div class="lx-split">
+            <figure class="lx-shot">
+              <div class="lx-shot-frame">
+                <Image src={im.main} alt={t.mainAlt} width={400} widths={[400]} sizes="(min-width: 640px) 400px, 92vw" />
+                {mk.main.map(([n, x, y]) => <span class="lx-mark" style={`left:${x}%;top:${y}%`} aria-hidden="true">{n}</span>)}
+              </div>
+            </figure>
+            <ol class="lx-steps">
+              {t.sendItems.map(([h, d]) => <li><strong>{h}</strong><span>{d}</span></li>)}
+            </ol>
+          </div>
+          <div class="lx-more">
+            {t.sendMore.map((d) => (
+              <details><summary>{d.s}</summary><div class="lx-more-body">{d.b.map((x) => <p set:html={x} />)}</div></details>
+            ))}
+          </div>
+        </section>
+
         <section class="lx-card" data-reveal="up" aria-labelledby={`${t.id}-pc`}>
           <h2 id={`${t.id}-pc`}>{t.pcHead}</h2>
           <p>{t.pcLead}</p>
           <div class="lx-split">
-            <figure class="lx-shot"><Image src={im.pc} alt={t.pcAlt} width={400} widths={[400]} sizes="(min-width: 760px) 260px, 70vw" /></figure>
-            <div>
-              <ol class="lx-steps">
-                {t.pcSteps.map(([h, d]) => <li><strong>{h}</strong><span>{d}</span></li>)}
-              </ol>
-              <div class="lx-more">
-                {t.pcMore.map((d) => (
-                  <details><summary>{d.s}</summary><div class="lx-more-body">{d.b.map((x) => <p set:html={x} />)}</div></details>
-                ))}
+            <figure class="lx-shot">
+              <div class="lx-shot-frame">
+                <Image src={im.pc} alt={t.pcAlt} width={400} widths={[400]} sizes="(min-width: 640px) 400px, 92vw" />
+                {mk.pc.map(([n, x, y]) => <span class="lx-mark" style={`left:${x}%;top:${y}%`} aria-hidden="true">{n}</span>)}
               </div>
-            </div>
+            </figure>
+            <ol class="lx-steps">
+              {t.pcSteps.map(([h, d]) => <li><strong>{h}</strong><span>{d}</span></li>)}
+            </ol>
+          </div>
+          <div class="lx-more">
+            {t.pcMore.map((d) => (
+              <details><summary>{d.s}</summary><div class="lx-more-body">{d.b.map((x) => <p set:html={x} />)}</div></details>
+            ))}
           </div>
         </section>
 
@@ -358,8 +401,10 @@ const IMG = {
               <details id={d.id}>
                 <summary>{d.s}</summary>
                 <div class="lx-more-body">
-                  {d.img && <figure class="lx-wide"><Image src={im.more} alt={d.alt} width={642} widths={[642]} sizes="(min-width: 760px) 520px, 90vw" /></figure>}
-                  {d.b.map((x) => (x.startsWith('<ol>') ? <div set:html={x} /> : <p set:html={x} />))}
+                  {d.img && <figure class="lx-wide"><Image src={im.more} alt={d.alt} width={642} widths={[642]} sizes="(min-width: 760px) 600px, 90vw" /></figure>}
+                  {d.b.map((x) => (typeof x !== 'string'
+                    ? <div class="lx-cmdrow"><pre class="lx-cmd"><code>{x.cmd}</code></pre><button type="button" class="lx-copy" data-copy={x.cmd} data-done={t.copied} hidden>{t.copy}</button></div>
+                    : x.startsWith('<ol>') ? <div set:html={x} /> : <p set:html={x} />))}
                 </div>
               </details>
             ))}
@@ -414,30 +459,48 @@ const IMG = {
   .lx-lang[lang="en"] :is(p, li, summary, .eyebrow) { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
   .lx-small { font-size: 0.9rem; opacity: 0.9; }
 
-  .lx-hero-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  .lx-pill { min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid var(--lx-line); border-radius: 999px; font-size: 0.9rem; background: #fff; }
+  .lx-hero-top { display: flex; align-items: center; gap: 14px; }
+  .lx-hero-name { flex: 1; min-width: 0; }
+  .lx-icon { border-radius: 14px; flex: none; }
+  .lx-pill { align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid var(--lx-line); border-radius: 999px; font-size: 0.9rem; background: #fff; }
   .lx-flow { list-style: none; counter-reset: f; display: flex; flex-wrap: wrap; gap: 8px 10px; padding: 0; margin: 1rem 0 0; }
-  .lx-flow li { counter-increment: f; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; background: var(--lx-cyan-soft); color: var(--lx-navy); font-family: var(--font-display); }
-  .lx-flow li::before { content: counter(f); width: 28px; height: 28px; border-radius: 50%; background: var(--lx-navy); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem; }
+  .lx-flow li { counter-increment: f; }
+  .lx-flow a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px 0 8px; border-radius: 999px; background: var(--lx-cyan-soft); color: var(--lx-navy); font-family: var(--font-display); text-decoration: none; }
+  .lx-flow a:hover { background: #c4ecf2; }
+  .lx-flow a::before { content: counter(f); width: 28px; height: 28px; border-radius: 50%; background: var(--lx-navy); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem; }
 
   .lx-os { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 1rem; }
   .lx-os-card { border: 1px solid var(--lx-line); border-radius: 14px; background: #fff; padding: 14px; min-width: 0; }
   .lx-os-card h3 { margin: 0; }
   .lx-os-card .lx-small { margin-top: 2px; }
   .lx-os-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-  .lx-cmd, .lx-more-body :global(.lx-cmd-inline) { margin: 10px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--lx-navy); color: #eaf6fb; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.85rem; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .lx-cmd { margin: 10px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--lx-navy); color: #eaf6fb; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.85rem; line-height: 1.7; white-space: pre; overflow-x: auto; }
+  .lx-cmdrow { display: flex; gap: 10px; align-items: flex-start; margin-top: 10px; }
+  .lx-cmdrow .lx-cmd { flex: 1; min-width: 0; margin: 0; }
   .lx-copy { flex: none; min-height: 44px; min-width: 88px; padding: 0 14px; border-radius: 10px; border: 0; background: var(--lx-cyan); color: #fff; font-size: 0.95rem; cursor: pointer; }
   .lx-copy:hover { background: #0b6a7d; }
   .lx-copy:focus-visible { outline: 3px solid var(--lx-navy); outline-offset: 2px; }
+  @media (max-width: 520px) {
+    .lx-os-head { flex-direction: column; align-items: stretch; }
+    .lx-os-head .lx-copy { width: 100%; }
+    .lx-cmdrow { flex-direction: column; align-items: stretch; }
+  }
   .lx-after { font-family: var(--font-display); color: var(--lx-navy); }
   .lx-lang[lang="en"] .lx-after { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-weight: 600; }
 
-  .lx-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+  .lx-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; margin-top: 0.75rem; }
   .lx-shot, .lx-tray, .lx-wide { margin: 0; }
-  .lx-shot img { display: block; width: min(70vw, 260px); height: auto; margin: 0 auto; border-radius: 10px; border: 1px solid var(--lx-line); box-shadow: 0 8px 22px -14px rgba(19, 41, 77, 0.5); }
-  .lx-tray { margin-top: 0.25rem; }
-  .lx-tray img { display: block; width: 295px; max-width: 100%; height: auto; border-radius: 8px; }
-  .lx-wide img { display: block; width: 100%; max-width: 520px; height: auto; border-radius: 10px; border: 1px solid var(--lx-line); margin: 0.75rem 0; }
+  .lx-shot { order: 2; }
+  .lx-shot-frame { position: relative; width: 100%; max-width: 400px; margin: 0 auto; border-radius: 10px; border: 1px solid var(--lx-line); overflow: hidden; box-shadow: 0 8px 22px -14px rgba(19, 41, 77, 0.5); }
+  .lx-shot-frame img { display: block; width: 100%; height: auto; }
+  .lx-mark { position: absolute; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; background: var(--lx-navy); color: #fff; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(19, 41, 77, 0.45); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1rem; }
+  .lx-qr-sample { position: absolute; left: 15%; top: 31.2%; width: 70%; height: 42%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 12%; font-size: 0.85rem; line-height: 1.6; color: #5a6b85; }
+  .lx-tray img { display: block; width: 100%; max-width: 590px; height: auto; border-radius: 8px; }
+  .lx-wide img { display: block; width: 100%; max-width: 600px; height: auto; border-radius: 10px; border: 1px solid var(--lx-line); margin: 0.75rem 0; }
+  @media (min-width: 760px) {
+    .lx-split { grid-template-columns: 400px minmax(0, 1fr); gap: 28px; }
+    .lx-shot { order: 0; }
+  }
 
   .lx-steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; gap: 14px; }
   .lx-steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; align-items: start; }
@@ -459,12 +522,9 @@ const IMG = {
   .lx-more summary:focus-visible { outline: 3px solid var(--lx-cyan); outline-offset: 2px; border-radius: 12px; }
   .lx-more-body { padding: 0 16px 14px; }
   .lx-more-body p:first-child { margin-top: 0; }
+  .lx-more-body > :global(p) { margin-top: 0.6rem; }
   .lx-more-body :global(ol) { margin: 0.5rem 0 0; padding-left: 1.25rem; line-height: 1.8; }
   .lx-more-body :global(li + li) { margin-top: 0.35rem; }
   .lx :global(code) { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.9em; overflow-wrap: anywhere; }
 
-  @media (min-width: 760px) {
-    .lx-split { grid-template-columns: 260px minmax(0, 1fr); gap: 28px; }
-    .lx-shot img { width: 260px; }
-  }
 </style>
