@@ -28,7 +28,7 @@ const DL = `${REL}/download`;
 const CMD = {
   pi: `wget ${DL}/hakobune_arm64.deb\nsudo apt install ./hakobune_arm64.deb`,
   pc: `wget ${DL}/hakobune_amd64.deb\nsudo apt install ./hakobune_amd64.deb`,
-  flat: `curl -LO ${DL}/Hakobune-x86_64.flatpak\nflatpak install --user ./Hakobune-x86_64.flatpak`,
+  flat: `curl -LO \\\n  ${DL}/Hakobune-x86_64.flatpak\nflatpak install --user ./Hakobune-x86_64.flatpak`,
 };
 const CHECK = `wget ${DL}/SHA256SUMS.txt\nsha256sum -c --ignore-missing SHA256SUMS.txt`;
 
@@ -85,7 +85,7 @@ const T = {
         'iPhone・iPad へ送った物は、その端末で Hakobune を開くと届きます。',
       ] },
     ],
-    trayHead: 'Hakobune の場所（帆の船のマーク）',
+    trayHead: '入れたら：Hakobune の場所（帆の船のマーク）',
     trayAlt: 'Raspberry Pi の画面の右上。時計の並びに帆の船のマークがある',
     trayLead: '窓を閉じても、画面の時計の並びで動き続けます。マークを押すとメニューが出ます。',
     trayItems: [
@@ -201,7 +201,7 @@ const T = {
         'Items sent to an iPhone or iPad arrive when you open Hakobune on that device.',
       ] },
     ],
-    trayHead: 'Where Hakobune lives (the sailboat icon)',
+    trayHead: 'After installing: where Hakobune lives (the sailboat icon)',
     trayAlt: 'The top right of a Raspberry Pi screen, with the sailboat icon next to the clock',
     trayLead: 'Hakobune keeps running near the clock when you close the window. Click the icon for the menu.',
     trayItems: [
@@ -268,8 +268,8 @@ const T = {
 };
 // 写真の上の番号の丸（[番号, 左 %, 上 %]）。写真の切り方を変えたら合わせ直す
 const MARK = {
-  ja: { pair: [[2, 92, 31], [3, 38, 82.5]], main: [[1, 93, 19.9], [2, 93, 65.8]], pc: [[1, 61, 52]] },
-  en: { pair: [[2, 92, 31], [3, 38, 85]], main: [[1, 93, 19.9], [2, 93, 65.8]], pc: [[1, 62, 52.7]] },
+  ja: { pair: [[2, 92, 31], [3, 38, 82.5]], main: [[1, 93, 19.9], [2, 93, 65.8]], pc: [[1, 64, 52]] },
+  en: { pair: [[2, 92, 31], [3, 38, 85]], main: [[1, 93, 19.9], [2, 93, 65.8]], pc: [[1, 65, 52.7]] },
 };
 const IMG = {
   ja: { main: jaMain, pair: jaPair, pc: jaPc, more: jaMore, tray: jaTray },
@@ -317,7 +317,7 @@ const IMG = {
               </div>
             ))}
           </div>
-          <p class="lx-small" set:html={t.archHint} />
+          <p class="lx-arch" set:html={t.archHint} />
           <p class="lx-after">{t.afterInstall}</p>
           <div class="lx-more">
             {t.installMore.map((d) => (
@@ -328,7 +328,7 @@ const IMG = {
 
         <section class="lx-card" data-reveal="up" aria-labelledby={`${t.id}-tray`}>
           <h2 id={`${t.id}-tray`}>{t.trayHead}</h2>
-          <figure class="lx-tray"><Image src={im.tray} alt={t.trayAlt} width={590} widths={[590]} sizes="(min-width: 640px) 590px, 90vw" /></figure>
+          <figure class="lx-tray"><Image src={im.tray} alt={t.trayAlt} width={516} widths={[516]} sizes="(min-width: 640px) 400px, 90vw" /></figure>
           <p>{t.trayLead}</p>
           <ul class="lx-points">
             {t.trayItems.map(([h, d]) => <li><strong>{h}</strong><span>{d}</span></li>)}
@@ -485,6 +485,7 @@ const IMG = {
     .lx-os-head .lx-copy { width: 100%; }
     .lx-cmdrow { flex-direction: column; align-items: stretch; }
   }
+  .lx-arch :global(code) { font-weight: 700; color: var(--lx-navy); }
   .lx-after { font-family: var(--font-display); color: var(--lx-navy); }
   .lx-lang[lang="en"] .lx-after { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-weight: 600; }
 
@@ -495,10 +496,10 @@ const IMG = {
   .lx-shot-frame img { display: block; width: 100%; height: auto; }
   .lx-mark { position: absolute; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; background: var(--lx-navy); color: #fff; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(19, 41, 77, 0.45); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 1rem; }
   .lx-qr-sample { position: absolute; left: 15%; top: 31.2%; width: 70%; height: 42%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 12%; font-size: 0.85rem; line-height: 1.6; color: #5a6b85; }
-  .lx-tray img { display: block; width: 100%; max-width: 590px; height: auto; border-radius: 8px; }
+  .lx-tray img { display: block; width: 100%; max-width: 400px; height: auto; border-radius: 8px; }
   .lx-wide img { display: block; width: 100%; max-width: 600px; height: auto; border-radius: 10px; border: 1px solid var(--lx-line); margin: 0.75rem 0; }
   @media (min-width: 760px) {
-    .lx-split { grid-template-columns: 400px minmax(0, 1fr); gap: 28px; }
+    .lx-split { grid-template-columns: 340px minmax(0, 1fr); gap: 28px; }
     .lx-shot { order: 0; }
   }
 
