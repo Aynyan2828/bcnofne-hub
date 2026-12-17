@@ -111,7 +111,7 @@ const T = {
     demoHead: '30 秒で見る Hakobune',
     demoNote: 'iPhone でコピーした文を、押して送って、Windows のパソコンにそのまま貼るまで。',
     demoTitle: 'Hakobune のデモ動画（30 秒）',
-    demoAlt: 'デモ動画の表紙。案内役の AYN と「Hakobune コピーして、送って、貼る。」の文字',
+    demoAlt: 'Hakobune のデモ動画の表紙。案内役の AYN がばんざいしていて、「Hakobune コピーして、送って、貼る。」の文字',
     demoPlay: 'Hakobune のデモ動画を再生',
     demoWatch: 'YouTube で見る',
     linux: 'Linux 版（無料）の入れ方',
@@ -174,7 +174,7 @@ const T = {
     demoHead: 'See Hakobune in 30 seconds',
     demoNote: 'Copy text on an iPhone, tap to send, and paste it straight into a Windows PC.',
     demoTitle: 'Hakobune demo video (30 seconds)',
-    demoAlt: 'Demo video cover: the guide character AYN with the words "Hakobune: copy, send, paste" in Japanese',
+    demoAlt: 'Hakobune demo video cover: the guide character AYN cheering, with the words "Hakobune: copy, send, paste" in Japanese',
     demoPlay: 'Play the Hakobune demo video',
     demoWatch: 'Watch on YouTube',
     linux: 'Get the Linux app (free)',
@@ -257,7 +257,7 @@ const shotOf = (l, k) => ({ copy: shotCopy, sent: shotSent, ipad: shotIpad, win:
           <h2 id={`demo-${t.id}`} data-type>{t.demoHead}</h2>
           <p class="hk-sub">{t.demoNote}</p>
           <div class="hk-demo-video">
-            <ThemeSongVideo vertical videoId={DEMO_ID} title={t.demoTitle} poster={demoPoster} posterAlt={t.demoAlt} playLabel={t.demoPlay} watchLabel={t.demoWatch} />
+            <ThemeSongVideo vertical playLow videoId={DEMO_ID} title={t.demoTitle} poster={demoPoster} posterAlt={t.demoAlt} playLabel={t.demoPlay} watchLabel={t.demoWatch} />
           </div>
         </section>
 
