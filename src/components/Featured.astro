@@ -25,6 +25,10 @@ interface Props {
   demoPoster?: string;
   youtube?: string;
   youtubePoster?: ImageMetadata;
+  /** 動画の題・表紙の説明（2026-12-18。無ければ「◯◯ の紹介ショート」） */
+  videoTitle?: string;
+  videoAlt?: string;
+  playLow?: boolean;
   extraLinks?: { label: string; url: string }[];
   /** 英語トップ用（2026-12-11）。alt や動画のボタンの言葉を英語に */
   lang?: 'ja' | 'en';
@@ -42,6 +46,9 @@ const {
   demoPoster,
   youtube,
   youtubePoster,
+  videoTitle,
+  videoAlt,
+  playLow = false,
   extraLinks = [],
   lang = 'ja',
 } = Astro.props;
@@ -80,10 +87,11 @@ const hookLines = (hook ?? '').split('\n').map((l) => l.trim()).filter(Boolean);
       <ThemeSongVideo
         vertical
         videoId={youtube}
-        title={en ? `${title} trailer` : `${title} の紹介ショート`}
+        playLow={playLow}
+        title={videoTitle ?? (en ? `${title} trailer` : `${title} の紹介ショート`)}
         poster={youtubePoster}
-        posterAlt={en ? `${title} trailer cover` : `${title} の紹介ショートの表紙`}
-        playLabel={en ? `Play the ${title} trailer` : `${title} の紹介ショートを再生`}
+        posterAlt={videoAlt ?? (en ? `${title} trailer cover` : `${title} の紹介ショートの表紙`)}
+        playLabel={videoTitle ? (en ? `Play the ${videoTitle}` : `${videoTitle}を再生`) : (en ? `Play the ${title} trailer` : `${title} の紹介ショートを再生`)}
         watchLabel={en ? 'Watch on YouTube' : 'YouTube で見る'}
       />
     </div>
@@ -224,6 +232,8 @@ const hookLines = (hook ?? '').split('\n').map((l) => l.trim()).filter(Boolean);
     background: #0d1330;
   }
   .feat__art video { width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
+  /* 暗い主役枠の上では「YouTube で見る」を白に（紺地に青字で読めんかった・2026-12-18 品質保証部） */
+  .feat__art :global(.tsv__watch) { color: #fff; }
   /* 舷灯みたいな淡い光（ランタン） */
   .feat__lantern {
     position: absolute;

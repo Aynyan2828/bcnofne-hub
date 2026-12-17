@@ -142,6 +142,9 @@ const logScrolls = recentLogs.length > LOG_WINDOW_ROWS;
           demoPoster={featured.data.demoPoster ? `${base}${featured.data.demoPoster}` : undefined}
           youtube={featured.data.youtube}
           youtubePoster={featured.data.youtubePoster}
+          videoTitle={featured.data.youtubeTitle}
+          videoAlt={featured.data.youtubeAlt}
+          playLow={featured.data.youtubePlayLow}
           extraLinks={featured.data.extraLinks}
         />
       ))}
