@@ -9,6 +9,10 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Footer from '../../components/Footer.astro';
 import Reveal from '../../components/Reveal.astro';
+// 2026-12-18：デモ動画（YouTube ショート・12-16 公開）を最初のカードのすぐ下に。押すまで YouTube は読み込まん
+import ThemeSongVideo from '../../components/ThemeSongVideo.astro';
+import demoPoster from '../../assets/theme/hakobune_demo1.jpg';
+const DEMO_ID = 'cFt78ZNxmKs';
 import icon from '../../assets/app-hakobune-icon.png';
 // 2026-12-14：LP の形に作り直し（図解＝GPT アプリの版画調・Hakobune の案内役と字入り・日本語版だけ（旧：透明水彩・字なし 〜同日）／本物の画面＝シミュレーター iPhone↔iPad・Windows はストア用の画面／Q&A は押すと開く・未公開）
 import zuSteps from '../../assets/hakobune/zu_steps.jpg';
@@ -104,6 +108,12 @@ const T = {
     store: 'App Store でダウンロード（iPhone・iPad）',
     storeWin: 'Microsoft Store で入手（Windows）',
     storeNote: 'Mac 版は審査中です。',
+    demoHead: '30 秒で見る Hakobune',
+    demoNote: 'iPhone でコピーした文を、押して送って、Windows のパソコンにそのまま貼るまで。',
+    demoTitle: 'Hakobune のデモ動画（30 秒）',
+    demoAlt: 'デモ動画の表紙。案内役の AYN と「Hakobune コピーして、送って、貼る。」の文字',
+    demoPlay: 'Hakobune のデモ動画を再生',
+    demoWatch: 'YouTube で見る',
     linux: 'Linux 版（無料）の入れ方',
     winGuide: 'Windows 版の使い方',
     lead: 'iPhone・iPad と Mac・Windows・Linux のパソコンのあいだで、写真・ファイル・コピーした文を、押して送り合うアプリです。',
@@ -161,6 +171,12 @@ const T = {
     store: 'Download on the App Store (iPhone, iPad)',
     storeWin: 'Get it from Microsoft Store (Windows)',
     storeNote: 'The Mac app is in review.',
+    demoHead: 'See Hakobune in 30 seconds',
+    demoNote: 'Copy text on an iPhone, tap to send, and paste it straight into a Windows PC.',
+    demoTitle: 'Hakobune demo video (30 seconds)',
+    demoAlt: 'Demo video cover: the guide character AYN with the words "Hakobune: copy, send, paste" in Japanese',
+    demoPlay: 'Play the Hakobune demo video',
+    demoWatch: 'Watch on YouTube',
     linux: 'Get the Linux app (free)',
     winGuide: 'How to use the Windows app',
     lead: 'Send photos, files and copied text between your iPhone or iPad and your Mac, Windows or Linux computer with a tap.',
@@ -236,6 +252,14 @@ const shotOf = (l, k) => ({ copy: shotCopy, sent: shotSent, ipad: shotIpad, win:
           {ZU[t.id]?.devices && <figure class="hk-zu-fig"><Image src={ZU[t.id].devices} alt={ZU_ALT[t.id].devices} widths={[640, 960, 1440]} sizes="(max-width: 880px) 100vw, 840px" class="hk-zu" loading="eager" /><figcaption><a class="hk-zu-more" href={ZU[t.id].devices.src} target="_blank" rel="noopener">{t.zuOpen}</a></figcaption></figure>}
           {ZU[t.id]?.devices && <p class="hk-sub">{t.devNote}</p>}
         </header>
+
+        <section data-reveal="up" class="hk-block hk-demo" aria-labelledby={`demo-${t.id}`}>
+          <h2 id={`demo-${t.id}`} data-type>{t.demoHead}</h2>
+          <p class="hk-sub">{t.demoNote}</p>
+          <div class="hk-demo-video">
+            <ThemeSongVideo vertical videoId={DEMO_ID} title={t.demoTitle} poster={demoPoster} posterAlt={t.demoAlt} playLabel={t.demoPlay} watchLabel={t.demoWatch} />
+          </div>
+        </section>
 
         <section data-reveal="up" class="hk-block" aria-labelledby={`ba-${t.id}`}>
           <h2 id={`ba-${t.id}`} data-type>{t.baHead}</h2>
@@ -448,6 +472,10 @@ const shotOf = (l, k) => ({ copy: shotCopy, sent: shotSent, ipad: shotIpad, win:
   .hk-plan-main { border: 2px solid var(--hk-cyan); }
   .hk-sub { font-size: 0.95rem; line-height: 1.75; }
   @media (min-width: 900px) { .hk-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 28px; align-items: start; } .hk-hero > .hk-title, .hk-hero > .hk-lead, .hk-hero > .hk-store, .hk-hero > .hk-sub { grid-column: 1; } .hk-hero > .hk-zu-fig { grid-column: 2; grid-row: 1 / span 4; margin: 0; } .hk-hero .hk-title { flex-wrap: wrap; } }
+
+  .hk-demo { text-align: center; }
+  .hk-demo .hk-sub { margin: 0 auto 1rem; max-width: 34em; }
+  .hk-demo-video { width: min(100%, 320px); margin: 0 auto; }
 
   .hk-faq { display: grid; gap: 10px; }
   .hk-faq details { border: 1px solid var(--hk-line); border-radius: 12px; background: #fff; }

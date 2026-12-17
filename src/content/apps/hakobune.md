@@ -11,6 +11,9 @@ cta: どんなアプリか見る
 # 2026-12-16：iPhone・iPad 版の配信開始で price を「基本無料」に（旧：近日公開 〜2026-12-16）。url は /hakobune/ のまま（マーケティング URL と同じ）。
 # order 0 ＝ 主役枠の先頭（2026-12-11 マスター「時化らっちょとダブルで主役、Hakobune に力入れたい」）。
 order: 0
+# 2026-12-18：12-16 に YouTube ショートに出したデモ動画（30 秒）を主役枠に。表紙はその動画の 23 秒目のコマ（AYN と Hakobune の名前）
+youtube: cFt78ZNxmKs
+youtubePoster: ../../assets/theme/hakobune_demo1.jpg
 status: active
 appId: hakobune
 tagline: iPhone とパソコンのあいだで、押して送る
