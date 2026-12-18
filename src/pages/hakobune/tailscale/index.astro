@@ -15,10 +15,11 @@ import enRoute from '../../../assets/hakobune/windows/en_route.png';
 import macHome from '../../../assets/hakobune/tailscale/mac_home_ja.png';
 import macRoute from '../../../assets/hakobune/tailscale/mac_route_ja.png';
 import macHomeEn from '../../../assets/hakobune/tailscale/mac_home_en.png';
+import macRouteEn from '../../../assets/hakobune/tailscale/mac_route_en.png';
 import phoneJa from '../../../assets/hakobune/tailscale/iphone_remote_ja.png';
 import phoneEn from '../../../assets/hakobune/tailscale/iphone_remote_en.png';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-// 2026-12-18：Mac の節に Mac の窓 2 枚（英語の節は窓の 1 枚目だけ英語版・QR の窓の英語版は撮り直し待ち）と iPhone の「外から送る」カード（日英）の写真を足した（見本のデータ・QR は空き枠）。
+// 2026-12-18：Mac の節に Mac の窓 2 枚（英語の節は英語版の 2 枚・QR の窓の英語版は文切れを直して撮り直した物）と iPhone の「外から送る」カード（日英）の写真を足した（見本のデータ・QR は空き枠）。
 // 2026-12-16：Linux・Windows の使い方ページと同じカードの形（lx-*）にして、Windows の節に画面の写真（見本のデータ・QR は伏せ）を足した（旧：紙 1 枚に文だけ 〜2026-12-16）。文言は変えとらん。
 ---
 <BaseLayout title="Hakobune 外から送る（Tailscale）のはじめ方 / Send from anywhere" description="Hakobune の「外から送る」（Pro・Hakobune Fleet）を、ご自身で設定した Tailscale のネットワークで Mac・Windows・Linux に使うはじめ方（日本語・English）。">
@@ -129,6 +130,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>Turn off Wi-Fi on your iPhone and tap "Send a Test Line". When it says it was delivered remotely via Tailscale, you are ready.</li>
         </ol>
         <figure class="ts-shot"><div class="ts-frame"><Image src={macHomeEn} alt="The Hakobune window on Mac. The Send from anywhere (Pro / Hakobune Fleet) section has the Give Remote Route to iPhone/iPad (QR)… button" width={380} /></div><figcaption>The Send from anywhere section of the Hakobune window</figcaption></figure>
+        <figure class="ts-shot"><div class="ts-frame"><Image src={macRouteEn} alt="The Remote Route window in Hakobune for Mac, with the place for the QR code (shown empty on this page) and a Copy Link button" width={400} /></div><figcaption>The QR window that opens (scan it with your iPhone; the QR code is hidden on this page)</figcaption></figure>
         <figure class="ts-shot"><div class="ts-frame ts-phone"><Image src={phoneEn} alt="The Send from anywhere card in Hakobune on iPhone, with the steps and the Scan Route QR Code and Enter Manually buttons" width={300} widths={[300, 600]} sizes="(min-width: 640px) 260px, 70vw" /></div><figcaption>Tap "Scan Route QR Code" in the Send from anywhere card on your iPhone</figcaption></figure>
         <p>If you cannot scan the QR code, tap "Enter Manually" on your iPhone and type your Mac's name (ending in .ts.net) as shown in the Tailscale app on your Mac.</p>
         </section>
