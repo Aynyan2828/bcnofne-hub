@@ -12,7 +12,12 @@ import jaRow from '../../../assets/hakobune/windows/ja_tsrow.png';
 import jaRoute from '../../../assets/hakobune/windows/ja_route.png';
 import enRow from '../../../assets/hakobune/windows/en_tsrow.png';
 import enRoute from '../../../assets/hakobune/windows/en_route.png';
+import macHome from '../../../assets/hakobune/tailscale/mac_home_ja.png';
+import macRoute from '../../../assets/hakobune/tailscale/mac_route_ja.png';
+import phoneJa from '../../../assets/hakobune/tailscale/iphone_remote_ja.png';
+import phoneEn from '../../../assets/hakobune/tailscale/iphone_remote_en.png';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// 2026-12-18：Mac の節に Mac の窓 2 枚（日本語だけ・英語の節には入れん）と iPhone の「外から送る」カード（日英）の写真を足した（見本のデータ・QR は空き枠）。
 // 2026-12-16：Linux・Windows の使い方ページと同じカードの形（lx-*）にして、Windows の節に画面の写真（見本のデータ・QR は伏せ）を足した（旧：紙 1 枚に文だけ 〜2026-12-16）。文言は変えとらん。
 ---
 <BaseLayout title="Hakobune 外から送る（Tailscale）のはじめ方 / Send from anywhere" description="Hakobune の「外から送る」（Pro・Hakobune Fleet）を、ご自身で設定した Tailscale のネットワークで Mac・Windows・Linux に使うはじめ方（日本語・English）。">
@@ -45,6 +50,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <li>iPhone の Hakobune の「外から送る」カードで「道の QR を読む」を押して、Mac の QR を読みます。</li>
         <li>iPhone の Wi-Fi を切って「試しに 1 行送る」を押します。「外から（Tailscale の道で）届いたよ」と出たら準備完了です。</li>
       </ol>
+      <figure class="ts-shot"><div class="ts-frame"><Image src={macHome} alt="Mac の Hakobune の窓。「外から送る（Pro・Hakobune Fleet）」の欄に「外からの道を iPhone・iPad に渡す（QR）…」のボタンがある" width={380} /></div><figcaption>Hakobune の窓の「外から送る」欄</figcaption></figure>
+      <figure class="ts-shot"><div class="ts-frame"><Image src={macRoute} alt="Mac の Hakobune の「外から送る道」の窓。QR コードの場所（このページでは空き枠）と「リンクをコピー」のボタンがある" width={400} /></div><figcaption>出てくる QR の窓（iPhone で読む・このページでは QR を伏せています）</figcaption></figure>
+      <figure class="ts-shot"><div class="ts-frame ts-phone"><Image src={phoneJa} alt="iPhone の Hakobune の「外から送る」カード。手順と「道の QR を読む」「手で入れる」のボタンがある" width={300} widths={[300, 600]} sizes="(min-width: 640px) 260px, 70vw" /></div><figcaption>iPhone の「外から送る」カードで「道の QR を読む」を押す</figcaption></figure>
       <p>QR が読めない時は、iPhone の「手で入れる」に、Mac の Tailscale アプリに表示されているこの Mac の名前（〜.ts.net）を入れてください。</p>
         </section>
         <section class="os-tabs__panel os-tabs__panel--win" id="windows" aria-label="Windows">
@@ -119,6 +127,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <li>On your iPhone, in the Send from Anywhere card in Hakobune, tap "Scan Route QR Code" and scan the code on your Mac.</li>
           <li>Turn off Wi-Fi on your iPhone and tap "Send a Test Line". When it says it was delivered remotely via Tailscale, you are ready.</li>
         </ol>
+        <figure class="ts-shot"><div class="ts-frame ts-phone"><Image src={phoneEn} alt="The Send from anywhere card in Hakobune on iPhone, with the steps and the Scan Route QR Code and Enter Manually buttons" width={300} widths={[300, 600]} sizes="(min-width: 640px) 260px, 70vw" /></div><figcaption>Tap "Scan Route QR Code" in the Send from anywhere card on your iPhone</figcaption></figure>
         <p>If you cannot scan the QR code, tap "Enter Manually" on your iPhone and type your Mac's name (ending in .ts.net) as shown in the Tailscale app on your Mac.</p>
         </section>
         <section class="os-tabs__panel os-tabs__panel--win" id="en-windows" aria-label="Windows">
@@ -289,6 +298,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .ts-wide img { display: block; width: 100%; max-width: 460px; height: auto; border-radius: 10px; border: 1px solid var(--lx-line); }
   .ts-frame { position: relative; width: 100%; max-width: 320px; border-radius: 10px; border: 1px solid var(--lx-line); overflow: hidden; box-shadow: 0 8px 22px -14px rgba(19, 41, 77, 0.5); }
   .ts-frame img { display: block; width: 100%; height: auto; }
+  .ts-frame.ts-phone { max-width: 260px; border-radius: 22px; }
   .ts-qr { position: absolute; left: 19.2%; width: 61.4%; height: 31.6%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 8%; font-size: 0.8rem; line-height: 1.6; color: #5a6b85; }
   .lx figcaption { font-size: 0.85rem; opacity: 0.85; margin-top: 0.35rem; }
 </style>
