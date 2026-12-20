@@ -17,7 +17,7 @@ const T = lang === 'en' ? { on: 'Guitar on', off: 'Guitar off' } : { on: 'ギタ
 <div class="gstr" data-gstr data-on={T.on} data-off={T.off} hidden>
   <canvas class="gstr__canvas" aria-hidden="true"></canvas>
   <div class="gstr__touch" aria-hidden="true"></div>
-  <button class="gstr__btn" type="button" aria-pressed="false">
+  <button class="gstr__btn" type="button">
     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M11 5 6.5 9H3v6h3.5L11 19Z" /><path class="gstr__wave" d="M15 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" /><path class="gstr__mute" d="m15.5 9.5 5 5m0-5-5 5" />
     </svg>
@@ -46,21 +46,25 @@ const T = lang === 'en' ? { on: 'Guitar on', off: 'Guitar off' } : { on: 'ギタ
         const strings = mountGlassStrings(canvas, () => guitar, touch);
         document.documentElement.classList.add('has-gstr');
         let refused = false; // 自分で消した人には、さわっても鳴らさん
+        let waiting = false; // 音を読み込み中
         const show = () => {
-          btn.setAttribute('aria-pressed', String(!!guitar?.on));
+          btn.toggleAttribute('data-sound', !!guitar?.on);
           label.textContent = (guitar?.on ? root.dataset.on : root.dataset.off) ?? '';
         };
         const turnOn = async () => {
           guitar ??= new Guitar();
-          try { await guitar.enable(); strings.hello(); } catch (err) { console.warn('[GlassStrings] 音が読めんかった', err); }
+          waiting = true;
+          try { await guitar.enable(); if (refused) guitar.disable(); else strings.hello(); } catch (err) { console.warn('[GlassStrings] 音が読めんかった', err); }
+          waiting = false;
           show();
         };
         touch.addEventListener('pointerdown', () => { if (!refused) { guitar ??= new Guitar(); guitar.load().catch(() => {}); } });
         btn.addEventListener('click', async () => {
-          if (guitar?.on) { guitar.disable(); refused = true; show(); }
+          if (waiting) refused = !refused; // 読み込み中にもう一度押したら取りやめ
+          else if (guitar?.on) { guitar.disable(); refused = true; show(); }
           else { refused = false; await turnOn(); }
         });
-        touch.addEventListener('pointerup', () => { if (!guitar?.on && !refused) void turnOn(); });
+        touch.addEventListener('pointerup', () => { if (!guitar?.on && !refused && !waiting) void turnOn(); });
       } catch (err) {
         root.hidden = true; // WebGL が使えん等。航路レールは今までどおり
         console.warn('[GlassStrings] 表示できんかった', err);
@@ -120,8 +124,8 @@ const T = lang === 'en' ? { on: 'Guitar on', off: 'Guitar off' } : { on: 'ギタ
   }
   .gstr__btn:focus-visible { outline: 3px solid var(--c-purple); outline-offset: 2px; }
   .gstr__wave { display: none; }
-  .gstr__btn[aria-pressed='true'] .gstr__wave { display: inline; }
-  .gstr__btn[aria-pressed='true'] .gstr__mute { display: none; }
+  .gstr__btn[data-sound] .gstr__wave { display: inline; }
+  .gstr__btn[data-sound] .gstr__mute { display: none; }
   .gstr__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   /* 本文を帯のぶんだけ右へ逃がす。最初から空けておく＝読み込み後にガタッと動かん */
@@ -132,12 +136,17 @@ const T = lang === 'en' ? { on: 'Guitar on', off: 'Guitar off' } : { on: 'ギタ
   @media (min-width: 1240px) {
     .gstr__canvas { left: calc(clamp(14px, 2.4vw, 34px) + 6px - var(--w) / 2); }
     .gstr__touch { display: none; }
+    /* 現在地の名前がガラスに重ならんよう右へ逃がす */
+    :global(html.has-gstr .rail .rail__stop a) { gap: 1.3rem; }
+  }
+  /* 大きいタブレットの横向き：指でも鳴らせるように。航路の点は上に出て今までどおり押せる */
+  @media (min-width: 1240px) and (hover: none) {
+    .gstr__touch { display: block; z-index: 18; width: 76px; }
   }
   @media (min-width: 1380px) {
     .gstr__canvas { --w: 92px; }
-    .gstr__btn { width: auto; height: auto; min-height: 36px; padding: 0.35rem 0.85rem; }
+    .gstr__btn { width: auto; height: auto; min-height: 44px; padding: 0.35rem 0.85rem; }
     .gstr__label { position: static; width: auto; height: auto; clip-path: none; }
-    /* 現在地の名前がガラスに重ならんよう右へ逃がす */
     :global(html.has-gstr .rail .rail__stop a) { gap: 2.2rem; }
   }
 </style>
