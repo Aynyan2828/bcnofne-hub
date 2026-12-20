@@ -5,6 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import VoyagerCounter from '../components/VoyagerCounter.astro';
 import VoyageRail from '../components/VoyageRail.astro';
+import GlassStrings from '../components/GlassStrings.astro';
 import AynNavigator from '../components/AynNavigator.astro';
 import LazyVideos from '../components/LazyVideos.astro';
 import LatestVideo from '../components/LatestVideo.astro';
@@ -76,6 +77,7 @@ const logScrolls = recentLogs.length > LOG_WINDOW_ROWS;
 ]}>
   <LangSwitch />
   <VoyageRail />
+  <GlassStrings />
   <Hero />
   <VoyagerCounter />
   <main id="main">

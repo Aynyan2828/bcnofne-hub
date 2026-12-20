@@ -1,0 +1,105 @@
+---
+/**
+ * ガラスの弦（GlassStrings）— 左端の縦の航路に、ガラスの棒をらせんにずらっと並べる。
+ * さわるとギターの音（はじめは消音。下のボタンを押した人だけ鳴る）。
+ *
+ * - 出すのは 1380px 以上（それより狭いと港の名前が本文のカードにかぶる。航路レールだけは 1240px から）
+ * - three.js はその幅の時だけ、ページが落ち着いてから読む＝スマホは 1 バイトも読まん
+ * - 飾りなので読み上げからは隠す。WebGL が無い・JS が無い時は何も出ん
+ */
+interface Props { lang?: 'ja' | 'en' }
+const { lang = 'ja' } = Astro.props;
+const T = lang === 'en' ? { on: 'Guitar on', off: 'Guitar off' } : { on: 'ギター オン', off: 'ギター オフ' };
+---
+<div class="gstr" data-gstr data-on={T.on} data-off={T.off} hidden>
+  <canvas class="gstr__canvas" aria-hidden="true"></canvas>
+  <button class="gstr__btn" type="button" aria-pressed="false">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M11 5 6.5 9H3v6h3.5L11 19Z" /><path class="gstr__wave" d="M15 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" /><path class="gstr__mute" d="m15.5 9.5 5 5m0-5-5 5" />
+    </svg>
+    <span data-gstr-label>{T.off}</span>
+  </button>
+</div>
+
+<script>
+  (() => {
+    const root = document.querySelector<HTMLElement>('[data-gstr]');
+    if (!root) return;
+    const canvas = root.querySelector('canvas')!;
+    const btn = root.querySelector<HTMLButtonElement>('button')!;
+    const label = root.querySelector<HTMLElement>('[data-gstr-label]')!;
+    const wide = matchMedia('(min-width: 1380px)');
+    let started = false;
+
+    const start = async () => {
+      if (started || !wide.matches) return;
+      if ((navigator as any).connection?.saveData) return;
+      started = true;
+      try {
+        const { mountGlassStrings, Guitar } = await import('../lib/glassStrings');
+        let guitar: InstanceType<typeof Guitar> | null = null;
+        root.hidden = false;
+        const strings = mountGlassStrings(canvas, () => guitar);
+        document.documentElement.classList.add('has-gstr');
+        btn.addEventListener('click', async () => {
+          guitar ??= new Guitar();
+          if (guitar.on) guitar.disable();
+          else { await guitar.enable(); strings.strum(); }
+          btn.setAttribute('aria-pressed', String(guitar.on));
+          label.textContent = (guitar.on ? root.dataset.on : root.dataset.off) ?? '';
+        });
+      } catch (err) {
+        root.hidden = true; // WebGL が使えん等。航路レールは今までどおり
+        console.warn('[GlassStrings] 表示できんかった', err);
+      }
+    };
+    const later = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 3000 }) : setTimeout(start, 800));
+    if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
+    wide.addEventListener('change', start);
+  })();
+</script>
+
+<style>
+  .gstr { display: none; }
+  .gstr[hidden] { display: none !important; }
+  @media (min-width: 1380px) {
+    .gstr { display: block; }
+    .gstr__canvas {
+      /* 真ん中が航路の線（VoyageRail の left + 6px）に重なる */
+      --w: 92px;
+      position: fixed;
+      top: 0;
+      left: calc(clamp(14px, 2.4vw, 34px) + 6px - var(--w) / 2);
+      width: var(--w);
+      height: 100vh;
+      z-index: 19;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(180deg, transparent, #000 9%, #000 78%, transparent 88%);
+      mask-image: linear-gradient(180deg, transparent, #000 9%, #000 78%, transparent 88%);
+    }
+    .gstr__btn {
+      position: fixed;
+      left: 0.8rem;
+      bottom: 3.9rem;
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 36px;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--c-line);
+      background: rgba(255, 255, 255, 0.86);
+      color: var(--c-ink);
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .gstr__btn:focus-visible { outline: 3px solid var(--c-purple); outline-offset: 2px; }
+    .gstr__wave { display: none; }
+    .gstr__btn[aria-pressed='true'] .gstr__wave { display: inline; }
+    .gstr__btn[aria-pressed='true'] .gstr__mute { display: none; }
+    /* 現在地の名前がガラスに重ならんよう右へ逃がす */
+    :global(html.has-gstr .rail .rail__stop a) { gap: 2.2rem; }
+  }
+</style>
