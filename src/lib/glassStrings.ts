@@ -10,6 +10,17 @@ import {
   Matrix4, Euler, Quaternion, Vector3, OrthographicCamera, Scene, ShaderMaterial, WebGLRenderer,
 } from 'three';
 import { INTRO } from './rokugenIntro';
+import { MIDNIGHT } from './midnightIntro';
+
+/** クリスマスの時期（見とる人の時計で 12/1〜12/25）。期間を変える時はここだけ */
+const XMAS = { month: 12, from: 1, to: 25 };
+/** ふだんは「6弦と僕の船」、クリスマスの時期だけ「Midnight Volume」。
+    確かめる時は URL に ?intro=xmas か ?intro=default を付ける */
+export const songFor = (d: Date, force: string | null = null) => {
+  const xmas = d.getMonth() + 1 === XMAS.month && d.getDate() >= XMAS.from && d.getDate() <= XMAS.to;
+  return (force === 'xmas' || (xmas && force !== 'default')) ? { notes: MIDNIGHT, bells: true } : { notes: INTRO, bells: false };
+};
+const SONG = songFor(new Date(), new URLSearchParams(location.search).get('intro'));
 
 const PER_TURN = 20;        // らせん 1 周の本数（音の並びもこれで 1 周＝継ぎ目なし）
 /** 棒の間・太さの半分・長さ（px）。広い画面用と、端に細く出すスマホ用 */
@@ -23,7 +34,7 @@ const SCROLL_TO_PHASE = 1 / 70; // 何 px スクロールで 1 本ぶん進む�
 
 /** 鳴らす順番の n 番目の音の高さ → 色（低い音は青、高い音は桃） */
 const hueOf = (step: number) => {
-  const top = INTRO[step][1][INTRO[step][1].length - 1];
+  const top = SONG.notes[step][1][SONG.notes[step][1].length - 1];
   return (0.53 + ((top - 48) / 38) * 0.45) % 1;
 };
 
@@ -75,6 +86,14 @@ export class Guitar {
     for (let i = 0; i < len; i++) peak = Math.max(peak, Math.abs(y[i]));
     const fade = Math.floor(sr * 0.3);
     for (let i = 0; i < len; i++) y[i] *= (0.8 / peak) * Math.min(1, (len - i) / fade, (i + 1) / 40);
+    if (SONG.bells && midi >= 78) {
+      // Midnight Volume の高い旋律はグロッケン：ギターにうすく鐘の音を重ねる
+      for (let i = 0; i < len; i++) {
+        const t = i / sr;
+        const bell = Math.sin(2 * Math.PI * f * t) * Math.exp(-t * 2.4) + 0.35 * Math.sin(2 * Math.PI * f * 2.76 * t) * Math.exp(-t * 7);
+        y[i] = y[i] * 0.5 + bell * 0.34 * Math.min(1, (len - i) / fade, (i + 1) / 60);
+      }
+    }
     this.bufs.set(midi, buf);
     return buf;
   }
@@ -83,7 +102,7 @@ export class Guitar {
   async enable() {
     this.on = true;
     await this.ctx.resume();
-    for (const [, notes] of INTRO) notes.forEach((m) => this.buffer(m)); // 先に作っておく＝なでた時に遅れん
+    for (const [, notes] of SONG.notes) notes.forEach((m) => this.buffer(m)); // 先に作っておく＝なでた時に遅れん
   }
   disable() {
     this.on = false;
@@ -91,7 +110,7 @@ export class Guitar {
   }
   /** 曲の step 番目を鳴らす（和音は低い弦から少しずらして、はじいた感じに） */
   play(step: number, level = 1) {
-    const notes = INTRO[step][1];
+    const notes = SONG.notes[step][1];
     notes.forEach((m, k) => this.note(m, k * 0.012, level / Math.sqrt(notes.length)));
   }
   private note(midi: number, when: number, level: number) {
@@ -244,7 +263,7 @@ export function mountGlassStrings(canvas: HTMLCanvasElement, getGuitar: () => Gu
     lastHit = now;
     struck.set(i, { at: now, hue: hueOf(step) });
     getGuitar()?.play(step, 0.8 + Math.random() * 0.2);
-    step = (step + 1) % INTRO.length;
+    step = (step + 1) % SONG.notes.length;
     wake();
   };
 
