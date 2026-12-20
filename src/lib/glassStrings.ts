@@ -9,19 +9,22 @@ import {
   CapsuleGeometry, Color, DynamicDrawUsage, InstancedBufferAttribute, InstancedMesh,
   Matrix4, Euler, Quaternion, Vector3, OrthographicCamera, Scene, ShaderMaterial, WebGLRenderer,
 } from 'three';
+import { INTRO } from './rokugenIntro';
 
 const PER_TURN = 20;        // らせん 1 周の本数（音の並びもこれで 1 周＝継ぎ目なし）
-const GAP = 25;             // 棒と棒の間（px）
-const RADIUS = 8.5;         // 棒の太さの半分（px）
-const LENGTH = 74;          // 棒の長さ（px・両端の丸み込み）
+/** 棒の間・太さの半分・長さ（px）。広い画面用と、端に細く出すスマホ用 */
+const SIZES = {
+  wide: { GAP: 25, RADIUS: 8.5, LENGTH: 74 },
+  slim: { GAP: 17, RADIUS: 5.6, LENGTH: 34 },
+};
+const RESTART_MS = 4000;    // これだけ手が止まったら、次は曲の頭から
 const TILT = 0.2;           // らせんに沿う傾き
 const SCROLL_TO_PHASE = 1 / 70; // 何 px スクロールで 1 本ぶん進むか
 
-/** G メジャーペンタ（開放弦の響きに寄せた 11 音）。行って戻る並びで 20 本 */
-const MIDI = [43, 47, 50, 52, 55, 57, 59, 62, 64, 67, 69];
-const noteOf = (i: number) => {
-  const k = ((i % PER_TURN) + PER_TURN) % PER_TURN;
-  return k <= 10 ? k : PER_TURN - k;
+/** 鳴らす順番の n 番目の音の高さ → 色（低い音は青、高い音は桃） */
+const hueOf = (step: number) => {
+  const top = INTRO[step][1][INTRO[step][1].length - 1];
+  return (0.53 + ((top - 48) / 38) * 0.45) % 1;
 };
 
 /* ── ギターの音（Karplus-Strong：はじいた弦の計算。音のファイルは使わん） ── */
@@ -45,11 +48,11 @@ export class Guitar {
     this.out.connect(body).connect(soft).connect(comp).connect(this.ctx.destination);
   }
 
-  private buffer(n: number) {
-    const hit = this.bufs.get(n);
+  private buffer(midi: number) {
+    const hit = this.bufs.get(midi);
     if (hit) return hit;
     const sr = this.ctx.sampleRate;
-    const f = 440 * 2 ** ((MIDI[n] - 69) / 12);
+    const f = 440 * 2 ** ((midi - 69) / 12);
     const len = Math.floor(sr * 2.6);
     const buf = this.ctx.createBuffer(1, len, sr);
     const y = buf.getChannelData(0);
@@ -72,25 +75,35 @@ export class Guitar {
     for (let i = 0; i < len; i++) peak = Math.max(peak, Math.abs(y[i]));
     const fade = Math.floor(sr * 0.3);
     for (let i = 0; i < len; i++) y[i] *= (0.8 / peak) * Math.min(1, (len - i) / fade, (i + 1) / 40);
-    this.bufs.set(n, buf);
+    this.bufs.set(midi, buf);
     return buf;
   }
 
-  async enable() { await this.ctx.resume(); this.on = true; }
+  /** ★iPhone は「指を離した時・押した時」の中で呼ばんと音が出ん */
+  async enable() {
+    this.on = true;
+    await this.ctx.resume();
+    for (const [, notes] of INTRO) notes.forEach((m) => this.buffer(m)); // 先に作っておく＝なでた時に遅れん
+  }
   disable() {
     this.on = false;
     for (const v of this.voices) v.gain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
   }
-  play(bar: number, when = 0, level = 1) {
+  /** 曲の step 番目を鳴らす（和音は低い弦から少しずらして、はじいた感じに） */
+  play(step: number, level = 1) {
+    const notes = INTRO[step][1];
+    notes.forEach((m, k) => this.note(m, k * 0.012, level / Math.sqrt(notes.length)));
+  }
+  private note(midi: number, when: number, level: number) {
     if (!this.on || this.ctx.state !== 'running') return;
     const src = this.ctx.createBufferSource();
-    src.buffer = this.buffer(noteOf(bar));
+    src.buffer = this.buffer(midi);
     const gain = this.ctx.createGain();
     gain.gain.value = level;
     src.connect(gain).connect(this.out);
     const v = { src, gain };
     this.voices.push(v);
-    if (this.voices.length > 12) {
+    if (this.voices.length > 14) {
       const old = this.voices.shift()!;
       old.gain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.03);
       old.src.stop(this.ctx.currentTime + 0.2);
@@ -102,11 +115,12 @@ export class Guitar {
 
 /* ── 見た目 ── */
 const VERT = /* glsl */ `
+  uniform float uHalf;
   attribute vec3 aTint; attribute float aGlow;
   varying vec3 vN; varying vec3 vTint; varying float vGlow; varying float vAxis;
   void main() {
     vN = normalize(mat3(instanceMatrix) * normal);
-    vTint = aTint; vGlow = aGlow; vAxis = position.y / ${(LENGTH / 2).toFixed(1)};
+    vTint = aTint; vGlow = aGlow; vAxis = position.y / uHalf;
     gl_Position = projectionMatrix * viewMatrix * instanceMatrix * vec4(position, 1.0);
   }`;
 const FRAG = /* glsl */ `
@@ -127,20 +141,23 @@ const FRAG = /* glsl */ `
     gl_FragColor = vec4(min(col, 1.0) * a, a);
   }`;
 
-export function mountGlassStrings(canvas: HTMLCanvasElement, getGuitar: () => Guitar | null) {
+export function mountGlassStrings(canvas: HTMLCanvasElement, getGuitar: () => Guitar | null, touch: HTMLElement) {
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
   renderer.setClearColor(0x000000, 0);
   const scene = new Scene();
   const cam = new OrthographicCamera(0, 1, 0, -1, -200, 200);
 
-  const MAX = 100;
-  const geo = new CapsuleGeometry(RADIUS, LENGTH - RADIUS * 2, 8, 18);
+  const MAX = 160;
+  const slimNow = () => canvas.clientWidth < 60;
+  let { GAP, RADIUS, LENGTH } = slimNow() ? SIZES.slim : SIZES.wide;
+  const makeGeo = () => new CapsuleGeometry(RADIUS, LENGTH - RADIUS * 2, 8, 18);
+  let geo = makeGeo();
   const tint = new InstancedBufferAttribute(new Float32Array(MAX * 3), 3).setUsage(DynamicDrawUsage);
   const glowAttr = new InstancedBufferAttribute(new Float32Array(MAX), 1).setUsage(DynamicDrawUsage);
-  geo.setAttribute('aTint', tint);
-  geo.setAttribute('aGlow', glowAttr);
-  const mat = new ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, transparent: true, premultipliedAlpha: true });
+  const dress = () => { geo.setAttribute('aTint', tint); geo.setAttribute('aGlow', glowAttr); };
+  dress();
+  const mat = new ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: { uHalf: { value: LENGTH / 2 } }, transparent: true, premultipliedAlpha: true });
   const mesh = new InstancedMesh(geo, mat, MAX);
   mesh.frustumCulled = false;
   scene.add(mesh);
@@ -148,7 +165,7 @@ export function mountGlassStrings(canvas: HTMLCanvasElement, getGuitar: () => Gu
   let W = 0, H = 0, count = 0;
   let phase = scrollY * SCROLL_TO_PHASE, target = phase;
   /** 棒の通し番号 → はじいた時刻。番号は無限に続くけん、巡回しても光が飛び移らん */
-  const struck = new Map<number, number>();
+  const struck = new Map<number, { at: number; hue: number }>();
   const m = new Matrix4(), q = new Quaternion(), e = new Euler(0, 0, 0, 'YXZ');
   const p = new Vector3(), one = new Vector3(1, 1, 1), c = new Color();
   const lay = new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), Math.PI / 2);
@@ -159,15 +176,14 @@ export function mountGlassStrings(canvas: HTMLCanvasElement, getGuitar: () => Gu
     for (let k = 0; k < count; k++) {
       const i = first + k;
       const y = (i - phase) * GAP;
-      const t0 = struck.has(i) ? (now - struck.get(i)!) / 1000 : 9;
-      const t = t0 < 0 ? 9 : t0; // 順番待ち（ジャランの途中）はまだ光らせん
+      const t = struck.has(i) ? (now - struck.get(i)!.at) / 1000 : 9;
       const swing = still.matches ? 0 : Math.sin(t * 34) * Math.exp(-t * 4.2) * 0.16;
       e.set(0, angle(i), TILT + swing);
       q.setFromEuler(e).multiply(lay);
       m.compose(p.set(W / 2, -y, 0), q, one);
       mesh.setMatrixAt(k, m);
       glowAttr.setX(k, Math.exp(-t * 1.5));
-      c.setHSL((0.53 + noteOf(i) * 0.043) % 1, 0.82, 0.66);
+      c.setHSL(struck.get(i)?.hue ?? 0.6, 0.82, 0.66);
       tint.setXYZ(k, c.r, c.g, c.b);
     }
     mesh.count = count;
@@ -184,7 +200,7 @@ export function mountGlassStrings(canvas: HTMLCanvasElement, getGuitar: () => Gu
     last = now;
     phase += (target - phase) * (1 - Math.exp(-dt * 7));
     if (Math.abs(target - phase) < 0.002) phase = target;
-    for (const [i, t] of struck) if (now - t > 3500) struck.delete(i);
+    for (const [i, v] of struck) if (now - v.at > 3500) struck.delete(i);
     draw(now);
     if (phase !== target || struck.size) wake();
   };
@@ -198,6 +214,12 @@ export function mountGlassStrings(canvas: HTMLCanvasElement, getGuitar: () => Gu
     if (w === W && h === H) return;
     W = w; H = h;
     if (!W) return;
+    const size = slimNow() ? SIZES.slim : SIZES.wide;
+    if (size.LENGTH !== LENGTH) { // 画面の回転・幅の変更
+      ({ GAP, RADIUS, LENGTH } = size);
+      geo.dispose(); geo = makeGeo(); dress();
+      mesh.geometry = geo; mat.uniforms.uHalf.value = LENGTH / 2;
+    }
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.setSize(W, H, false);
     cam.right = W; cam.bottom = -H; cam.updateProjectionMatrix();
@@ -213,9 +235,16 @@ export function mountGlassStrings(canvas: HTMLCanvasElement, getGuitar: () => Gu
   }, { passive: true });
   document.addEventListener('visibilitychange', wake);
 
-  const strike = (i: number, when = 0) => {
-    struck.set(i, performance.now() + when * 1000);
-    getGuitar()?.play(i, when, 0.75 + Math.random() * 0.25);
+  /* どの棒からさわっても、さわった順に前奏が 1 音ずつ進む。
+     手が止まったら頭へ戻る＝次に来た人も最初から聞ける */
+  let step = 0, lastHit = -1e9;
+  const strike = (i: number) => {
+    const now = performance.now();
+    if (now - lastHit > RESTART_MS) step = 0;
+    lastHit = now;
+    struck.set(i, { at: now, hue: hueOf(step) });
+    getGuitar()?.play(step, 0.8 + Math.random() * 0.2);
+    step = (step + 1) % INTRO.length;
     wake();
   };
 
@@ -224,34 +253,54 @@ export function mountGlassStrings(canvas: HTMLCanvasElement, getGuitar: () => Gu
   const barAt = (x: number, y: number) => {
     const i = Math.round(y / GAP + phase);
     const half = Math.max(RADIUS, Math.abs(Math.cos(angle(i))) * (LENGTH / 2)) + 3;
+    if (slimNow()) return x <= W + 10 ? i : null; // 指は太いけん、細い帯のどこでも当たりにする
     return Math.abs(x - W / 2) <= half ? i : null;
   };
   let px = -1, py = -1, inside: number | null = null;
+  /* 速くなでて 1 コマに何本も通った時は、少しずつずらして順に鳴らす */
+  const line: number[] = [];
+  let timer = 0;
+  const next = () => {
+    const i = line.shift();
+    if (i === undefined) { timer = 0; return; }
+    strike(i);
+    timer = window.setTimeout(next, 45);
+  };
+  const queue = (i: number) => {
+    if (line.length < 6) line.push(i);
+    if (!timer) next();
+  };
   const move = (ev: PointerEvent) => {
     if (!W) return;
+    // 指の時は、端の帯から始めたなぞりだけ（本文のスクロールでは鳴らさん）
+    if (ev.pointerType === 'touch' && !touching) return;
     const r = canvas.getBoundingClientRect();
     const x = ev.clientX - r.left, y = ev.clientY - r.top;
     if (x > W + 60 && (px > W + 60 || px < 0)) { px = x; py = y; inside = null; return; }
     if (px < 0) { px = x; py = y; }
     // 速くなでても抜けんよう、前の位置からの線の上を細かく見る
     const steps = Math.min(120, Math.max(1, Math.ceil(Math.hypot(x - px, y - py) / 6)));
-    let n = 0;
     for (let s = 1; s <= steps; s++) {
       const hit = barAt(px + ((x - px) * s) / steps, py + ((y - py) * s) / steps);
-      if (hit !== null && hit !== inside) strike(hit, Math.min(n++ * 0.018, 0.25));
+      if (hit !== null && hit !== inside) queue(hit);
       inside = hit;
     }
     px = x; py = y;
   };
+  let touching = false;
   addEventListener('pointermove', move, { passive: true });
+  touch.addEventListener('pointerdown', (ev) => {
+    if (ev.pointerType === 'mouse') return;
+    touching = true; px = -1; inside = null;
+    move(ev);
+  });
+  const lift = () => { if (touching) { touching = false; px = -1; inside = null; } };
+  addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
   document.documentElement.addEventListener('pointerleave', () => { px = -1; inside = null; });
 
   resize();
   return {
-    /** 音を入れた時の合図：画面の真ん中あたりをジャランと鳴らす */
-    strum() {
-      const mid = Math.round(phase + H / GAP / 2 - 5);
-      for (let k = 0; k < 6; k++) strike(mid + k * 2, k * 0.045);
-    },
+    /** 音を入れた合図：曲の頭の音を真ん中の棒で 1 つ鳴らす（続きはさわった人が鳴らす） */
+    hello() { lastHit = -1e9; strike(Math.round(phase + H / GAP / 2)); },
   };
 }
