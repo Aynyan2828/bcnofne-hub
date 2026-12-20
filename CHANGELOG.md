@@ -1,5 +1,11 @@
 # CHANGELOG — bcnofne-hub
 
+## 2026-12-21 — トップ（日英）の左端にガラスの弦（マスター OK 2026-12-21・TASK-47b406）
+
+- `GlassStrings.astro`・`src/lib/glassStrings.ts`：左端にガラスの棒を並べ、さわった順にソロギターが 1 音ずつ鳴る。棒の数＝音の数で、ページの上から下までで 1 番ぶん。音は最初は消音（ボタンか、スマホは棒を指でさわると入る）
+- ふだんは「6弦と僕の船」、12/1〜12/25 は「Midnight Volume」（見る人の時計。`glassStrings.ts` の XMAS）。音は Suno のソロギター版を `scripts/make_glass_song.py` で切った物
+- 1180px 以下は本文の左を 46px 空けた。three.js（MIT）を追加。発想の元は Codrops の Endless Interactive Glass Xylophone（Sujen Phea・MIT）で、コードと音は自前
+
 ## 2026-12-12 — 扶養メーターのプライバシーポリシーを RevenueCat の実物に合わせる（公開 2026-12-13・マスター OK）
 
 - 法務部 TASK-23e292。1.0 から PRO の課金に RevenueCat が入っとるのに「一切収集しません・通信しません」のままやった。`fuyou-meter/privacy/`：送る物（匿名 ID・商品・購入日時・端末の種類と OS 版）・RevenueCat・削除の頼み方・未成年の購入を書き足し、App Store の App プライバシー（購入履歴・関連付けなし・機能＋アナリティクス・トラッキングなし）とそろえた。連絡先は個人のメールからお問い合わせフォームへ。配信は日本だけなので日本語だけ（マスター 2026-12-12）
