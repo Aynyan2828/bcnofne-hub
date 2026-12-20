@@ -9,8 +9,8 @@ import {
   CapsuleGeometry, Color, DynamicDrawUsage, InstancedBufferAttribute, InstancedMesh,
   Matrix4, Euler, Quaternion, Vector3, OrthographicCamera, Scene, ShaderMaterial, WebGLRenderer,
 } from 'three';
-import { INTRO } from './rokugenIntro';
-import { MIDNIGHT } from './midnightIntro';
+import { SONG as ROKUGEN } from './glassSongs/rokugen';
+import { SONG as MIDNIGHT } from './glassSongs/midnight';
 
 /** クリスマスの時期（見とる人の時計で 12/1〜12/25）。期間を変える時はここだけ */
 const XMAS = { month: 12, from: 1, to: 25 };
@@ -18,7 +18,7 @@ const XMAS = { month: 12, from: 1, to: 25 };
     確かめる時は URL に ?intro=xmas か ?intro=default を付ける */
 export const songFor = (d: Date, force: string | null = null) => {
   const xmas = d.getMonth() + 1 === XMAS.month && d.getDate() >= XMAS.from && d.getDate() <= XMAS.to;
-  return (force === 'xmas' || (xmas && force !== 'default')) ? { notes: MIDNIGHT, bells: true } : { notes: INTRO, bells: false };
+  return (force === 'xmas' || (xmas && force !== 'default')) ? MIDNIGHT : ROKUGEN;
 };
 const SONG = songFor(new Date(), new URLSearchParams(location.search).get('intro'));
 
@@ -28,107 +28,99 @@ const SIZES = {
   wide: { GAP: 25, RADIUS: 8.5, LENGTH: 74 },
   slim: { GAP: 17, RADIUS: 5.6, LENGTH: 34 },
 };
-const RESTART_MS = 4000;    // これだけ手が止まったら、次は曲の頭から
+const RESTART_MS = 20000;   // これだけ手が止まったら、次は曲の頭から
 const TILT = 0.2;           // らせんに沿う傾き
-const SCROLL_TO_PHASE = 1 / 70; // 何 px スクロールで 1 本ぶん進むか
+const REACH = 0.66;         // 画面の高さのうち、棒がはっきり見えて触れる割合
 
 /** 鳴らす順番の n 番目の音の高さ → 色（低い音は青、高い音は桃） */
 const hueOf = (step: number) => {
-  const top = SONG.notes[step][1][SONG.notes[step][1].length - 1];
+  const top = SONG.cuts[step][1];
   return (0.53 + ((top - 48) / 38) * 0.45) % 1;
 };
 
-/* ── ギターの音（Karplus-Strong：はじいた弦の計算。音のファイルは使わん） ── */
+/* ── ギターの音：ソロギターの録音 1 番ぶんを、1 音ずつの切れ目で鳴らす ──
+   音のファイルは、音を入れた人だけが読む（約 650KB）。切れ目は scripts/make_glass_song.py が出す */
 export class Guitar {
-  private ctx: AudioContext;
+  private ctx = new AudioContext();
   private out: GainNode;
-  private bufs = new Map<number, AudioBuffer>();
+  private room: ConvolverNode;
+  private buf: AudioBuffer | null = null;
+  private zero = 0; // ファイルの中で、曲が始まる秒
+  private loading: Promise<void> | null = null;
   private voices: { src: AudioBufferSourceNode; gain: GainNode }[] = [];
   on = false;
 
   constructor() {
-    this.ctx = new AudioContext();
     this.out = this.ctx.createGain();
-    this.out.gain.value = 0.4;
-    // 胴鳴り：低い所を少しふくらませ、高い所を丸める
-    const body = this.ctx.createBiquadFilter();
-    body.type = 'peaking'; body.frequency.value = 190; body.Q.value = 0.9; body.gain.value = 5;
-    const soft = this.ctx.createBiquadFilter();
-    soft.type = 'lowpass'; soft.frequency.value = 4800;
+    this.out.gain.value = 0.55;
     const comp = this.ctx.createDynamicsCompressor();
-    this.out.connect(body).connect(soft).connect(comp).connect(this.ctx.destination);
+    this.out.connect(comp).connect(this.ctx.destination);
+    // うすい響き：ゆっくりなでて次の音まで間があいても、プツッと切れて聞こえんように
+    const sr = this.ctx.sampleRate, len = Math.floor(sr * 1.3);
+    const ir = this.ctx.createBuffer(2, len, sr);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = ir.getChannelData(ch);
+      let lp = 0;
+      for (let i = 0; i < len; i++) { lp += 0.35 * (Math.random() * 2 - 1 - lp); d[i] = lp * Math.exp((-i / sr) * 4.5); }
+    }
+    this.room = this.ctx.createConvolver();
+    this.room.buffer = ir;
+    const wet = this.ctx.createGain();
+    wet.gain.value = 0.28;
+    this.room.connect(wet).connect(comp);
   }
 
-  private buffer(midi: number) {
-    const hit = this.bufs.get(midi);
-    if (hit) return hit;
-    const sr = this.ctx.sampleRate;
-    const f = 440 * 2 ** ((midi - 69) / 12);
-    const len = Math.floor(sr * 2.6);
-    const buf = this.ctx.createBuffer(1, len, sr);
-    const y = buf.getChannelData(0);
-    const period = sr / f - 0.5;             // 平均化フィルタの遅れ 0.5 を引く
-    const N = Math.floor(period);
-    const frac = period - N;
-    // はじく音：角を丸めたノイズ＋はじく位置（弦長の 1/6）の櫛
-    const ex = new Float32Array(N + 1);
-    let lp = 0;
-    for (let i = 0; i <= N; i++) { lp += 0.45 * (Math.random() * 2 - 1 - lp); ex[i] = lp; }
-    const pick = Math.max(1, Math.round(N / 6));
-    for (let i = 0; i <= N; i++) y[i] = ex[i] - ex[(i - pick + N + 1) % (N + 1)];
-    const decay = 0.001 ** (1 / (f * 3.2)); // 約 3.2 秒で -60dB
-    for (let i = N + 2; i < len; i++) {
-      const a = y[i - N] * (1 - frac) + y[i - N - 1] * frac;
-      const b = y[i - N - 1] * (1 - frac) + y[i - N - 2] * frac;
-      y[i] = decay * 0.5 * (a + b);
-    }
-    let peak = 0;
-    for (let i = 0; i < len; i++) peak = Math.max(peak, Math.abs(y[i]));
-    const fade = Math.floor(sr * 0.3);
-    for (let i = 0; i < len; i++) y[i] *= (0.8 / peak) * Math.min(1, (len - i) / fade, (i + 1) / 40);
-    if (SONG.bells && midi >= 78) {
-      // Midnight Volume の高い旋律はグロッケン：ギターにうすく鐘の音を重ねる
-      for (let i = 0; i < len; i++) {
-        const t = i / sr;
-        const bell = Math.sin(2 * Math.PI * f * t) * Math.exp(-t * 2.4) + 0.35 * Math.sin(2 * Math.PI * f * 2.76 * t) * Math.exp(-t * 7);
-        y[i] = y[i] * 0.5 + bell * 0.34 * Math.min(1, (len - i) / fade, (i + 1) / 60);
-      }
-    }
-    this.bufs.set(midi, buf);
-    return buf;
+  /** 指でさわり始めた時などに、先に読み始めておく */
+  load() {
+    this.loading ??= (async () => {
+      const res = await fetch(SONG.src);
+      if (!res.ok) throw new Error(`音が読めん: ${res.status}`);
+      const buf = await this.ctx.decodeAudioData(await res.arrayBuffer());
+      // MP3 は頭の無音の長さがブラウザで違う。0.1 秒に入れた合図を探して基準にする
+      const d = buf.getChannelData(0), n = Math.floor(buf.sampleRate * 0.35);
+      let at = 0;
+      for (let i = 0; i < n; i++) if (Math.abs(d[i]) > Math.abs(d[at])) at = i;
+      this.zero = at / buf.sampleRate + 0.4;
+      this.buf = buf;
+    })().catch((e) => { this.loading = null; throw e; });
+    return this.loading;
   }
-
-  /** ★iPhone は「指を離した時・押した時」の中で呼ばんと音が出ん */
+  /** ★iPhone は「指を離した時・押した時」の中で resume を呼ばんと音が出ん（読み込みを待つ前に呼ぶ） */
   async enable() {
+    const awake = this.ctx.resume();
+    await this.load();
+    await awake;
     this.on = true;
-    await this.ctx.resume();
-    for (const [, notes] of SONG.notes) notes.forEach((m) => this.buffer(m)); // 先に作っておく＝なでた時に遅れん
   }
   disable() {
     this.on = false;
     for (const v of this.voices) v.gain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
   }
-  /** 曲の step 番目を鳴らす（和音は低い弦から少しずらして、はじいた感じに） */
-  play(step: number, level = 1) {
-    const notes = SONG.notes[step][1];
-    notes.forEach((m, k) => this.note(m, k * 0.012, level / Math.sqrt(notes.length)));
-  }
-  private note(midi: number, when: number, level: number) {
-    if (!this.on || this.ctx.state !== 'running') return;
+  /** 曲の step 番目の 1 音を鳴らす */
+  play(step: number) {
+    if (!this.on || !this.buf || this.ctx.state !== 'running') return;
+    const from = SONG.cuts[step][0];
+    const dur = (SONG.cuts[step + 1]?.[0] ?? SONG.end) - from;
+    const now = this.ctx.currentTime, tail = 0.07;
     const src = this.ctx.createBufferSource();
-    src.buffer = this.buffer(midi);
+    src.buffer = this.buf;
     const gain = this.ctx.createGain();
-    gain.gain.value = level;
-    src.connect(gain).connect(this.out);
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(1, now + 0.004);
+    gain.gain.setValueAtTime(1, now + dur);
+    gain.gain.linearRampToValueAtTime(0, now + dur + tail);
+    src.connect(gain);
+    gain.connect(this.out); gain.connect(this.room);
     const v = { src, gain };
     this.voices.push(v);
-    if (this.voices.length > 14) {
+    if (this.voices.length > 12) {
       const old = this.voices.shift()!;
-      old.gain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.03);
-      old.src.stop(this.ctx.currentTime + 0.2);
+      old.gain.gain.cancelScheduledValues(now);
+      old.gain.gain.setTargetAtTime(0, now, 0.03);
+      old.src.stop(now + 0.2);
     }
     src.onended = () => { this.voices = this.voices.filter((x) => x !== v); };
-    src.start(this.ctx.currentTime + when);
+    src.start(now, this.zero + from, dur + tail);
   }
 }
 
@@ -182,7 +174,13 @@ export function mountGlassStrings(canvas: HTMLCanvasElement, getGuitar: () => Gu
   scene.add(mesh);
 
   let W = 0, H = 0, count = 0;
-  let phase = scrollY * SCROLL_TO_PHASE, target = phase;
+  /** ページの一番上から一番下までで、ちょうど曲の音の数だけ棒が通る（1 本＝1 音） */
+  const phaseAt = () => {
+    if (still.matches) return 0;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    return max > 0 ? Math.min(1, Math.max(0, scrollY / max)) * Math.max(0, SONG.cuts.length - (H * REACH) / GAP) : 0;
+  };
+  let phase = 0, target = 0;
   /** 棒の通し番号 → はじいた時刻。番号は無限に続くけん、巡回しても光が飛び移らん */
   const struck = new Map<number, { at: number; hue: number }>();
   const m = new Matrix4(), q = new Quaternion(), e = new Euler(0, 0, 0, 'YXZ');
@@ -220,6 +218,7 @@ export function mountGlassStrings(canvas: HTMLCanvasElement, getGuitar: () => Gu
     phase += (target - phase) * (1 - Math.exp(-dt * 7));
     if (Math.abs(target - phase) < 0.002) phase = target;
     for (const [i, v] of struck) if (now - v.at > 3500) struck.delete(i);
+    if (phase !== target) under();
     draw(now);
     if (phase !== target || struck.size) wake();
   };
@@ -243,27 +242,28 @@ export function mountGlassStrings(canvas: HTMLCanvasElement, getGuitar: () => Gu
     renderer.setSize(W, H, false);
     cam.right = W; cam.bottom = -H; cam.updateProjectionMatrix();
     count = Math.min(MAX, Math.ceil(H / GAP) + 4);
+    phase = target = phaseAt();
     wake();
   };
   new ResizeObserver(resize).observe(canvas);
 
   addEventListener('scroll', () => {
     if (still.matches) return;
-    target = scrollY * SCROLL_TO_PHASE;
+    target = phaseAt();
     wake();
   }, { passive: true });
   document.addEventListener('visibilitychange', wake);
 
-  /* どの棒からさわっても、さわった順に前奏が 1 音ずつ進む。
-     手が止まったら頭へ戻る＝次に来た人も最初から聞ける */
+  /* どの棒からさわっても、さわった順に曲が 1 音ずつ進む。棒の数は曲の音の数と同じ＝
+     ページの上から下まで全部さわると 1 番が通しで鳴る。しばらく手が止まったら頭へ戻る */
   let step = 0, lastHit = -1e9;
   const strike = (i: number) => {
     const now = performance.now();
     if (now - lastHit > RESTART_MS) step = 0;
     lastHit = now;
     struck.set(i, { at: now, hue: hueOf(step) });
-    getGuitar()?.play(step, 0.8 + Math.random() * 0.2);
-    step = (step + 1) % SONG.notes.length;
+    getGuitar()?.play(step);
+    step = (step + 1) % SONG.cuts.length;
     wake();
   };
 
@@ -305,6 +305,13 @@ export function mountGlassStrings(canvas: HTMLCanvasElement, getGuitar: () => Gu
       inside = hit;
     }
     px = x; py = y;
+  };
+  /* マウスを棒の上に置いたままスクロールすると、流れてくる棒が順に鳴る */
+  const under = () => {
+    if (px < 0 || touching) return;
+    const hit = barAt(px, py);
+    if (hit !== null && hit !== inside) queue(hit);
+    inside = hit;
   };
   let touching = false;
   addEventListener('pointermove', move, { passive: true });

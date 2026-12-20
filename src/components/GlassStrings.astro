@@ -1,8 +1,8 @@
 ---
 /**
  * ガラスの弦（GlassStrings）— 画面の左端に、ガラスの棒をらせんにずらっと並べる。
- * 順にさわると「6弦と僕の船」の前奏が 1 音ずつ鳴る（src/lib/rokugenIntro.ts）。
- * 12/1〜12/25 だけ「Midnight Volume」の前奏になる（src/lib/midnightIntro.ts・期間は glassStrings.ts の XMAS）。
+ * 順にさわると「6弦と僕の船」のソロギター版が 1 音ずつ鳴り、全部で 1 番になる（src/lib/glassSongs/）。
+ * 12/1〜12/25 だけ「Midnight Volume」になる（期間は glassStrings.ts の XMAS）。
  *
  * - 1380px 以上：太い棒。航路（VoyageRail）の線に通す
  * - それより狭い画面・スマホ：34px の細い帯。1180px 以下は .container の左を空けて本文を逃がす
@@ -50,12 +50,17 @@ const T = lang === 'en' ? { on: 'Guitar on', off: 'Guitar off' } : { on: 'ギタ
           btn.setAttribute('aria-pressed', String(!!guitar?.on));
           label.textContent = (guitar?.on ? root.dataset.on : root.dataset.off) ?? '';
         };
-        const turnOn = async () => { guitar ??= new Guitar(); await guitar.enable(); show(); };
+        const turnOn = async () => {
+          guitar ??= new Guitar();
+          try { await guitar.enable(); strings.hello(); } catch (err) { console.warn('[GlassStrings] 音が読めんかった', err); }
+          show();
+        };
+        touch.addEventListener('pointerdown', () => { if (!refused) { guitar ??= new Guitar(); guitar.load().catch(() => {}); } });
         btn.addEventListener('click', async () => {
           if (guitar?.on) { guitar.disable(); refused = true; show(); }
-          else { refused = false; await turnOn(); strings.hello(); }
+          else { refused = false; await turnOn(); }
         });
-        touch.addEventListener('pointerup', () => { if (!guitar?.on && !refused) void turnOn().then(strings.hello); });
+        touch.addEventListener('pointerup', () => { if (!guitar?.on && !refused) void turnOn(); });
       } catch (err) {
         root.hidden = true; // WebGL が使えん等。航路レールは今までどおり
         console.warn('[GlassStrings] 表示できんかった', err);
