@@ -294,7 +294,7 @@ const MW = 176, MH = 120;
     position: absolute;
     left: clamp(12px, 3vw, 36px); top: 50%;
     translate: 0 -50%;
-    width: min(360px, calc(100% - 24px));
+    width: min(430px, calc(100% - 24px));
     max-height: calc(100% - 24px);
     display: flex;
     padding: 8px;
@@ -324,7 +324,7 @@ const MW = 176, MH = 120;
   .voy__card :global(.card__inner) { position: relative; padding: 1rem; }
   .voy__card :global(.card__icon) { position: absolute; }
   .voy__card :global(.card__icon ~ .card__body .card__meta) { min-height: 64px; padding: 0 40px 0 78px; align-content: center; gap: 0.2rem 0.5rem; }
-  .voy__card :global(.card__summary) { margin: 0.7rem 0 0.6rem; font-size: 1rem; line-height: 1.6; }
+  .voy__card :global(.card__summary) { margin: 0.7rem 0 0.6rem; font-size: 1.08rem; line-height: 1.6; }
   .voy__foot { margin: 1rem 0 0; text-align: center; color: #fff; font-size: 1rem; text-shadow: 0 1px 3px #0c1030, 0 0 10px #0c1030; }
   .voy__foot button {
     padding: 0.55em 0.2em; border: 0; background: none; color: inherit; font: inherit;
@@ -334,6 +334,7 @@ const MW = 176, MH = 120;
 
   @media (max-width: 720px) {
     .voy__map { top: 8px; right: 8px; width: 112px; padding: 4px; }
+    .voy__map-name { font-size: 23px; }
     .voy__stage { height: clamp(400px, calc(100svh - 11rem), 640px); }
     .voy__card :global(.card__summary) { font-size: 0.9rem; line-height: 1.5; }
     .voy__card { left: 12px; right: 12px; top: auto; bottom: 12px; translate: none; width: auto; max-height: 74%; }
