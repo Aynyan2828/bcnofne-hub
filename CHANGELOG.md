@@ -1,5 +1,14 @@
 # CHANGELOG — bcnofne-hub
 
+## 2026-12-21 (2) — 日本語トップに「航海」タブの試作（ブランチ feat/voyage-tab・未公開・TASK-f82c0e）
+
+- 最初の画面は今までのカード一覧のまま。「航海」を開くと、版画の海を船で進んで港のカードを見つけられる。試作は船 1 隻・Hakobune の桟橋 1 つ・カード 1 枚
+- 操船：PC はマウスを置いた所へ進んで止まる（海の外に出たら減速して止まる）。スマホは 1 タップでそこへ。スワイプはページのスクロールのまま。地図・タブ・カードでは反応せん
+- 着港すると灯台が紙から起き上がり、続けてカードが開く。閉じても、一度港を離れて入り直すまで開かん。「動きを減らす」設定では起き上がりを省く
+- Markdown に任意項目 `harbor:`（`x`・`y`・`symbol`）を追加。書いたカードだけ港になる。題名・画像・説明・URL は元の Markdown と `Card.astro` をそのまま使う
+- 追加：`VoyageSea.astro`・`src/lib/voyageSea.ts`・`src/assets/voyage/`（約 316KB・タブを開いた時だけ読む）・`scripts/make_voyage_assets.py`（宣伝動画 Hakobune v5 の版画から切り出し）。直し：`index.astro`・`content.config.ts`・`hakobune.md`・`VoyageRail.astro`（港名の札がタブに重なるのを止めた）
+- 英語トップにはまだ無い
+
 ## 2026-12-21 — トップ（日英）の左端にガラスの弦（マスター OK 2026-12-21・TASK-47b406）
 
 - `GlassStrings.astro`・`src/lib/glassStrings.ts`：左端にガラスの棒を並べ、さわった順にソロギターが 1 音ずつ鳴る。棒の数＝音の数で、ページの上から下までで 1 番ぶん。音は最初は消音（ボタンか、スマホは棒を指でさわると入る）

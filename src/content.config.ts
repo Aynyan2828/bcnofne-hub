@@ -15,6 +15,15 @@ const cardBase = {
   // /apps.json 用の短い一言（未指定なら summary を使う）。
   tagline: z.string().optional(),
   taglineEn: z.string().optional(),
+  // 「航海」タブの港（任意）。書いたカードだけ海に桟橋が立つ。書かんカードは今まで通り一覧だけ。
+  // 題名・画像・説明・URL は上の項目をそのまま使う（ここには場所しか書かん）。
+  harbor: z
+    .object({
+      x: z.number().min(0.08).max(0.92), // 海図の左=0 〜 右=1
+      y: z.number().min(0.12).max(0.85), // 海図の上=0 〜 下=1
+      symbol: z.enum(['lighthouse']).default('lighthouse'), // 起き上がる紙の絵（src/lib/voyageSea.ts の SYMBOLS）
+    })
+    .optional(),
 };
 
 // アプリ：アイコン画像つき

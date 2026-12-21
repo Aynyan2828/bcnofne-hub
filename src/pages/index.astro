@@ -21,6 +21,7 @@ import Contact from '../components/Contact.astro';
 import Feed from '../components/Feed.astro';
 import Footer from '../components/Footer.astro';
 import ShipMark from '../components/ShipMark.astro';
+import VoyageSea from '../components/VoyageSea.astro';
 import LangSwitch from '../components/LangSwitch.astro';
 import ThemeSongVideo from '../components/ThemeSongVideo.astro';
 import rokugenPoster from '../assets/theme/rokugen_ja.webp';
@@ -62,6 +63,20 @@ const pinned = social.filter((s) => s.data.tier === 'pinned');
 const primarySocial = social.filter((s) => s.data.tier === 'primary');
 const moreSocial = social.filter((s) => s.data.tier === 'more');
 
+// 「航海」タブ（2026-12-21 試作）。harbor: を書いたカードだけ、同じデータのまま海に出す。
+const harborCards = [...apps, ...channels, ...music, ...social].flatMap((e) => {
+  const d = e.data;
+  if (!d.harbor) return [];
+  return [{
+    id: `${e.collection}-${e.id}`,
+    title: d.title, summary: d.summary, url: d.url, cta: d.cta, harbor: d.harbor,
+    badge: 'price' in d ? d.price : 'service' in d ? d.service : undefined,
+    handle: 'handle' in d ? d.handle : undefined,
+    icon: 'icon' in d ? d.icon : undefined,
+    image: d.image,
+  }];
+});
+
 // 機関室の予告（AYN の機関日誌）。増えてきたら窓の中でスクロール（約 5 本ぶんの高さ）。
 // ページが重くならんよう窓に入れるのは新しい 30 本まで。全部は /engine-room/
 const LOG_WINDOW_MAX = 30;
@@ -76,8 +91,11 @@ const logScrolls = recentLogs.length > LOG_WINDOW_ROWS;
   { lang: 'x-default', path: '/' },
 ]}>
   <LangSwitch />
+  <VoyageSea cards={harborCards} />
   <VoyageRail />
   <GlassStrings />
+  {/* ここから </main> までが「カード一覧」。航海タブの間だけ隠す */}
+  <div id="view-list" role={harborCards.length > 0 ? 'tabpanel' : undefined} aria-labelledby={harborCards.length > 0 ? 'tab-list' : undefined}>
   <Hero />
   <VoyagerCounter />
   <main id="main">
@@ -418,6 +436,7 @@ const logScrolls = recentLogs.length > LOG_WINDOW_ROWS;
     {/* フネのしるし：ロゴを大きく 1 つ。指を当てた所が持ち上がる（試作 2026-10-27） */}
     <ShipMark />
   </main>
+  </div>
   <Footer />
   <AynNavigator />
   <LazyVideos />

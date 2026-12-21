@@ -1,0 +1,351 @@
+---
+/**
+ * 「カード一覧／航海」の切り替えと、航海タブの中身（2026-12-21 試作）。
+ *
+ * - 最初は必ずカード一覧。JS が無い時は切り替え自体を出さん（一覧から全部のリンクに行ける）
+ * - 航海に出るのは、Markdown に harbor: を書いたカードだけ。カードは一覧と同じ Card.astro・同じデータ
+ * - 船・海の処理（src/lib/voyageSea.ts）と絵は、航海タブを初めて開いた時に読む
+ * - カードは <template> の中＝開くまで画像も読まん
+ * - 一覧側は index.astro の #view-list。隠す飾り（航路・弦・AYN ナビ）は下の is:global の CSS
+ */
+import type { ImageMetadata } from 'astro';
+import Card from './Card.astro';
+
+interface PortCard {
+  id: string;
+  title: string; summary: string; url: string;
+  cta?: string; badge?: string; handle?: string;
+  icon?: ImageMetadata; image?: ImageMetadata;
+  harbor: { x: number; y: number; symbol: string };
+}
+interface Props { cards: PortCard[] }
+const { cards } = Astro.props;
+
+// 門札と海図の名前＝題名のカッコの前（「Hakobune（ハコブネ）」→「Hakobune」）
+const short = (t: string) => t.split(/[（(]/)[0].trim();
+const ports = cards.map((c) => ({ id: c.id, label: short(c.title), ...c.harbor }));
+// 海図の大きさ（voyageSea.ts の SEA_W : SEA_H = 44 : 30）
+const MW = 176, MH = 120;
+---
+{cards.length > 0 && (
+  <Fragment>
+    <div class="vtabs" role="tablist" aria-label="見かたの切り替え" data-vtabs hidden>
+      <button type="button" role="tab" id="tab-list" aria-controls="view-list" aria-selected="true">カード一覧</button>
+      <button type="button" role="tab" id="tab-voyage" aria-controls="view-voyage" aria-selected="false" tabindex="-1">航海</button>
+    </div>
+
+    <section class="voy" id="view-voyage" role="tabpanel" aria-labelledby="tab-voyage" data-voyage data-ports={JSON.stringify(ports)} hidden>
+      <h2 class="voy__sr">航海：船で港を巡って、カードを見つける</h2>
+      <div class="voy__stage" data-stage tabindex="-1">
+        <canvas class="voy__sea" data-sea aria-hidden="true"></canvas>
+
+        <p class="voy__hint" data-hint>
+          <span class="voy__hint-mouse">海の上でマウスを動かすと、船がそこへ進むばい。海図の旗を目指してみて。</span>
+          <span class="voy__hint-touch">海をタップすると、船がそこへ進むばい。海図の旗を目指してみて。</span>
+        </p>
+
+        <div class="voy__map">
+          <svg viewBox={`0 0 ${MW} ${MH}`} role="img" aria-label={`航海地図。港は ${ports.map((p) => p.label).join('、')}`}>
+            <rect class="voy__map-sea" x="0" y="0" width={MW} height={MH} />
+            <path class="voy__map-line" d={`M${MW / 3} 0V${MH}M${(MW / 3) * 2} 0V${MH}M0 ${MH / 2}H${MW}`} />
+            {ports.map((p) => (
+              <g transform={`translate(${p.x * MW} ${p.y * MH})`}>
+                <path class="voy__map-pole" d="M0 0V-19" />
+                <path class="voy__map-flag" d="M0 -19L13 -14.5L0 -10Z" />
+                <circle class="voy__map-dot" r="3.4" />
+                <text class="voy__map-name" x="0" y="-25" text-anchor="middle">{p.label}</text>
+              </g>
+            ))}
+            <g data-mapship transform={`translate(${MW * 0.3} ${MH * 0.66}) rotate(-29)`}>
+              <path class="voy__map-ship" d="M10 0L-7 6.5L-3.5 0L-7 -6.5Z" />
+            </g>
+          </svg>
+        </div>
+
+        <p class="voy__load" data-load role="status">海を広げよる…</p>
+
+        <div class="voy__card" data-card role="dialog" aria-label="港の紹介カード" tabindex="-1" hidden>
+          <button class="voy__close" type="button" data-close aria-label="カードを閉じて海へ">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+          <div class="voy__cardbody" data-cardbody></div>
+        </div>
+      </div>
+      <p class="voy__foot">船を動かさんでも、<button type="button" data-tolist>カード一覧</button>から全部のページに行けるばい。</p>
+
+      {cards.map((c) => (
+        <template data-port={c.id}>
+          <Card title={c.title} summary={c.summary} url={c.url} cta={c.cta} badge={c.badge} handle={c.handle} icon={c.icon} image={c.image} />
+        </template>
+      ))}
+    </section>
+  </Fragment>
+)}
+
+<script>
+  (() => {
+    const tabs = document.querySelector<HTMLElement>('[data-vtabs]');
+    const voy = document.querySelector<HTMLElement>('[data-voyage]');
+    const list = document.getElementById('view-list');
+    if (!tabs || !voy || !list) return;
+    const $ = <T extends Element = HTMLElement>(s: string) => voy.querySelector<T>(s)!;
+    const [tabList, tabVoy] = [...tabs.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const stage = $('[data-stage]'), card = $('[data-card]'), body = $('[data-cardbody]');
+    const load = $('[data-load]'), hint = $('[data-hint]'), mapShip = $<SVGGElement>('[data-mapship]');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    type Sea = Awaited<ReturnType<typeof import('../lib/voyageSea').mountSea>>;
+    let sea: Sea | null = null, loading = false, open = false, seen = true;
+
+    /* ── 海を動かすのは、航海タブが開いとって画面に見えとる間だけ ── */
+    const run = () => { if (!sea) return; if (open && seen && !document.hidden) sea.start(); else sea.stop(); };
+    new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; run(); }).observe(stage);
+    document.addEventListener('visibilitychange', run);
+
+    const launch = async () => {
+      if (sea || loading) return;
+      loading = true;
+      load.hidden = false;
+      load.textContent = '海を広げよる…';
+      try {
+        const { mountSea, SEA_W, SEA_H, START } = await import('../lib/voyageSea');
+        const [, , mw, mh] = voy.querySelector('svg[role=img]')!.getAttribute('viewBox')!.split(' ').map(Number);
+        sea = await mountSea({
+          canvas: $<HTMLCanvasElement>('[data-sea]'),
+          ports: JSON.parse(voy.dataset.ports!),
+          reduced: () => reduce.matches,
+          onPose: (x, y, deg) => {
+            mapShip.setAttribute('transform', `translate(${(x * mw).toFixed(1)} ${(y * mh).toFixed(1)}) rotate(${deg.toFixed(0)})`);
+            // 動かし方が分かったら案内は引っ込める
+            if (!hint.classList.contains('is-off') && Math.hypot((x - START.x) * SEA_W, (y - START.y) * SEA_H) > 4) hint.classList.add('is-off');
+          },
+          onState: (s) => { stage.dataset.state = s; },
+          onArrive: showCard,
+        });
+        stage.dataset.state = 'sailing';
+        load.hidden = true;
+        run();
+      } catch (err) {
+        console.warn('[VoyageSea] 海を出せんかった', err);
+        load.textContent = 'この端末では海を出せんかった。カード一覧からは全部見られるばい。';
+      }
+      loading = false;
+    };
+
+    /* ── 着港カード ── */
+    function showCard(id: string) {
+      const t = [...voy!.querySelectorAll<HTMLTemplateElement>('template[data-port]')].find((e) => e.dataset.port === id);
+      if (!t) { sea?.resume(); return; }
+      body.replaceChildren(t.content.cloneNode(true));
+      // 一覧では 1 文字ずつ書く演出が付く属性。ここではすぐ読めるように外す
+      for (const el of body.querySelectorAll('[data-type]')) el.removeAttribute('data-type');
+      card.hidden = false;
+      hint.classList.add('is-off');
+      card.focus({ preventScroll: true });
+    }
+    const closeCard = (byKey = true) => {
+      if (card.hidden) return;
+      card.hidden = true;
+      body.replaceChildren();
+      sea?.resume();
+      if (open) (byKey ? tabVoy : stage).focus({ preventScroll: true }); // 指・マウスならタブに枠を出さん
+    };
+    $('[data-close]').addEventListener('click', (e) => closeCard(e.detail === 0));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) closeCard(); });
+
+    /* ── 切り替え ── */
+    const setHash = (h: string) => history.replaceState(history.state, '', location.pathname + location.search + h);
+    const show = (v: boolean) => {
+      open = v;
+      document.documentElement.dataset.view = v ? 'voyage' : 'list';
+      voy.hidden = !v;
+      list.hidden = v;
+      for (const [b, on] of [[tabList, !v], [tabVoy, v]] as const) {
+        b.setAttribute('aria-selected', String(on));
+        b.tabIndex = on ? 0 : -1;
+      }
+      if (v) void launch(); else closeCard();
+      run();
+      // 航路レールなどがページの長さを測り直せるように
+      dispatchEvent(new Event('resize'));
+    };
+    const go = (v: boolean) => {
+      if (v === open) return;
+      show(v);
+      setHash(v ? '#voyage' : '');
+      scrollTo({ top: 0, behavior: 'instant' });
+    };
+    tabList.addEventListener('click', () => go(false));
+    tabVoy.addEventListener('click', () => go(true));
+    tabs.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      go(!open);
+      (open ? tabVoy : tabList).focus();
+    });
+    $('[data-tolist]').addEventListener('click', () => { go(false); tabList.focus({ preventScroll: true }); });
+    // 一覧の中への #リンク（スキップリンクなど）を踏んだら、一覧に戻してからそこへ
+    const byHash = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      if (id === 'voyage') { if (!open) show(true); return; }
+      const el = open && id ? document.getElementById(id) : null;
+      if (el && list.contains(el)) { show(false); el.scrollIntoView(); }
+    };
+    addEventListener('hashchange', byHash);
+    tabs.hidden = false;
+    byHash();
+  })();
+</script>
+
+<style>
+  .vtabs {
+    position: absolute;
+    top: max(0.9rem, env(safe-area-inset-top));
+    left: 50%;
+    translate: -50% 0;
+    z-index: 25;
+    display: flex;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 12px;
+    background: rgba(20, 26, 64, 0.6);
+    overflow: hidden;
+  }
+  .vtabs[hidden] { display: none; }
+  .vtabs button {
+    min-height: 44px;
+    padding: 0 1.1em;
+    border: 0;
+    background: none;
+    color: #fff;
+    font: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+  .vtabs button[aria-selected='true'] { background: #faf0d6; color: #1f2540; }
+  .vtabs button:focus-visible { outline: 3px solid #6aa9e0; outline-offset: -4px; }
+  @media (max-width: 760px) {
+    .vtabs { left: max(0.9rem, env(safe-area-inset-left)); translate: none; }
+  }
+
+  .voy { padding: 5rem clamp(0.7rem, 3vw, 2rem) 1.6rem; }
+  .voy[hidden] { display: none; }
+  .voy__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .voy__stage:focus { outline: none; }
+  .voy__stage {
+    position: relative;
+    max-width: 1180px;
+    height: clamp(420px, calc(100svh - 9.5rem), 780px);
+    margin: 0 auto;
+    border: 3px solid #0c1030;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #141a3e;
+    box-shadow: 0 0 0 5px #faf0d6, var(--shadow);
+  }
+  /* touch-action は既定のまま＝指のスワイプはページのスクロールになる */
+  .voy__sea {
+    display: block; width: 100%; height: 100%;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none; user-select: none;
+  }
+
+  .voy__map {
+    position: absolute;
+    top: 12px; right: 12px;
+    width: clamp(132px, 17vw, 196px);
+    padding: 5px;
+    background: #faf0d6;
+    border: 2px solid #0c1030;
+    border-radius: 6px;
+    line-height: 0;
+    cursor: default;
+  }
+  .voy__map svg { width: 100%; height: auto; overflow: hidden; }
+  .voy__map-sea { fill: #bcdcdf; }
+  .voy__map-line { stroke: #0c1030; stroke-opacity: 0.2; stroke-width: 1; stroke-dasharray: 3 4; fill: none; }
+  .voy__map-pole { stroke: #0c1030; stroke-width: 2; }
+  .voy__map-flag { fill: #e2231a; stroke: #0c1030; stroke-width: 1.4; stroke-linejoin: round; }
+  .voy__map-dot { fill: #e2231a; stroke: #0c1030; stroke-width: 1.6; }
+  .voy__map-name { font-family: var(--font-display); font-size: 19px; fill: #0c1030; }
+  .voy__map-ship { fill: #0c1030; stroke: #faf0d6; stroke-width: 1.6; paint-order: stroke; stroke-linejoin: round; }
+
+  .voy__hint, .voy__load {
+    position: absolute;
+    margin: 0;
+    padding: 0.55em 1em;
+    background: #faf0d6;
+    color: #1f2540;
+    border: 2px solid #0c1030;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    pointer-events: none;
+  }
+  .voy__hint { left: 12px; bottom: 12px; max-width: min(30rem, calc(100% - 24px)); transition: opacity 0.4s ease; }
+  .voy__hint.is-off { opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0s 0.4s; }
+  .voy__load { left: 50%; top: 50%; translate: -50% -50%; width: max-content; max-width: 84%; }
+  .voy__load[hidden] { display: none; }
+  .voy__hint-touch { display: none; }
+  @media (hover: none) {
+    .voy__hint-mouse { display: none; }
+    .voy__hint-touch { display: inline; }
+  }
+
+  .voy__card {
+    --c-card: #fffdf6;
+    position: absolute;
+    left: clamp(12px, 3vw, 36px); top: 50%;
+    translate: 0 -50%;
+    width: min(360px, calc(100% - 24px));
+    max-height: calc(100% - 24px);
+    display: flex;
+    padding: 8px;
+    background: #faf0d6;
+    border: 3px solid #0c1030;
+    border-radius: 14px;
+    box-shadow: 0 18px 40px -14px rgba(5, 8, 30, 0.75);
+    animation: voy-card 0.28s ease-out;
+  }
+  .voy__card[hidden] { display: none; }
+  .voy__card:focus { outline: none; }
+  @keyframes voy-card { from { opacity: 0; transform: translateY(14px); } }
+  .voy__cardbody { flex: 1; min-width: 0; overflow: auto; overscroll-behavior: contain; border-radius: var(--radius); }
+  /* 右上に固定。長い説明でカードの中をスクロールしても、閉じるボタンは残る */
+  .voy__close {
+    position: absolute; top: 10px; right: 10px; z-index: 1;
+    display: grid; place-items: center;
+    width: 44px; height: 44px;
+    border: 0; border-radius: 10px;
+    background: #fffdf6;
+    color: #1f2540;
+    cursor: pointer;
+  }
+  .voy__close:hover { background: #ebe3cd; }
+  .voy__close:focus-visible { outline: 3px solid #2d5a96; outline-offset: -3px; }
+  /* 着港カードは絵を左上に寄せて、説明を横いっぱいに（スマホでもボタンまで 1 画面に入るように） */
+  .voy__card :global(.card__inner) { position: relative; padding: 1rem; }
+  .voy__card :global(.card__icon) { position: absolute; }
+  .voy__card :global(.card__icon ~ .card__body .card__meta) { min-height: 64px; padding: 0 40px 0 78px; align-content: center; gap: 0.2rem 0.5rem; }
+  .voy__card :global(.card__summary) { margin: 0.7rem 0 0.6rem; font-size: 1rem; line-height: 1.6; }
+  .voy__foot { margin: 1rem 0 0; text-align: center; color: #fff; font-size: 1rem; text-shadow: 0 1px 3px #0c1030, 0 0 10px #0c1030; }
+  .voy__foot button {
+    padding: 0.55em 0.2em; border: 0; background: none; color: inherit; font: inherit;
+    text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer;
+  }
+  .voy__foot button:focus-visible { outline: 3px solid #fff; }
+
+  @media (max-width: 720px) {
+    .voy__map { top: 8px; right: 8px; width: 112px; padding: 4px; }
+    .voy__stage { height: clamp(400px, calc(100svh - 11rem), 640px); }
+    .voy__card :global(.card__summary) { font-size: 0.9rem; line-height: 1.5; }
+    .voy__card { left: 12px; right: 12px; top: auto; bottom: 12px; translate: none; width: auto; max-height: 74%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .voy__card { animation: none; }
+    .voy__hint { transition: none; }
+  }
+</style>
+
+<style is:global>
+  #view-list[hidden] { display: none; }
+  /* 一覧のための飾りは、航海の間は引っ込める */
+  html[data-view='voyage'] :is(.gstr, .rail, .railbar, .onward, .aynnav) { display: none !important; }
+</style>

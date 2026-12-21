@@ -176,7 +176,8 @@ const logKey = lang === 'en' ? 'bcnofne_logbook_en' : 'bcnofne_logbook';
         current = next.id;
         for (const s of sections) s.li.classList.toggle('is-current', s.id === current);
         const code = next.li.querySelector('.rail__code');
-        showNow(code ? code.textContent : '');
+        // 出発港（ページの頭）では、左上に「カード一覧／航海」の切り替えが居るけん出さん
+        if (current !== 'top' || !document.querySelector('[data-vtabs]')) showNow(code ? code.textContent : '');
 
         // 沖へ出るほど霧が濃くなる。港が変わった時だけ書き換える＝
         // スクロール毎に :root を触らん（ページ全体の再計算を避ける）
