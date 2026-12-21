@@ -22,10 +22,10 @@ appId: hakobune
 tagline: iPhone とパソコンのあいだで、押して送る
 taglineEn: Send between your iPhone and computer with a tap
 featured: true
-# 「航海」タブの桟橋の場所（2026-12-21 試作。左上=0,0 〜 右下=1,1）
+# 「航海」タブに、大きい灯台つきの専用の港を立てる（docs/ADD_CONTENT.md 例7）
 harbor:
-  x: 0.68
-  y: 0.36
+  x: 0.5
+  y: 0.26
 hook: |
   コピーした文も、写真も。
   押すだけで、パソコンへ。

@@ -1,21 +1,31 @@
 #!/usr/bin/env python3
 """航海タブの素材を作る。元は Hakobune の宣伝動画 v5 の版画素材（ChatGPT で描いた AYN の世界）。
 
-使い方: python3 scripts/make_voyage_assets.py <動画の v5 素材フォルダ>
+使い方: python3 scripts/make_voyage_assets.py <動画の v5 素材フォルダ> <港の絵フォルダ（a.png・b.png）>
+港の絵は ChatGPT に灯台を見本に描かせた、緑背景に 3 つずつの 2 枚（頼んだ文は同じフォルダの a.txt・b.txt）。
 出る物: src/assets/voyage/*.webp（要: pip install pillow）
 """
 import sys
 from pathlib import Path
-from PIL import Image, ImageFilter
+from PIL import Image, ImageChops, ImageFilter
 
 SRC = Path(sys.argv[1]).expanduser()
+HARBORS = Path(sys.argv[2]).expanduser()
 OUT = Path(__file__).resolve().parent.parent / "src/assets/voyage"
 PAPER = (250, 240, 214)
 
 
-def cutout(name: str, height: int, border: int) -> None:
+def unkey(im: Image.Image) -> Image.Image:
+    """緑背景を抜いて、縁に残る緑も落とす"""
+    r, g, b = im.convert("RGB").split()
+    rb = ImageChops.lighter(r, b)
+    alpha = ImageChops.subtract(g, rb).point(lambda v: max(0, min(255, round((95 - v) * 255 / 60))))
+    return Image.merge("RGBA", (r, ImageChops.darker(g, rb), b, alpha))
+
+
+def cutout(name: str, height: int, border: int, im: "Image.Image | None" = None) -> None:
     """切り抜き絵に、紙の白フチを付ける（下端はフチを付けず、紙の折り目にする）"""
-    im = Image.open(SRC / f"{name}.png").convert("RGBA")
+    im = im or Image.open(SRC / f"{name}.png").convert("RGBA")
     im = im.crop(im.getchannel("A").point(lambda a: 255 if a > 40 else 0).getbbox())
     im = im.resize((round(im.width * height / im.height), height), Image.LANCZOS)
     big = Image.new("RGBA", (im.width + border * 2, im.height + border), (0, 0, 0, 0))
@@ -38,6 +48,10 @@ def main() -> None:
     cutout("prop_light", 720, 14)
     cutout("prop_buoy_r", 260, 8)
     cutout("prop_buoy_b", 260, 8)
+    for sheet, names in (("a", ("phone", "radio", "guitar")), ("b", ("signal", "engine", "helm"))):
+        im = Image.open(HARBORS / f"{sheet}.png")
+        for i, name in enumerate(names):
+            cutout(name, 620, 12, unkey(im.crop((im.width * i // 3, 0, im.width * (i + 1) // 3, im.height))))
     for p in sorted(OUT.glob("*.webp")):
         print(p.name, Image.open(p).size, p.stat().st_size)
 

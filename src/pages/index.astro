@@ -21,7 +21,8 @@ import Contact from '../components/Contact.astro';
 import Feed from '../components/Feed.astro';
 import Footer from '../components/Footer.astro';
 import ShipMark from '../components/ShipMark.astro';
-import VoyageSea from '../components/VoyageSea.astro';
+import VoyageSea, { type SeaPortCard, type ShelfRow } from '../components/VoyageSea.astro';
+import { STATIONS } from '../lib/voyage';
 import LangSwitch from '../components/LangSwitch.astro';
 import ThemeSongVideo from '../components/ThemeSongVideo.astro';
 import rokugenPoster from '../assets/theme/rokugen_ja.webp';
@@ -63,20 +64,6 @@ const pinned = social.filter((s) => s.data.tier === 'pinned');
 const primarySocial = social.filter((s) => s.data.tier === 'primary');
 const moreSocial = social.filter((s) => s.data.tier === 'more');
 
-// 「航海」タブ（2026-12-21 試作）。harbor: を書いたカードだけ、同じデータのまま海に出す。
-const harborCards = [...apps, ...channels, ...music, ...social].flatMap((e) => {
-  const d = e.data;
-  if (!d.harbor) return [];
-  return [{
-    id: `${e.collection}-${e.id}`,
-    title: d.title, summary: d.summary, url: d.url, cta: d.cta, harbor: d.harbor,
-    badge: 'price' in d ? d.price : 'service' in d ? d.service : undefined,
-    handle: 'handle' in d ? d.handle : undefined,
-    icon: 'icon' in d ? d.icon : undefined,
-    image: d.image,
-  }];
-});
-
 // 機関室の予告（AYN の機関日誌）。増えてきたら窓の中でスクロール（約 5 本ぶんの高さ）。
 // ページが重くならんよう窓に入れるのは新しい 30 本まで。全部は /engine-room/
 const LOG_WINDOW_MAX = 30;
@@ -84,6 +71,61 @@ const LOG_WINDOW_ROWS = 5;
 const allLogs = await getWorklog();
 const recentLogs = allLogs.slice(0, LOG_WINDOW_MAX);
 const logScrolls = recentLogs.length > LOG_WINDOW_ROWS;
+
+// 「航海」タブ（2026-12-21 試作）。海に立つ港は 2 種類。
+//  1. サイトの港（src/lib/voyage.ts の sea つき）… 着いたら、その港の中身が全部ずらっと並ぶ
+//  2. harbor: を書いた .md（今は Hakobune だけ）… 大きい目印つきの専用の港。一覧と同じカードが 1 枚出る
+// どっちも一覧と同じデータ。新しい .md を足せば、一覧にも港の棚にも勝手に並ぶ。
+const portName = (id: string) => STATIONS.find((s) => s.id === id)?.name;
+type Entry = (typeof apps)[number] | (typeof channels)[number] | (typeof music)[number] | (typeof social)[number];
+const row = (e: Entry) => ({
+  title: e.data.title, sub: e.data.summary, url: e.data.url,
+  badge: 'price' in e.data ? e.data.price : undefined,
+  image: ('icon' in e.data ? e.data.icon : undefined) ?? e.data.image,
+});
+const shelves: Record<string, { title?: string; rows: ShelfRow[] }[]> = {
+  apps: [
+    { rows: apps.map(row) },
+    { title: 'アプリのほかに', rows: [
+      { title: '無料の iPhone ショートカット集', url: `${base}/shortcuts/`, image: aynOk },
+      { title: 'プロンプト集「海図帳」', url: `${base}/prompts/`, src: `${base}/prompts/icons/logo-180.png` },
+    ] },
+  ],
+  listen: [{ rows: channels.map(row) }],
+  music: [
+    { title: 'シングル', rows: musicSingles.map(row) },
+    { title: 'EP・アルバム', rows: musicEps.map(row) },
+  ],
+  sns: [{ rows: [...primarySocial, ...moreSocial, ...pinned].map(row) }],
+  engine: [
+    { title: 'AYN の機関日誌', rows: recentLogs.map((e) => ({
+      title: e.data.title, note: fmtLogDate(e.data.date), url: `${base}/engine-room/#${logAnchor(e.data.date)}`,
+    })) },
+    { rows: [{ title: '機関室に入る', sub: 'ぜんぶの日誌はこっち', url: `${base}/engine-room/` }] },
+  ],
+  about: [{ rows: [
+    { title: 'ぼくは、BCNOFNe の機関士AI。', sub: '名前の由来と、ぼくの自己紹介ばい。', url: '#about', image: aynSmile },
+    { title: 'おたより・お問い合わせ', sub: '感想でも依頼でも、気軽に送ってほしか。', url: '#contact', image: aynExcited },
+  ] }],
+};
+const seaPorts: SeaPortCard[] = [
+  ...STATIONS.flatMap((s) => (s.sea && shelves[s.id]
+    ? [{ id: s.id, sign: s.harbor, code: s.code, name: s.name ?? s.label, ...s.sea, shelves: shelves[s.id] }] : [])),
+  ...[...apps, ...channels, ...music, ...social].flatMap((e) => {
+    const d = e.data;
+    if (!d.harbor) return [];
+    const name = d.title.split(/[（(]/)[0].trim(); // 「Hakobune（ハコブネ）」→「Hakobune」
+    return [{
+      id: `${e.collection}-${e.id}`, sign: name, code: name, name, ...d.harbor, large: true,
+      card: {
+        title: d.title, summary: d.summary, url: d.url, cta: d.cta,
+        badge: 'price' in d ? d.price : 'service' in d ? d.service : undefined,
+        handle: 'handle' in d ? d.handle : undefined,
+        icon: 'icon' in d ? d.icon : undefined, image: d.image,
+      },
+    }];
+  }),
+];
 ---
 <BaseLayout alternates={[
   { lang: 'ja', path: '/' },
@@ -91,11 +133,11 @@ const logScrolls = recentLogs.length > LOG_WINDOW_ROWS;
   { lang: 'x-default', path: '/' },
 ]}>
   <LangSwitch />
-  <VoyageSea cards={harborCards} />
+  <VoyageSea ports={seaPorts} />
   <VoyageRail />
   <GlassStrings />
   {/* ここから </main> までが「カード一覧」。航海タブの間だけ隠す */}
-  <div id="view-list" role={harborCards.length > 0 ? 'tabpanel' : undefined} aria-labelledby={harborCards.length > 0 ? 'tab-list' : undefined}>
+  <div id="view-list" role={seaPorts.length > 0 ? 'tabpanel' : undefined} aria-labelledby={seaPorts.length > 0 ? 'tab-list' : undefined}>
   <Hero />
   <VoyagerCounter />
   <main id="main">
@@ -121,7 +163,7 @@ const logScrolls = recentLogs.length > LOG_WINDOW_ROWS;
       id="apps"
       tone="blue"
       harbor="APPS HARBOR"
-      harborLabel="アプリの港"
+      harborLabel={portName('apps')}
       harborAyn="ayn_apps"
       eyebrow="Apps"
       title="つくったアプリ"
@@ -253,7 +295,7 @@ const logScrolls = recentLogs.length > LOG_WINDOW_ROWS;
       id="listen"
       tone="teal"
       harbor="RADIO HARBOR"
-      harborLabel="聴く港"
+      harborLabel={portName('listen')}
       harborAyn="ayn_radio"
       eyebrow="Radio & YouTube"
       title="聴く・眠る・作業する"
@@ -283,7 +325,7 @@ const logScrolls = recentLogs.length > LOG_WINDOW_ROWS;
       id="music"
       tone="purple"
       harbor="MUSIC HARBOR"
-      harborLabel="音の港"
+      harborLabel={portName('music')}
       harborAyn="ayn_music"
       eyebrow="Music"
       title="音楽配信"
@@ -331,7 +373,7 @@ const logScrolls = recentLogs.length > LOG_WINDOW_ROWS;
       id="sns"
       tone="rose"
       harbor="SIGNAL HARBOR"
-      harborLabel="便りの港"
+      harborLabel={portName('sns')}
       harborAyn="ayn_social"
       eyebrow="Social"
       title="航海日誌・リンク"
@@ -394,7 +436,7 @@ const logScrolls = recentLogs.length > LOG_WINDOW_ROWS;
       id="engine"
       tone="amber"
       harbor="ENGINE ROOM"
-      harborLabel="フネの心臓部"
+      harborLabel={portName('engine')}
       harborAyn="ayn_engine"
       eyebrow="Engine Room"
       title="機関室"

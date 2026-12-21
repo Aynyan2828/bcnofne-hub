@@ -2,11 +2,12 @@
 
 ## 2026-12-21 (2) — 日本語トップに「航海」タブの試作（ブランチ feat/voyage-tab・未公開・TASK-f82c0e）
 
-- 最初の画面は今までのカード一覧のまま。「航海」を開くと、版画の海を船で進んで港のカードを見つけられる。試作は船 1 隻・Hakobune の桟橋 1 つ・カード 1 枚
-- 操船：PC はマウスを置いた所へ進んで止まる（海の外に出たら減速して止まる）。スマホは 1 タップでそこへ。スワイプはページのスクロールのまま。地図・タブ・カードでは反応せん
-- 着港すると灯台が紙から起き上がり、続けてカードが開く。閉じても、一度港を離れて入り直すまで開かん。「動きを減らす」設定では起き上がりを省く
-- Markdown に任意項目 `harbor:`（`x`・`y`・`symbol`）を追加。書いたカードだけ港になる。題名・画像・説明・URL は元の Markdown と `Card.astro` をそのまま使う
-- 追加：`VoyageSea.astro`・`src/lib/voyageSea.ts`・`src/assets/voyage/`（約 316KB・タブを開いた時だけ読む）・`scripts/make_voyage_assets.py`（宣伝動画 Hakobune v5 の版画から切り出し）。直し：`index.astro`・`content.config.ts`・`hakobune.md`・`VoyageRail.astro`（港名の札がタブに重なるのを止めた）
+- 最初の画面は今までのカード一覧のまま。「航海」を開くと、版画の海を船で進んで港を巡れる
+- 港はサイトの港と同じ 6 つ（APPS・RADIO・MUSIC・SIGNAL・ENGINE ROOM・AYN'S HARBOR）。着くと、その港の中身が全部ずらっと並ぶ。Hakobune だけは大きい灯台つきの別の港で、カードが 1 枚開く（マスター 2026-12-21。旧：Hakobune の港 1 つだけ）
+- 操船：PC はマウスを置いた所へ進んで止まる（海の外に出たら減速して止まる）。スマホは 1 タップでそこへ。スワイプはページのスクロールのまま。地図・タブ・カードでは反応せん。間に桟橋がある時は回り込む
+- 着港すると目印が紙から起き上がり、続けてカードが開く。閉じても、一度港を離れて入り直すまで開かん。「動きを減らす」設定では起き上がりを省く
+- 中身は一覧と同じデータ（`src/content/*.md`）。`.md` を足せば港の棚にも勝手に並ぶ。港の場所と絵は `src/lib/voyage.ts` の `sea`、専用の港は `.md` の任意項目 `harbor:`
+- 追加：`VoyageSea.astro`・`src/lib/voyageSea.ts`・`src/assets/voyage/`（約 630KB・タブを開いた時だけ読む）・`scripts/make_voyage_assets.py`。灯台・海・ブイは宣伝動画 Hakobune v5 の版画、ほかの港の絵 6 枚は ChatGPT に同じ画風で描かせた物。直し：`index.astro`・`voyage.ts`・`content.config.ts`・`hakobune.md`・`VoyageRail.astro`（港名の札がタブに重なるのを止めた）
 - 英語トップにはまだ無い
 
 ## 2026-12-21 — トップ（日英）の左端にガラスの弦（マスター OK 2026-12-21・TASK-47b406）

@@ -17,13 +17,27 @@ import {
 import seaImg from '../assets/voyage/sea.webp';
 import planksImg from '../assets/voyage/planks.webp';
 import lightImg from '../assets/voyage/light.webp';
+import phoneImg from '../assets/voyage/phone.webp';
+import radioImg from '../assets/voyage/radio.webp';
+import guitarImg from '../assets/voyage/guitar.webp';
+import signalImg from '../assets/voyage/signal.webp';
+import engineImg from '../assets/voyage/engine.webp';
+import helmImg from '../assets/voyage/helm.webp';
 import buoyR from '../assets/voyage/buoy_r.webp';
 import buoyB from '../assets/voyage/buoy_b.webp';
 
-/** 港のシンボル。増やす時はここと content.config.ts の harbor.symbol に足す */
-const SYMBOLS = { lighthouse: { img: lightImg, height: 5.2 } } as const;
+/** 港のシンボル。増やす時はここに足して、src/lib/voyage.ts の sea.symbol で指す */
+const SYMBOLS = {
+  lighthouse: { img: lightImg, height: 5.2 },
+  phone: { img: phoneImg, height: 5 },
+  radio: { img: radioImg, height: 5 },
+  guitar: { img: guitarImg, height: 5 },
+  signal: { img: signalImg, height: 5 },
+  engine: { img: engineImg, height: 5 },
+  helm: { img: helmImg, height: 5 },
+} as const;
 
-export interface SeaPort { id: string; x: number; y: number; symbol: keyof typeof SYMBOLS; label: string }
+export interface SeaPort { id: string; x: number; y: number; symbol: keyof typeof SYMBOLS; label: string; large?: boolean }
 export interface SeaOptions {
   canvas: HTMLCanvasElement;
   ports: SeaPort[];
@@ -38,15 +52,16 @@ export interface SeaOptions {
 export type SeaState = 'sailing' | 'docking' | 'card';
 
 // 海の広さ（海図の縦横比もこれ）
-export const SEA_W = 44;
-export const SEA_H = 30;
-export const START = { x: 0.3, y: 0.66 };
+export const SEA_W = 66;
+export const SEA_H = 42;
+export const START = { x: 0.5, y: 0.56 };
+const LARGE = 1.3;        // large: true の港の大きさ
 
 const PITCH = (44 * Math.PI) / 180;
 const FOV = 32;
 const PRINTED = new Color('#3f6db0'); // 寝とる間の色（海と同じ版で刷った青い絵に見せる）
 const UPRIGHT = new Color('#ffffff');
-const VMAX = 6.2;         // 船の最高速（単位/秒）
+const VMAX = 7.6;         // 船の最高速（単位/秒）
 const TURN = 2.8;         // 向き直る速さの上限（rad/秒）
 const ENTER = 3.6;        // 桟橋からこの距離に入ったら着港
 const LEAVE = 4.8;        // ここまで離れたら「一度出た」扱い
@@ -233,7 +248,7 @@ export async function mountSea(o: SeaOptions) {
     me.castShadow = true;
     return me;
   };
-  for (const [map, x, z] of [[red, -9, -7], [blue, 15, 7], [red, -17, 8], [blue, 0.5, -10.5]] as [Texture, number, number][]) {
+  for (const [map, x, z] of [[red, -5.5, 2.5], [blue, 7.5, -1.5], [red, 23.5, -14], [blue, -24.5, -13], [red, 1.5, 15], [blue, -19, 16.5], [red, 18, 16]] as [Texture, number, number][]) {
     const b = plate(map, 1.5);
     b.position.set(x, 0, z); b.rotation.x = -0.12;
     scene.add(b);
@@ -246,7 +261,8 @@ export async function mountSea(o: SeaOptions) {
   const ports = o.ports.map((p) => {
     const g = new Group();
     const px = (p.x - 0.5) * SEA_W, pz = (p.y - 0.5) * SEA_H;
-    g.position.set(px, 0, pz);
+    const s = p.large ? LARGE : 1;
+    g.position.set(px, 0, pz); g.scale.setScalar(s);
     const map = symbols[kinds.indexOf(p.symbol)];
     const h = SYMBOLS[p.symbol].height;
     // 切り抜いた跡（紙の白）。シンボルが起きると下から見える
@@ -282,7 +298,7 @@ export async function mountSea(o: SeaOptions) {
       ring.position.copy(post.position); ring.scale.set(1.35, 1.06, 1.35);
       g.add(ring, post);
     }
-    // 桟橋の先の門札（名前はカードの題名から）
+    // 桟橋の先の門札（名前はサイトの港の名前・カードの題名から）
     const gateGeo = new CylinderGeometry(0.1, 0.12, 1.5, 10);
     for (const s of [-1, 1]) {
       const post = new Mesh(gateGeo, postMat);
@@ -305,7 +321,7 @@ export async function mountSea(o: SeaOptions) {
     sign.position.set(0, 1.75, PIER - 0.05); sign.rotation.x = -0.3; sign.castShadow = true;
     g.add(sign);
     scene.add(g);
-    return { ...p, px, pz, flap, up: 0, vel: 0, want: 0, armed: true };
+    return { ...p, px, pz, s, flap, up: 0, vel: 0, want: 0, armed: true };
   });
 
   /* ── 船・泡・航跡・行き先の印 ── */
@@ -351,7 +367,7 @@ export async function mountSea(o: SeaOptions) {
 
   /* ── 状態 ── */
   const pos = new Vector2((START.x - 0.5) * SEA_W, (START.y - 0.5) * SEA_H);
-  let heading = -0.5;           // 0 = 右、プラスで時計回り（画面から見て）
+  let heading = -1.2;           // 0 = 右、プラスで時計回り（画面から見て）
   let spin = 0, speed = 0, dist = 0;
   let target: Vector2 | null = null;
   let state: SeaState = 'sailing';
@@ -364,14 +380,30 @@ export async function mountSea(o: SeaOptions) {
 
   /** 桟橋（港の中心から手前への線分）までの距離と、いちばん近い点 */
   const toPier = (p: (typeof ports)[number], v: Vector2) => {
-    const z = clamp(v.y, p.pz, p.pz + PIER);
+    const z = clamp(v.y, p.pz, p.pz + PIER * p.s);
     return { d: Math.hypot(v.x - p.px, v.y - z), z };
   };
   /** 桟橋・岩にめり込まんように押し出す。海の端からも出さん */
+  const reach = (p: (typeof ports)[number]) => 3 * p.s; // 船の半分の長さ＋札の幅。向きを変えても札に刺さらん
+  /** 行き先への向き。間に桟橋がある時は、引っかからんよう縁に沿って回り込む */
+  let side = 0; // 回り込む向き。途中で左右に迷わんよう、離れるまで変えん
+  const around = (ux: number, uz: number, d: number) => {
+    for (const p of ports) {
+      const q = toPier(p, pos), nx = (pos.x - p.px) / (q.d || 1), nz = (pos.y - q.z) / (q.d || 1);
+      const into = -(ux * nx + uz * nz);
+      if (q.d > reach(p) + 1.2) continue;
+      if (into < 0.05 || d < 1.6) { side = 0; return Math.atan2(uz, ux); }
+      if (!side) side = -nz * ux + nx * uz >= 0 ? 1 : -1;
+      const out = q.d < reach(p) + 0.3 ? 0.25 : 0;
+      return Math.atan2(nx * side + nz * out, -nz * side + nx * out);
+    }
+    side = 0;
+    return Math.atan2(uz, ux);
+  };
   const keepOut = (v: Vector2) => {
     for (const p of ports) {
       const { d, z } = toPier(p, v);
-      const r = 3; // 船の半分の長さ＋札の幅。向きを変えても札に刺さらん
+      const r = reach(p);
       if (d >= r) continue;
       const nx = d > 0.001 ? (v.x - p.px) / d : 0, nz = d > 0.001 ? (v.y - z) / d : 1;
       v.set(p.px + nx * r, z + nz * r);
@@ -426,8 +458,8 @@ export async function mountSea(o: SeaOptions) {
     if (state !== 'sailing' && docked) {
       // カードに隠れん所に港を置く（横長＝カードは左、縦長＝カードは下）
       const wide = canvas.clientWidth > 720;
-      gx = docked.px - (wide ? viewW * 0.17 : 0);
-      gz = docked.pz + (wide ? 1.0 : depth * 0.25);
+      gx = docked.px - (wide ? viewW * 0.08 : 0);
+      gz = docked.pz + (wide ? 1 - (docked.s - 1) * 4 : depth * 0.25 - (docked.s - 1) * 4);
     } else {
       // 真ん中あたりでは画面を動かさん＝船がポインターの真下まで来られる
       // 縦長の画面は、右上の海図の下に船が隠れんよう遊びを狭くする
@@ -438,7 +470,7 @@ export async function mountSea(o: SeaOptions) {
       // 縦長で港のそばにおる時は、港を左右の真ん中に寄せる（右上の海図の裏に入れん）
       // 離れるほど寄せを弱めて、出て行く先の海を見せる
       if (tall) for (const p of ports) {
-        const w = clamp((LEAVE + 1.5 - toPier(p, pos).d) / 1.5, 0, 1);
+        const w = clamp((LEAVE * p.s + 1.5 - toPier(p, pos).d) / 1.5, 0, 1);
         if (w) gx += (clamp(p.px, pos.x - viewW * 0.27, pos.x + viewW * 0.27) - gx) * w;
       }
     }
@@ -462,7 +494,7 @@ export async function mountSea(o: SeaOptions) {
       const dx = target.x - pos.x, dz = target.y - pos.y, d = Math.hypot(dx, dz);
       if (d < 0.35) target = null;
       else {
-        const err = wrap(Math.atan2(dz, dx) - heading);
+        const err = wrap(around(dx / d, dz / d, d) - heading);
         turn = clamp(err * 4.2, -TURN, TURN);
         // 近づいたら落とす。向きが合うまでは出力を絞る（行き先の周りを回り続けん）
         want = Math.min(VMAX, d * 1.9) * clamp(Math.cos(err), 0.12, 1);
@@ -481,8 +513,8 @@ export async function mountSea(o: SeaOptions) {
     /* 港：入る・出る */
     for (const p of ports) {
       const { d } = toPier(p, pos);
-      if (d > LEAVE) { p.armed = true; p.want = 0; }
-      if (state === 'sailing' && p.armed && d < ENTER) {
+      if (d > LEAVE * p.s) { p.armed = true; p.want = 0; }
+      if (state === 'sailing' && p.armed && d < ENTER * p.s) {
         p.armed = false; p.want = 1;
         docked = p; dockT = 0; target = null;
         setState('docking');

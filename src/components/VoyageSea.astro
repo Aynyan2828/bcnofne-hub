@@ -3,63 +3,73 @@
  * 「カード一覧／航海」の切り替えと、航海タブの中身（2026-12-21 試作）。
  *
  * - 最初は必ずカード一覧。JS が無い時は切り替え自体を出さん（一覧から全部のリンクに行ける）
- * - 航海に出るのは、Markdown に harbor: を書いたカードだけ。カードは一覧と同じ Card.astro・同じデータ
+ * - 港はサイトの港と同じ（src/lib/voyage.ts）。着いたら、その港の中身が全部並ぶ。データは index.astro が一覧と同じ物を渡す
+ * - Markdown に harbor: を書いたカード（今は Hakobune）は、大きい目印の専用の港になって Card.astro が 1 枚出る
  * - 船・海の処理（src/lib/voyageSea.ts）と絵は、航海タブを初めて開いた時に読む
  * - カードは <template> の中＝開くまで画像も読まん
  * - 一覧側は index.astro の #view-list。隠す飾り（航路・弦・AYN ナビ）は下の is:global の CSS
  */
 import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
 import Card from './Card.astro';
 
-interface PortCard {
-  id: string;
-  title: string; summary: string; url: string;
-  cta?: string; badge?: string; handle?: string;
-  icon?: ImageMetadata; image?: ImageMetadata;
-  harbor: { x: number; y: number; symbol: string };
+/** 港の棚の 1 行 */
+export interface ShelfRow {
+  title: string; url: string; sub?: string; note?: string; badge?: string;
+  image?: ImageMetadata; src?: string; // src は public/ の絵
 }
-interface Props { cards: PortCard[] }
-const { cards } = Astro.props;
-
-// 門札と海図の名前＝題名のカッコの前（「Hakobune（ハコブネ）」→「Hakobune」）
-const short = (t: string) => t.split(/[（(]/)[0].trim();
-const ports = cards.map((c) => ({ id: c.id, label: short(c.title), ...c.harbor }));
-// 海図の大きさ（voyageSea.ts の SEA_W : SEA_H = 44 : 30）
-const MW = 176, MH = 120;
+export interface SeaPortCard {
+  id: string;
+  sign: string;  // 門札
+  code: string;  // 海図の短い名前
+  name: string;  // 日本語の港名
+  x: number; y: number; symbol: string; large?: boolean;
+  /** 港の中身を全部並べる棚（サイトの港） */
+  shelves?: { title?: string; rows: ShelfRow[] }[];
+  /** 一覧と同じカード 1 枚（専用の港） */
+  card?: { title: string; summary: string; url: string; cta?: string; badge?: string; handle?: string; icon?: ImageMetadata; image?: ImageMetadata };
+}
+interface Props { ports: SeaPortCard[] }
+const { ports } = Astro.props;
+const seaPorts = ports.map(({ id, sign, name, x, y, symbol, large }) => ({ id, label: sign, name, x, y, symbol, large }));
+const out = (u: string) => (/^https?:\/\//.test(u) ? { target: '_blank', rel: 'noopener noreferrer' } : {});
+// 海図の大きさ（voyageSea.ts の SEA_W : SEA_H = 66 : 42）
+const MW = 264, MH = 168;
 ---
-{cards.length > 0 && (
+{ports.length > 0 && (
   <Fragment>
     <div class="vtabs" role="tablist" aria-label="見かたの切り替え" data-vtabs hidden>
       <button type="button" role="tab" id="tab-list" aria-controls="view-list" aria-selected="true">カード一覧</button>
       <button type="button" role="tab" id="tab-voyage" aria-controls="view-voyage" aria-selected="false" tabindex="-1">航海</button>
     </div>
 
-    <section class="voy" id="view-voyage" role="tabpanel" aria-labelledby="tab-voyage" data-voyage data-ports={JSON.stringify(ports)} hidden>
+    <section class="voy" id="view-voyage" role="tabpanel" aria-labelledby="tab-voyage" data-voyage data-ports={JSON.stringify(seaPorts)} hidden>
       <h2 class="voy__sr">航海：船で港を巡って、カードを見つける</h2>
       <div class="voy__stage" data-stage tabindex="-1">
         <canvas class="voy__sea" data-sea aria-hidden="true"></canvas>
 
         <p class="voy__hint" data-hint>
-          <span class="voy__hint-mouse">海の上でマウスを動かすと、船がそこへ進むばい。海図の旗を目指してみて。</span>
-          <span class="voy__hint-touch">海をタップすると、船がそこへ進むばい。海図の旗を目指してみて。</span>
+          <span class="voy__hint-mouse">海の上でマウスを動かすと、船がそこへ進むばい。海図の旗をたどって、港を巡ってみて。</span>
+          <span class="voy__hint-touch">海をタップすると、船がそこへ進むばい。海図の旗をたどって、港を巡ってみて。</span>
         </p>
 
         <div class="voy__map">
-          <svg viewBox={`0 0 ${MW} ${MH}`} role="img" aria-label={`航海地図。港は ${ports.map((p) => p.label).join('、')}`}>
+          <svg viewBox={`0 0 ${MW} ${MH}`} role="img" aria-label={`航海地図。港は ${ports.map((p) => p.name).join('、')}`}>
             <rect class="voy__map-sea" x="0" y="0" width={MW} height={MH} />
             <path class="voy__map-line" d={`M${MW / 3} 0V${MH}M${(MW / 3) * 2} 0V${MH}M0 ${MH / 2}H${MW}`} />
             {ports.map((p) => (
-              <g transform={`translate(${p.x * MW} ${p.y * MH})`}>
+              <g class:list={['voy__port', p.large && 'is-large']} data-mapport={p.id} transform={`translate(${p.x * MW} ${p.y * MH})`}>
                 <path class="voy__map-pole" d="M0 0V-19" />
                 <path class="voy__map-flag" d="M0 -19L13 -14.5L0 -10Z" />
                 <circle class="voy__map-dot" r="3.4" />
-                <text class="voy__map-name" x="0" y="-25" text-anchor="middle">{p.label}</text>
+                <text class="voy__map-name" x="0" y={p.large ? -31 : -25} text-anchor="middle">{p.code}</text>
               </g>
             ))}
-            <g data-mapship transform={`translate(${MW * 0.3} ${MH * 0.66}) rotate(-29)`}>
+            <g data-mapship transform={`translate(${MW * 0.5} ${MH * 0.56}) rotate(-69)`}>
               <path class="voy__map-ship" d="M10 0L-7 6.5L-3.5 0L-7 -6.5Z" />
             </g>
           </svg>
+          <p class="voy__near" aria-hidden="true">近くの港<b data-near></b></p>
         </div>
 
         <p class="voy__load" data-load role="status">海を広げよる…</p>
@@ -73,9 +83,35 @@ const MW = 176, MH = 120;
       </div>
       <p class="voy__foot">船を動かさんでも、<button type="button" data-tolist>カード一覧</button>から全部のページに行けるばい。</p>
 
-      {cards.map((c) => (
-        <template data-port={c.id}>
-          <Card title={c.title} summary={c.summary} url={c.url} cta={c.cta} badge={c.badge} handle={c.handle} icon={c.icon} image={c.image} />
+      {ports.map((p) => (
+        <template data-port={p.id}>
+          {p.card && <Card {...p.card} />}
+          {p.shelves && (
+            <div class="shelfcard">
+              <h3 class="shelfcard__name"><span>{p.sign}</span>{p.name}</h3>
+              {p.shelves.map((sh) => (
+                <Fragment>
+                  {sh.title && <h4 class="shelfcard__sub">{sh.title}</h4>}
+                  <ul>
+                    {sh.rows.map((r) => (
+                      <li>
+                        <a href={r.url} {...out(r.url)}>
+                          {r.image && <Image class="shelfcard__pic" src={r.image} alt="" width={112} height={112} fit="cover" loading="lazy" />}
+                          {r.src && <img class="shelfcard__pic" src={r.src} alt="" width="56" height="56" loading="lazy" />}
+                          <span class="shelfcard__text">
+                            {r.note && <small>{r.note}</small>}
+                            <b>{r.title}{r.badge && <em>{r.badge}</em>}</b>
+                            {r.sub && <span>{r.sub}</span>}
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </Fragment>
+              ))}
+              <a class="shelfcard__more" href={`#${p.id}`}>この港をカード一覧で見る</a>
+            </div>
+          )}
         </template>
       ))}
     </section>
@@ -101,6 +137,21 @@ const MW = 176, MH = 120;
     new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; run(); }).observe(stage);
     document.addEventListener('visibilitychange', run);
 
+    /* ── 海図：いちばん近い港の名前と、もう寄った港の印 ── */
+    const ports: { id: string; name: string; x: number; y: number }[] = JSON.parse(voy.dataset.ports!);
+    const near = $('[data-near]');
+    const flagOf = (id: string) => voy.querySelector(`[data-mapport="${id}"]`);
+    let nearId = '';
+    const markNear = (x: number, y: number, w: number, h: number) => {
+      const dist = (p: { x: number; y: number }) => Math.hypot(p.x * w - x, p.y * h + 2 - y);
+      const p = ports.reduce((a, b) => (dist(b) < dist(a) ? b : a));
+      if (p.id === nearId) return;
+      flagOf(nearId)?.classList.remove('is-near');
+      flagOf(p.id)?.classList.add('is-near');
+      nearId = p.id;
+      near.textContent = p.name;
+    };
+
     const launch = async () => {
       if (sea || loading) return;
       loading = true;
@@ -111,9 +162,10 @@ const MW = 176, MH = 120;
         const [, , mw, mh] = voy.querySelector('svg[role=img]')!.getAttribute('viewBox')!.split(' ').map(Number);
         sea = await mountSea({
           canvas: $<HTMLCanvasElement>('[data-sea]'),
-          ports: JSON.parse(voy.dataset.ports!),
+          ports: ports as Parameters<typeof mountSea>[0]['ports'],
           reduced: () => reduce.matches,
           onPose: (x, y, deg) => {
+            markNear(x * SEA_W, y * SEA_H, SEA_W, SEA_H);
             mapShip.setAttribute('transform', `translate(${(x * mw).toFixed(1)} ${(y * mh).toFixed(1)}) rotate(${deg.toFixed(0)})`);
             // 動かし方が分かったら案内は引っ込める
             if (!hint.classList.contains('is-off') && Math.hypot((x - START.x) * SEA_W, (y - START.y) * SEA_H) > 4) hint.classList.add('is-off');
@@ -135,10 +187,13 @@ const MW = 176, MH = 120;
     function showCard(id: string) {
       const t = [...voy!.querySelectorAll<HTMLTemplateElement>('template[data-port]')].find((e) => e.dataset.port === id);
       if (!t) { sea?.resume(); return; }
+      flagOf(id)?.classList.add('is-seen');
       body.replaceChildren(t.content.cloneNode(true));
       // 一覧では 1 文字ずつ書く演出が付く属性。ここではすぐ読めるように外す
       for (const el of body.querySelectorAll('[data-type]')) el.removeAttribute('data-type');
       card.hidden = false;
+      card.setAttribute('aria-label', `${ports.find((p) => p.id === id)?.name}の紹介カード`);
+      body.scrollTop = 0;
       hint.classList.add('is-off');
       card.focus({ preventScroll: true });
     }
@@ -250,7 +305,7 @@ const MW = 176, MH = 120;
   .voy__map {
     position: absolute;
     top: 12px; right: 12px;
-    width: clamp(132px, 17vw, 196px);
+    width: clamp(150px, 20vw, 236px);
     padding: 5px;
     background: #faf0d6;
     border: 2px solid #0c1030;
@@ -264,7 +319,12 @@ const MW = 176, MH = 120;
   .voy__map-pole { stroke: #0c1030; stroke-width: 2; }
   .voy__map-flag { fill: #e2231a; stroke: #0c1030; stroke-width: 1.4; stroke-linejoin: round; }
   .voy__map-dot { fill: #e2231a; stroke: #0c1030; stroke-width: 1.6; }
-  .voy__map-name { font-family: var(--font-display); font-size: 19px; fill: #0c1030; }
+  .voy__map-name { font-family: var(--font-display); font-size: 14px; fill: #0c1030; }
+  .voy__port.is-large .voy__map-flag { transform: scale(1.35); }
+  .voy__port.is-seen .voy__map-flag, .voy__port.is-seen .voy__map-dot { fill: #e59a22; }
+  .voy__port.is-near .voy__map-dot { r: 5.5px; stroke-width: 2.4; }
+  .voy__near { margin: 5px 2px 1px; line-height: 1.3; font-size: 0.78rem; color: #1f2540; }
+  .voy__near b { margin-left: 0.5em; font-size: 0.95rem; font-family: var(--font-display); font-weight: 400; }
   .voy__map-ship { fill: #0c1030; stroke: #faf0d6; stroke-width: 1.6; paint-order: stroke; stroke-linejoin: round; }
 
   .voy__hint, .voy__load {
@@ -325,6 +385,23 @@ const MW = 176, MH = 120;
   .voy__card :global(.card__icon) { position: absolute; }
   .voy__card :global(.card__icon ~ .card__body .card__meta) { min-height: 64px; padding: 0 40px 0 78px; align-content: center; gap: 0.2rem 0.5rem; }
   .voy__card :global(.card__summary) { margin: 0.7rem 0 0.6rem; font-size: 1.08rem; line-height: 1.6; }
+  .shelfcard { padding: 0.9rem 0.9rem 1rem; background: var(--c-card); color: #1f2540; }
+  .shelfcard :is(ul, h3, h4) { margin: 0; padding: 0; list-style: none; }
+  .shelfcard h3 { padding-right: 46px; font-family: var(--font-display); font-weight: 400; font-size: 1.35rem; line-height: 1.3; }
+  .shelfcard h3 span { display: block; font-size: 0.86rem; letter-spacing: 0.08em; color: #2d5a96; }
+  .shelfcard h4 { margin: 1.1rem 0 0; font-size: 0.95rem; color: #2d5a96; }
+  .shelfcard ul { margin-top: 0.5rem; }
+  .shelfcard li { border-top: 1px solid #e0d6bb; }
+  .shelfcard li a { display: flex; align-items: center; gap: 0.8rem; min-height: 56px; padding: 0.55rem 0.2rem; color: inherit; text-decoration: none; }
+  .shelfcard li a:hover b { text-decoration: underline; text-underline-offset: 0.2em; }
+  .shelfcard a:focus-visible { outline: 3px solid #2d5a96; outline-offset: -2px; border-radius: 8px; }
+  .shelfcard__pic { flex: none; width: 56px; height: 56px; border-radius: 12px; object-fit: cover; }
+  .shelfcard__text { min-width: 0; font-size: 0.86rem; line-height: 1.45; }
+  .shelfcard__text > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; color: #4a5170; }
+  .shelfcard__text small { display: block; color: #4a5170; }
+  .shelfcard__text b { display: block; font-size: 1rem; font-weight: 600; }
+  .shelfcard__text em { margin-left: 0.6em; padding: 0.1em 0.6em; border-radius: 99px; background: #e8eefb; color: #2d5a96; font-style: normal; font-weight: 400; font-size: 0.78rem; white-space: nowrap; }
+  .shelfcard__more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0.6rem; color: #2d5a96; text-underline-offset: 0.2em; }
   .voy__foot { margin: 1rem 0 0; text-align: center; color: #fff; font-size: 1rem; text-shadow: 0 1px 3px #0c1030, 0 0 10px #0c1030; }
   .voy__foot button {
     padding: 0.55em 0.2em; border: 0; background: none; color: inherit; font: inherit;
@@ -333,8 +410,13 @@ const MW = 176, MH = 120;
   .voy__foot button:focus-visible { outline: 3px solid #fff; }
 
   @media (max-width: 720px) {
-    .voy__map { top: 8px; right: 8px; width: 112px; padding: 4px; }
-    .voy__map-name { font-size: 23px; }
+    .voy__map { top: 8px; right: 8px; width: 120px; padding: 4px; }
+    .voy__near b { display: block; margin: 0; white-space: nowrap; }
+    /* 狭い画面の海図は旗だけ。名前は下の「近くの港」に出す */
+    .voy__map-name { display: none; }
+    .voy__map-flag, .voy__map-dot { transform: scale(1.5); }
+    .voy__map-pole { transform: scale(1.5); }
+    .voy__map-ship { transform: scale(1.7); }
     .voy__stage { height: clamp(400px, calc(100svh - 11rem), 640px); }
     .voy__card :global(.card__summary) { font-size: 0.9rem; line-height: 1.5; }
     .voy__card { left: 12px; right: 12px; top: auto; bottom: 12px; translate: none; width: auto; max-height: 74%; }

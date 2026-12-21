@@ -15,8 +15,8 @@ const cardBase = {
   // /apps.json 用の短い一言（未指定なら summary を使う）。
   tagline: z.string().optional(),
   taglineEn: z.string().optional(),
-  // 「航海」タブの港（任意）。書いたカードだけ海に桟橋が立つ。書かんカードは今まで通り一覧だけ。
-  // 題名・画像・説明・URL は上の項目をそのまま使う（ここには場所しか書かん）。
+  // 「航海」タブの専用の港（任意）。書いたカードだけ、大きい目印つきで海に単独で立つ（今は Hakobune だけ）。
+  // ふつうのカードは書かんでよか＝APPS HARBOR などの港の棚に自動で並ぶ（港の場所は src/lib/voyage.ts）。
   harbor: z
     .object({
       x: z.number().min(0.08).max(0.92), // 海図の左=0 〜 右=1
