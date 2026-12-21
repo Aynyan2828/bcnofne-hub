@@ -6,9 +6,10 @@
 - 港はサイトの港と同じ 6 つ（APPS・RADIO・MUSIC・SIGNAL・ENGINE ROOM・AYN'S HARBOR）。着くと、その港の中身が全部ずらっと並ぶ。Hakobune だけは大きい灯台つきの別の港で、カードが 1 枚開く（マスター 2026-12-21。旧：Hakobune の港 1 つだけ）
 - 操船：PC はマウスを置いた所へ進んで止まる（海の外に出たら減速して止まる）。スマホは 1 タップでそこへ。スワイプはページのスクロールのまま。地図・タブ・カードでは反応せん。間に桟橋がある時は回り込む
 - 海の縁に、近い港 3 つの方向を名前と矢印の札で出す。右上の海図は、いちばん近い港の旗が青、寄った港の旗が山吹になる
-- 着港すると目印が紙から起き上がり、続けてカードが開く。閉じても、一度港を離れて入り直すまで開かん。「動きを減らす」設定では起き上がりを省く
+- 着港すると、粒が渦を巻いて港に集まって光り、目印とあゆにゃん（版画調・港ごとに別のポーズ 7 種）が紙からバンと起き上がって、粒がカードに組み上がる。閉じる時はカードが粒になって港へ吸い込まれる。動きは Bridge アプリの HoloFX と同じ（マスター 2026-12-21）。閉じても、一度港を離れて入り直すまで開かん。「動きを減らす」設定では粒と起き上がりの動きを省く
+- 船は BCNOFNe のロゴの船がもと：三日月と波の帆・反り屋根の船室・ちょうちん（マスター 2026-12-21「船のデザインも変えた方がいい」。旧：白い三角帆の小舟）。着くと桟橋の横に泊まる
 - 中身は一覧と同じデータ（`src/content/*.md`）。`.md` を足せば港の棚にも勝手に並ぶ。港の場所と絵は `src/lib/voyage.ts` の `sea`、専用の港は `.md` の任意項目 `harbor:`
-- 追加：`VoyageSea.astro`・`src/lib/voyageSea.ts`・`src/assets/voyage/`（約 630KB・タブを開いた時だけ読む）・`scripts/make_voyage_assets.py`。灯台・海・ブイは宣伝動画 Hakobune v5 の版画、ほかの港の絵 6 枚は ChatGPT に同じ画風で描かせた物。直し：`index.astro`・`voyage.ts`・`content.config.ts`・`hakobune.md`・`VoyageRail.astro`（港名の札がタブに重なるのを止めた）
+- 追加：`VoyageSea.astro`・`src/lib/voyageSea.ts`（海）・`voyageShip.ts`（船）・`voyageFx.ts`（粒）・`src/assets/voyage/`（約 1.2MB・タブを開いた時だけ読む）・`scripts/make_voyage_assets.py`。灯台・海・ブイは宣伝動画 Hakobune v5 の版画、ほかの港の絵 6 枚・あゆにゃん 7 人・船の設計図は ChatGPT に同じ画風で描かせた物。直し：`index.astro`・`voyage.ts`・`content.config.ts`・`hakobune.md`・`VoyageRail.astro`（港名の札がタブに重なるのを止めた）
 - 英語トップにはまだ無い
 
 ## 2026-12-21 — トップ（日英）の左端にガラスの弦（マスター OK 2026-12-21・TASK-47b406）

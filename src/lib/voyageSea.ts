@@ -9,7 +9,7 @@
  *  - 指：タップ（click）だけ。スワイプはページのスクロールに任せる（touch-action を触らん）
  */
 import {
-  AmbientLight, BackSide, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, Color, CylinderGeometry,
+  AmbientLight, BackSide, BoxGeometry, CanvasTexture, Color, CylinderGeometry,
   DirectionalLight, DoubleSide, Group, Mesh, MeshBasicMaterial, MeshLambertMaterial, PCFSoftShadowMap,
   PerspectiveCamera, Plane, PlaneGeometry, Raycaster, RepeatWrapping, Scene, SRGBColorSpace, Texture,
   TextureLoader, Vector2, Vector3, WebGLRenderer,
@@ -23,18 +23,26 @@ import guitarImg from '../assets/voyage/guitar.webp';
 import signalImg from '../assets/voyage/signal.webp';
 import engineImg from '../assets/voyage/engine.webp';
 import helmImg from '../assets/voyage/helm.webp';
+import aynLighthouse from '../assets/voyage/ayn_lighthouse.webp';
+import aynPhone from '../assets/voyage/ayn_phone.webp';
+import aynRadio from '../assets/voyage/ayn_radio.webp';
+import aynGuitar from '../assets/voyage/ayn_guitar.webp';
+import aynSignal from '../assets/voyage/ayn_signal.webp';
+import aynEngine from '../assets/voyage/ayn_engine.webp';
+import aynHelm from '../assets/voyage/ayn_helm.webp';
 import buoyR from '../assets/voyage/buoy_r.webp';
 import buoyB from '../assets/voyage/buoy_b.webp';
+import { buildShip, loadShipArt, type ShipArt } from './voyageShip';
 
-/** 港のシンボル。増やす時はここに足して、src/lib/voyage.ts の sea.symbol で指す */
+/** 港のシンボルと、その横に立つあゆにゃん（ayn）。増やす時はここに足して、src/lib/voyage.ts の sea.symbol で指す */
 const SYMBOLS = {
-  lighthouse: { img: lightImg, height: 5.2 },
-  phone: { img: phoneImg, height: 5 },
-  radio: { img: radioImg, height: 5 },
-  guitar: { img: guitarImg, height: 5 },
-  signal: { img: signalImg, height: 5 },
-  engine: { img: engineImg, height: 5 },
-  helm: { img: helmImg, height: 5 },
+  lighthouse: { img: lightImg, height: 5.2, ayn: aynLighthouse },
+  phone: { img: phoneImg, height: 5, ayn: aynPhone },
+  radio: { img: radioImg, height: 5, ayn: aynRadio },
+  guitar: { img: guitarImg, height: 5, ayn: aynGuitar },
+  signal: { img: signalImg, height: 5, ayn: aynSignal },
+  engine: { img: engineImg, height: 5, ayn: aynEngine },
+  helm: { img: helmImg, height: 5, ayn: aynHelm },
 } as const;
 
 export interface SeaPort { id: string; x: number; y: number; symbol: keyof typeof SYMBOLS; label: string; large?: boolean }
@@ -43,6 +51,8 @@ export interface SeaOptions {
   ports: SeaPort[];
   /** 動きを減らす設定。起き上がりを一瞬で済ませて、波の揺れも止める */
   reduced: () => boolean;
+  /** 粒が港に集まりきって、絵が起き上がる瞬間 */
+  onRise?: () => void;
   /** シンボルが立ち上がった直後 */
   onArrive: (id: string) => void;
   /** 船の位置（海図の 0〜1）と向き（度。0=右、時計回り） */
@@ -57,7 +67,7 @@ export type SeaState = 'sailing' | 'docking' | 'card';
 export const SEA_W = 66;
 export const SEA_H = 42;
 export const START = { x: 0.5, y: 0.56 };
-const LARGE = 1.3;        // large: true の港の大きさ
+const LARGE = 1.18;        // large: true の港の大きさ
 
 const PITCH = (44 * Math.PI) / 180;
 const FOV = 32;
@@ -66,7 +76,9 @@ const UPRIGHT = new Color('#ffffff');
 const VMAX = 7.6;         // 船の最高速（単位/秒）
 const TURN = 2.8;         // 向き直る速さの上限（rad/秒）
 const ENTER = 3.6;        // 桟橋からこの距離に入ったら着港
-const LEAVE = 4.8;        // ここまで離れたら「一度出た」扱い
+const LEAVE = 6.6;        // ここまで離れたら「一度出た」扱い
+export const GATHER = 0.5; // 着いてから、粒が港に集まりきるまで（秒）
+const AYN_H = 4, AYN_X = -2.75; // 港に立つあゆにゃんの背丈と、桟橋からの横の離れ（右は海図の裏に入るけん左）
 const PIER = 4.4;         // 桟橋の長さ（港の中心から手前へ）
 const PAPER = '#faf0d6';
 const INK = '#0c1030';
@@ -98,94 +110,6 @@ function hatch(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: 
   }
 }
 
-/** 三角・四角の面を、折り紙みたいに平らな面のまま組む */
-function faces(list: { p: number[][]; uv: number[][] }[]): BufferGeometry {
-  const pos: number[] = [], uv: number[] = [];
-  for (const f of list) for (let i = 1; i < f.p.length - 1; i++) for (const k of [0, i, i + 1]) {
-    pos.push(...f.p[k]); uv.push(...f.uv[k]);
-  }
-  const g = new BufferGeometry();
-  g.setAttribute('position', new BufferAttribute(new Float32Array(pos), 3));
-  g.setAttribute('uv', new BufferAttribute(new Float32Array(uv), 2));
-  g.computeVertexNormals();
-  return g;
-}
-
-function buildShip(): Group {
-  const ship = new Group();
-  const hullTex = draw(512, 160, (g) => {
-    g.fillStyle = PAPER; g.fillRect(0, 0, 512, 160);
-    g.fillStyle = '#e2231a'; g.fillRect(0, 62, 512, 58);
-    g.fillStyle = '#123a63'; g.fillRect(0, 120, 512, 40);
-    g.fillStyle = INK; g.fillRect(0, 0, 512, 12); g.fillRect(0, 56, 512, 8); g.fillRect(0, 116, 512, 7);
-    hatch(g, 0, 66, 512, 48, 6, 0.42);
-    hatch(g, 0, 16, 512, 38, 4, 0.22);
-  });
-  const deckTex = draw(256, 128, (g) => {
-    g.fillStyle = '#e8912a'; g.fillRect(0, 0, 256, 128);
-    g.fillStyle = INK; for (let i = 0; i <= 6; i++) g.fillRect(0, i * 21, 256, 4);
-    hatch(g, 20, 6, 200, 116, 12, 0.5);
-  });
-  // 前が +x。左右対称の船体を平らな面で
-  const B = [1.75, 0.72, 0], b = [1.15, -0.12, 0];
-  const M = (s: number) => [0.1, 0.5, 0.66 * s], m = (s: number) => [0.1, -0.12, 0.4 * s];
-  const S = (s: number) => [-1.35, 0.66, 0.46 * s], t = (s: number) => [-1.12, -0.12, 0.3 * s];
-  const side = (p: number[][]) => ({ p, uv: p.map((q) => [(q[0] + 1.4) / 3.2, (q[1] + 0.14) / 0.88]) });
-  const hullGeo = faces([
-    side([B, b, m(1), M(1)]), side([M(1), m(1), t(1), S(1)]),
-    side([B, M(-1), m(-1), b]), side([M(-1), S(-1), t(-1), m(-1)]),
-    side([S(1), t(1), t(-1), S(-1)]),
-  ]);
-  const deckP = [B, M(1), S(1), S(-1), M(-1)].map((q) => [q[0] * 0.94, q[1] - 0.07, q[2] * 0.9]);
-  const deckGeo = faces([{ p: deckP, uv: deckP.map((q) => [(q[0] + 1.4) / 3.2, q[2] + 0.5]) }]);
-  const hull = new Mesh(hullGeo, new MeshLambertMaterial({ map: hullTex, side: DoubleSide }));
-  const deck = new Mesh(deckGeo, new MeshLambertMaterial({ map: deckTex, side: DoubleSide }));
-  // 黒い輪郭線（ひと回り大きい裏面）
-  const rim = new Mesh(hullGeo, new MeshBasicMaterial({ color: INK, side: BackSide }));
-  rim.scale.set(1.07, 1.05, 1.16); rim.position.y = -0.03;
-  hull.castShadow = true;
-  ship.add(rim, hull, deck);
-
-  const mast = new Mesh(new CylinderGeometry(0.05, 0.065, 2.7, 8), new MeshLambertMaterial({ color: '#7a3b12' }));
-  mast.position.set(0.12, 1.6, 0); mast.castShadow = true;
-  ship.add(mast);
-
-  // 帆。真ん中をふくらませた紙。角度を少し付けて、どの向きでも薄い線だけにならんようにする
-  const sail = (pts: number[][], belly: number, stripes: string | null, rot: number) => {
-    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
-    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-    const tex = draw(256, 256, (g) => {
-      const P = pts.map((p) => [((p[0] - x0) / (x1 - x0)) * 256, (1 - (p[1] - y0) / (y1 - y0)) * 256]);
-      g.fillStyle = PAPER; g.fillRect(0, 0, 256, 256);
-      if (stripes) { g.fillStyle = stripes; g.fillRect(0, 168, 256, 34); }
-      hatch(g, 0, 20, 256, 220, 16, 0.34);
-      g.strokeStyle = INK; g.lineWidth = 17; g.lineJoin = 'round';
-      g.beginPath(); P.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.closePath(); g.stroke();
-    });
-    const c = [0, 1].map((k) => pts.reduce((s, p) => s + p[k], 0) / 3);
-    const uvOf = (p: number[]) => [(p[0] - x0) / (x1 - x0), (p[1] - y0) / (y1 - y0)];
-    const list = [0, 1, 2].map((i) => {
-      const a = pts[i], d = pts[(i + 1) % 3];
-      return { p: [[a[0], a[1], 0], [d[0], d[1], 0], [c[0], c[1], belly]], uv: [uvOf(a), uvOf(d), uvOf(c)] };
-    });
-    const me = new Mesh(faces(list), new MeshLambertMaterial({ map: tex, side: DoubleSide }));
-    me.castShadow = true;
-    const g = new Group(); g.position.set(0.12, 0, 0); g.rotation.y = rot; g.add(me);
-    ship.add(g);
-  };
-  sail([[-0.08, 0.95], [-0.08, 2.85], [-1.4, 1.05]], 0.3, '#e2231a', 0.42);
-  sail([[0.1, 2.6], [0.1, 0.95], [1.45, 0.92]], 0.22, null, 0.2);
-
-  // 舳先が分かるよう、マストの先に赤い旗（後ろへなびく）
-  const flag = new Mesh(
-    faces([{ p: [[0, 3.1, 0], [0, 2.72, 0], [-0.75, 2.88, 0.12]], uv: [[0, 0], [0, 1], [1, 0.5]] }]),
-    new MeshLambertMaterial({ color: '#e2231a', side: DoubleSide }));
-  flag.position.x = 0.12; flag.castShadow = true;
-  ship.add(flag);
-  ship.scale.setScalar(1.05);
-  return ship;
-}
-
 export async function mountSea(o: SeaOptions) {
   const { canvas } = o;
   const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' });
@@ -206,11 +130,13 @@ export async function mountSea(o: SeaOptions) {
   const font = document.fonts
     ? document.fonts.load('64px "Yusei Magic"', o.ports.map((p) => p.label).join('')).catch(() => []) : null;
   const kinds = [...new Set(o.ports.map((p) => p.symbol))];
-  let sea: Texture, planks: Texture, red: Texture, blue: Texture, symbols: Texture[];
+  let sea: Texture, planks: Texture, red: Texture, blue: Texture, symbols: Texture[], figures: Texture[], shipArt: ShipArt;
   try {
-    [sea, planks, red, blue, symbols] = await Promise.all([
+    [sea, planks, red, blue, symbols, figures, shipArt] = await Promise.all([
       load(seaImg.src), load(planksImg.src), load(buoyR.src), load(buoyB.src),
       Promise.all(kinds.map((k) => load(SYMBOLS[k].img.src))),
+      Promise.all(kinds.map((k) => load(SYMBOLS[k].ayn.src))),
+      loadShipArt(load),
     ]);
     await font;
   } catch (err) {
@@ -268,6 +194,8 @@ export async function mountSea(o: SeaOptions) {
     const map = symbols[kinds.indexOf(p.symbol)];
     const h = SYMBOLS[p.symbol].height;
     // 切り抜いた跡（紙の白）。シンボルが起きると下から見える
+    // 紙の立て札 1 枚ぶん：寝とる絵（flap）と、起きた跡の紙の白（hole）
+    const popup = (map: Texture, h: number, x: number, y: number, z: number) => {
     const hole = plate(map, h);
     hole.material = new MeshBasicMaterial({
       map, alphaTest: 0.5, side: DoubleSide, color: '#ffffff',
@@ -277,10 +205,14 @@ export async function mountSea(o: SeaOptions) {
         'outgoingLight = vec3(0.95, 0.86, 0.66);\n#include <opaque_fragment>');
     };
     hole.castShadow = false;
-    hole.rotation.x = -Math.PI / 2; hole.position.y = 0.015;
+    hole.rotation.x = -Math.PI / 2; hole.position.set(x, y, z);
     const flap = plate(map, h);
-    flap.position.y = 0.03;
+    flap.position.set(x, y + 0.012, z);
     g.add(hole, flap);
+    return { flap, up: 0, vel: 0 };
+    };
+    const sym = popup(map, h, 0, 0.012, 0);
+    const ayn = popup(figures[kinds.indexOf(p.symbol)], AYN_H, AYN_X, 0.036, 1.1);
 
     // 桟橋
     const dark = new MeshBasicMaterial({ color: INK, side: BackSide });
@@ -323,11 +255,11 @@ export async function mountSea(o: SeaOptions) {
     sign.position.set(0, 1.75, PIER - 0.05); sign.rotation.x = -0.3; sign.castShadow = true;
     g.add(sign);
     scene.add(g);
-    return { ...p, px, pz, s, flap, up: 0, vel: 0, want: 0, armed: true };
+    return { ...p, px, pz, s, sym, ayn, want: 0, armed: true };
   });
 
   /* ── 船・泡・航跡・行き先の印 ── */
-  const ship = buildShip();
+  const { ship, trim } = buildShip(shipArt);
   scene.add(ship);
   const ringTex = (paint: (g: CanvasRenderingContext2D) => void) => draw(256, 256, paint);
   const foam = flat(4.3, 2.5, new MeshBasicMaterial({
@@ -374,16 +306,18 @@ export async function mountSea(o: SeaOptions) {
   let target: Vector2 | null = null;
   let state: SeaState = 'sailing';
   let docked: (typeof ports)[number] | null = null;
+  let lastDock: (typeof ports)[number] | null = null;
   let dockT = 0;
   const look = new Vector2(pos.x + 1, pos.y - 3); // 出航の時は、北の灯台の門札まで見せる
   let viewW = 20, viewD = 20, aspect = 1;
 
   const setState = (s: SeaState) => { state = s; o.onState?.(s); };
 
-  /** 桟橋（港の中心から手前への線分）までの距離と、いちばん近い点 */
+  /** 桟橋とあゆにゃんの立つ所（港の中心から手前・左への長四角）までの距離と、いちばん近い点 */
   const toPier = (p: (typeof ports)[number], v: Vector2) => {
     const z = clamp(v.y, p.pz, p.pz + PIER * p.s);
-    return { d: Math.hypot(v.x - p.px, v.y - z), z };
+    const x = clamp(v.x, p.px + (AYN_X + 0.5) * p.s, p.px);
+    return { d: Math.hypot(v.x - x, v.y - z), x, z };
   };
   /** 桟橋・岩にめり込まんように押し出す。海の端からも出さん */
   const reach = (p: (typeof ports)[number]) => 3 * p.s; // 船の半分の長さ＋札の幅。向きを変えても札に刺さらん
@@ -391,7 +325,7 @@ export async function mountSea(o: SeaOptions) {
   let side = 0; // 回り込む向き。途中で左右に迷わんよう、離れるまで変えん
   const around = (ux: number, uz: number, d: number) => {
     for (const p of ports) {
-      const q = toPier(p, pos), nx = (pos.x - p.px) / (q.d || 1), nz = (pos.y - q.z) / (q.d || 1);
+      const q = toPier(p, pos), nx = (pos.x - q.x) / (q.d || 1), nz = (pos.y - q.z) / (q.d || 1);
       const into = -(ux * nx + uz * nz);
       if (q.d > reach(p) + 1.2) continue;
       if (into < 0.05 || d < 1.6) { side = 0; return Math.atan2(uz, ux); }
@@ -404,11 +338,11 @@ export async function mountSea(o: SeaOptions) {
   };
   const keepOut = (v: Vector2) => {
     for (const p of ports) {
-      const { d, z } = toPier(p, v);
+      const { d, x, z } = toPier(p, v);
       const r = reach(p);
       if (d >= r) continue;
-      const nx = d > 0.001 ? (v.x - p.px) / d : 0, nz = d > 0.001 ? (v.y - z) / d : 1;
-      v.set(p.px + nx * r, z + nz * r);
+      const nx = d > 0.001 ? (v.x - x) / d : 0, nz = d > 0.001 ? (v.y - z) / d : 1;
+      v.set(x + nx * r, z + nz * r);
     }
     v.x = clamp(v.x, -SEA_W / 2 + 1.6, SEA_W / 2 - 1.6);
     v.y = clamp(v.y, -SEA_H / 2 + 1.6, SEA_H / 2 - 1.6);
@@ -460,7 +394,7 @@ export async function mountSea(o: SeaOptions) {
     if (state !== 'sailing' && docked) {
       // カードに隠れん所に港を置く（横長＝カードは左、縦長＝カードは下）
       const wide = canvas.clientWidth > 720;
-      gx = docked.px - (wide ? viewW * 0.08 : 0);
+      gx = docked.px - (wide ? Math.max(2.6, viewW * 0.125) : 0.9) * docked.s;
       gz = docked.pz + (wide ? 1 - (docked.s - 1) * 4 : depth * 0.27 - (docked.s - 1) * 4);
     } else {
       // 真ん中あたりでは画面を動かさん＝船がポインターの真下まで来られる
@@ -523,6 +457,14 @@ export async function mountSea(o: SeaOptions) {
     speed += (want - speed) * damp(want > speed ? 2.2 : 3.4, dt);
     if (speed < 0.02 && want === 0) speed = 0;
     const step0 = pos.clone();
+    if (state !== 'sailing' && docked) {
+      // 着いたら船を泊める。横長＝桟橋の右、縦長＝桟橋の先（カードの裏）。門札やあゆにゃんにかぶせん
+      const s = docked.s, wide = canvas.clientWidth > 720, k = calm ? 1 : damp(3, dt);
+      const past = wide && pos.x > docked.px + s; // 左から来た時は、桟橋の先を回ってから右へ
+      pos.x += (docked.px + (wide ? 3.8 * s : 0) - pos.x) * k;
+      pos.y += (docked.pz + (past ? 3.2 : PIER + 4.2) * s - pos.y) * k;
+      heading = wrap(heading + wrap((wide ? -0.7 : -Math.PI / 2) - heading) * k);
+    }
     pos.x += Math.cos(heading) * speed * dt;
     pos.y += Math.sin(heading) * speed * dt;
     keepOut(pos);
@@ -533,24 +475,30 @@ export async function mountSea(o: SeaOptions) {
       const { d } = toPier(p, pos);
       if (d > LEAVE * p.s) { p.armed = true; p.want = 0; }
       if (state === 'sailing' && p.armed && d < ENTER * p.s) {
-        p.armed = false; p.want = 1;
-        docked = p; dockT = 0; target = null;
+        p.armed = false;
+        docked = lastDock = p; dockT = 0; target = null;
         setState('docking');
       }
       // 起き上がり：ばね（少し行き過ぎて戻る）
-      if (calm) { p.up = p.want; p.vel = 0; }
-      else {
-        p.vel += ((p.want - p.up) * 130 - p.vel * 13) * dt;
-        p.up += p.vel * dt;
-        if (p.up < 0) { p.up = 0; p.vel = 0; }
+      // あゆにゃんは、シンボルが立ちかけてから追いかけて立つ
+      for (const [f, to] of [[p.sym, p.want], [p.ayn, p.want && p.sym.up > 0.55 ? 1 : 0]] as const) {
+        if (calm) { f.up = p.want; f.vel = 0; }
+        else {
+          f.vel += ((to - f.up) * 210 - f.vel * 14) * dt; // バンッと立って、少し行き過ぎて戻る
+          f.up += f.vel * dt;
+          if (f.up < 0) { f.up = 0; f.vel = 0; }
+        }
+        const up = clamp(f.up, 0, 1);
+        (f.flap.material as MeshLambertMaterial).color.lerpColors(PRINTED, UPRIGHT, clamp(f.up * 1.6, 0, 1));
+        f.flap.castShadow = f.up > 0.02;
+        f.flap.rotation.x = -(Math.PI / 2) * (1 - f.up) - 0.1 * up;
       }
-      (p.flap.material as MeshLambertMaterial).color.lerpColors(PRINTED, UPRIGHT, clamp(p.up * 1.6, 0, 1));
-      p.flap.castShadow = p.up > 0.02;
-      p.flap.rotation.x = -(Math.PI / 2) * (1 - p.up) - 0.1 * clamp(p.up, 0, 1);
+      p.ayn.flap.rotation.z = calm ? 0 : Math.sin(t * 2.4) * 0.03 * clamp(p.ayn.up, 0, 1); // 立っとる間、少し揺れる
     }
     if (state === 'docking' && docked) {
       dockT += dt;
-      if (calm || dockT > 0.62) { setState('card'); o.onArrive(docked.id); }
+      if (!docked.want && (calm || dockT > GATHER)) { docked.want = 1; if (!calm) o.onRise?.(); }
+      if (calm || dockT > GATHER + 0.55) { setState('card'); o.onArrive(docked.id); }
     }
 
     /* 見た目 */
@@ -558,6 +506,7 @@ export async function mountSea(o: SeaOptions) {
     ship.position.set(pos.x, 0.12 + bob, pos.y);
     ship.rotation.set(0, -heading, 0);
     if (!calm) { ship.rotateX(clamp(spin * 0.07, -0.16, 0.16) + Math.sin(t * 1.4) * 0.025); ship.rotateZ(speed * 0.008); }
+    trim(heading, calm ? 0 : t, speed);
     foamPivot.position.set(pos.x, 0, pos.y);
     foamPivot.rotation.y = -heading;
     mark.visible = !!target;
@@ -600,10 +549,19 @@ export async function mountSea(o: SeaOptions) {
   placeCamera(-1);
   step(0.0001, 0);
 
+  /** 海の上の一点が、画布のどこに見えとるか（px） */
+  const onScreen = (x: number, y: number, z: number) => {
+    hit.set(x, y, z).project(camera);
+    return { x: (hit.x / 2 + 0.5) * canvas.clientWidth, y: (0.5 - hit.y / 2) * canvas.clientHeight };
+  };
+
   return {
     start() { if (!raf) { last = 0; fit(); raf = requestAnimationFrame(loop); } },
     /** 画面から外れた・タブを離れた。行き先も消す */
     stop() { cancelAnimationFrame(raf); raf = 0; target = null; speed = 0; },
+    /** 着いとる港の足もと・船の、画面の上での場所（粒の演出の行き先） */
+    portSpot() { const p = docked ?? lastDock; return p ? onScreen(p.px, 0.5 * p.s, p.pz) : onScreen(pos.x, 0.5, pos.y); },
+    shipSpot() { return onScreen(pos.x, 0.8, pos.y); },
     /** カードを閉じた。同じ港は、一度範囲の外に出るまで開かん（armed が false のまま） */
     resume() { if (state === 'card') { target = null; docked = null; setState('sailing'); } },
   };

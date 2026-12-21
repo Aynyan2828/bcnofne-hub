@@ -158,7 +158,7 @@ moods:
 
 ふつうは何もせんでよか。`.md` を足せば、一覧と同じように航海タブの港の棚（APPS HARBOR など）にも並ぶ。
 
-- 港の場所と、起き上がる絵を変える: `src/lib/voyage.ts` の `sea`
+- 港の場所と、起き上がる絵を変える: `src/lib/voyage.ts` の `sea`（絵と、横に立つあゆにゃんの組は `src/lib/voyageSea.ts` の `SYMBOLS`）
 - 1 つのカードだけ、大きい灯台つきの専用の港にする（今は Hakobune だけ）: その `.md` の frontmatter に足す
 
 ```yaml

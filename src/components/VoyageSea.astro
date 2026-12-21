@@ -77,6 +77,9 @@ const MW = 264, MH = 168;
           <p class="voy__near" aria-hidden="true">近くの港<b data-near></b></p>
         </div>
 
+        {/* 粒の演出（Bridge アプリと同じ動き）。海とカードの上に重ねるだけで、触れん */}
+        <canvas class="voy__fx" data-fx aria-hidden="true"></canvas>
+
         <p class="voy__load" data-load role="status">海を広げよる…</p>
 
         <div class="voy__card" data-card role="dialog" aria-label="港の紹介カード" tabindex="-1" hidden>
@@ -135,7 +138,7 @@ const MW = 264, MH = 168;
     const load = $('[data-load]'), hint = $('[data-hint]'), mapShip = $<SVGGElement>('[data-mapship]');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     type Sea = Awaited<ReturnType<typeof import('../lib/voyageSea').mountSea>>;
-    let sea: Sea | null = null, loading = false, open = false, seen = true;
+    let sea: Sea | null = null, fx: ReturnType<typeof import('../lib/voyageFx').mountFx> | null = null, loading = false, open = false, seen = true;
 
     /* ── 海を動かすのは、航海タブが開いとって画面に見えとる間だけ ── */
     const run = () => { if (!sea) return; if (open && seen && !document.hidden) sea.start(); else sea.stop(); };
@@ -188,13 +191,18 @@ const MW = 264, MH = 168;
       for (; n < signs.length; n++) signs[n].el.hidden = true;
     };
 
+    /* ── 粒の行き先 ── */
+    const port = () => sea!.portSpot();
+    const cardBox = () => ({ x: card.offsetLeft, y: card.offsetTop - (getComputedStyle(card).translate.includes('-50%') ? card.offsetHeight / 2 : 0), w: card.offsetWidth, h: card.offsetHeight });
+
     const launch = async () => {
       if (sea || loading) return;
       loading = true;
       load.hidden = false;
       load.textContent = '海を広げよる…';
       try {
-        const { mountSea, SEA_W, SEA_H, START } = await import('../lib/voyageSea');
+        const [{ mountSea, SEA_W, SEA_H, START, GATHER }, { mountFx }] = await Promise.all([import('../lib/voyageSea'), import('../lib/voyageFx')]);
+        fx = mountFx($<HTMLCanvasElement>('[data-fx]'));
         const [, , mw, mh] = voy.querySelector('svg[role=img]')!.getAttribute('viewBox')!.split(' ').map(Number);
         sea = await mountSea({
           canvas: $<HTMLCanvasElement>('[data-sea]'),
@@ -207,7 +215,11 @@ const MW = 264, MH = 168;
             if (!hint.classList.contains('is-off') && Math.hypot((x - START.x) * SEA_W, (y - START.y) * SEA_H) > 4) hint.classList.add('is-off');
           },
           onBearings: pointTo,
-          onState: (s) => { stage.dataset.state = s; },
+          onState: (s) => {
+            stage.dataset.state = s;
+            if (s === 'docking' && !reduce.matches) fx?.gather(port, () => sea!.shipSpot(), GATHER * 1000);
+          },
+          onRise: () => fx?.burst(port),
           onArrive: showCard,
         });
         stage.dataset.state = 'sailing';
@@ -228,15 +240,33 @@ const MW = 264, MH = 168;
       body.replaceChildren(t.content.cloneNode(true));
       // 一覧では 1 文字ずつ書く演出が付く属性。ここではすぐ読めるように外す
       for (const el of body.querySelectorAll('[data-type]')) el.removeAttribute('data-type');
+      card.classList.remove('is-closing');
       card.hidden = false;
+      if (!reduce.matches) growFrom('spread');
       card.setAttribute('aria-label', `${ports.find((p) => p.id === id)?.name}の紹介カード`);
       body.scrollTop = 0;
       hint.classList.add('is-off');
       card.focus({ preventScroll: true });
     }
-    const closeCard = (byKey = true) => {
+    /** カードは港の足もとを軸に膨らむ・しぼむ。粒もそこから出て、そこへ帰る */
+    function growFrom(kind: 'spread' | 'absorb') {
+      const box = cardBox(), c = port();
+      card.style.transformOrigin = `${(c.x - box.x).toFixed(0)}px ${(c.y - box.y).toFixed(0)}px`;
+      if (kind === 'spread') fx?.spread(port, box); else fx?.absorb(box, port);
+    }
+    let closing = 0;
+    const closeCard = (byKey = true, now = false) => {
       if (card.hidden) return;
+      if (!now && !reduce.matches) { // 粒に崩れて港へ吸い込まれてから、船を動かせるようにする
+        if (closing) return;
+        growFrom('absorb');
+        card.classList.add('is-closing');
+        closing = window.setTimeout(() => closeCard(byKey, true), 340);
+        return;
+      }
+      clearTimeout(closing); closing = 0;
       card.hidden = true;
+      card.classList.remove('is-closing');
       body.replaceChildren();
       sea?.resume();
       if (open) (byKey ? tabVoy : stage).focus({ preventScroll: true }); // 指・マウスならタブに枠を出さん
@@ -255,7 +285,7 @@ const MW = 264, MH = 168;
         b.setAttribute('aria-selected', String(on));
         b.tabIndex = on ? 0 : -1;
       }
-      if (v) void launch(); else closeCard();
+      if (v) void launch(); else { fx?.stop(); closeCard(true, true); }
       run();
       // 航路レールなどがページの長さを測り直せるように
       dispatchEvent(new Event('resize'));
@@ -416,11 +446,13 @@ const MW = 264, MH = 168;
     border: 3px solid #0c1030;
     border-radius: 14px;
     box-shadow: 0 18px 40px -14px rgba(5, 8, 30, 0.75);
-    animation: voy-card 0.28s ease-out;
+    animation: voy-card 0.5s cubic-bezier(0.2, 1.25, 0.4, 1) 0.08s backwards;
   }
   .voy__card[hidden] { display: none; }
   .voy__card:focus { outline: none; }
-  @keyframes voy-card { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes voy-card { from { opacity: 0; transform: scale(0.55); filter: blur(10px); } 55% { opacity: 1; filter: none; } }
+  .voy__card.is-closing { opacity: 0; transform: scale(0.6); filter: blur(8px); transition: opacity 0.3s ease-in, transform 0.34s ease-in, filter 0.3s ease-in; pointer-events: none; }
+  .voy__fx { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
   .voy__cardbody { flex: 1; min-width: 0; overflow: auto; overscroll-behavior: contain; border-radius: var(--radius); }
   /* 右上に固定。長い説明でカードの中をスクロールしても、閉じるボタンは残る */
   .voy__close {
