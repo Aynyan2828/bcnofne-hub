@@ -47,6 +47,8 @@ export interface SeaOptions {
   onArrive: (id: string) => void;
   /** 船の位置（海図の 0〜1）と向き（度。0=右、時計回り） */
   onPose: (x: number, y: number, deg: number) => void;
+  /** 画面の外にある港の方向（近い順。角度は画面の上での向き）と、船の画面の上での場所（0〜1） */
+  onBearings?: (list: { id: string; angle: number }[], ship: { x: number; y: number }) => void;
   onState?: (s: SeaState) => void;
 }
 export type SeaState = 'sailing' | 'docking' | 'card';
@@ -373,7 +375,7 @@ export async function mountSea(o: SeaOptions) {
   let state: SeaState = 'sailing';
   let docked: (typeof ports)[number] | null = null;
   let dockT = 0;
-  const look = new Vector2(pos.x, pos.y);
+  const look = new Vector2(pos.x + 1, pos.y - 3); // 出航の時は、北の灯台の門札まで見せる
   let viewW = 20, viewD = 20, aspect = 1;
 
   const setState = (s: SeaState) => { state = s; o.onState?.(s); };
@@ -459,7 +461,7 @@ export async function mountSea(o: SeaOptions) {
       // カードに隠れん所に港を置く（横長＝カードは左、縦長＝カードは下）
       const wide = canvas.clientWidth > 720;
       gx = docked.px - (wide ? viewW * 0.08 : 0);
-      gz = docked.pz + (wide ? 1 - (docked.s - 1) * 4 : depth * 0.25 - (docked.s - 1) * 4);
+      gz = docked.pz + (wide ? 1 - (docked.s - 1) * 4 : depth * 0.27 - (docked.s - 1) * 4);
     } else {
       // 真ん中あたりでは画面を動かさん＝船がポインターの真下まで来られる
       // 縦長の画面は、右上の海図の下に船が隠れんよう遊びを狭くする
@@ -483,6 +485,22 @@ export async function mountSea(o: SeaOptions) {
     camera.lookAt(look.x, 0, look.y);
     sun.position.set(look.x - 9, 16, look.y + 9);
     sun.target.position.set(look.x, 0, look.y);
+  };
+
+  /** 門札が画面に見えとるか（見えとる港に、方向の札は要らん） */
+  const boardShown = (p: (typeof ports)[number]) => {
+    hit.set(p.px, 1.75 * p.s, p.pz + PIER * p.s).project(camera);
+    return hit.z < 1 && Math.abs(hit.x) < 0.85 && Math.abs(hit.y) < 0.97;
+  };
+  /** 画面に入っとらん港を、近い順に。海の縁の札（港の方向）に使う */
+  const bearings = () => {
+    const depth = viewW / aspect / Math.sin(PITCH);
+    return ports
+      .map((p) => ({ id: p.id, dx: p.px - look.x, dz: p.pz + (PIER / 2) * p.s - look.y, d: toPier(p, pos).d, shown: boardShown(p) }))
+      .filter((p) => Math.abs(p.dx) > viewW * 0.42 || Math.abs(p.dz) > depth * 0.46)
+      .filter((p) => !p.shown)
+      .sort((a, b) => a.d - b.d)
+      .map((p) => ({ id: p.id, angle: Math.atan2(p.dz * Math.sin(PITCH), p.dx) }));
   };
 
   const step = (dt: number, t: number) => {
@@ -563,6 +581,11 @@ export async function mountSea(o: SeaOptions) {
     if (!calm) sea.offset.set(Math.sin(t * 0.5) * 0.006, Math.sin(t * 0.8) * 0.008);
     placeCamera(dt);
     o.onPose(pos.x / SEA_W + 0.5, pos.y / SEA_H + 0.5, (heading * 180) / Math.PI);
+    if (state === 'sailing') {
+      const list = bearings(); // 先に済ませる（中で hit を使う）
+      hit.set(pos.x, 0.8, pos.y).project(camera);
+      o.onBearings?.(list, { x: hit.x / 2 + 0.5, y: 0.5 - hit.y / 2 });
+    }
   };
 
   let raf = 0, last = 0;

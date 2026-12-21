@@ -49,14 +49,22 @@ const MW = 264, MH = 168;
         <canvas class="voy__sea" data-sea aria-hidden="true"></canvas>
 
         <p class="voy__hint" data-hint>
-          <span class="voy__hint-mouse">海の上でマウスを動かすと、船がそこへ進むばい。海図の旗をたどって、港を巡ってみて。</span>
-          <span class="voy__hint-touch">海をタップすると、船がそこへ進むばい。海図の旗をたどって、港を巡ってみて。</span>
+          <span class="voy__hint-mouse">海の上でマウスを動かすと、船がそこへ進むばい。矢印の先に港があるよ。</span>
+          <span class="voy__hint-touch">海をタップすると、船がそこへ進むばい。矢印の先に港があるよ。</span>
         </p>
+
+        {/* 海の縁の札：画面の外にある港の方向（近い 3 つ）。押す物やなくて案内 */}
+        <div class="voy__signs" data-signs aria-hidden="true">
+          {[0, 1, 2].map(() => <span hidden><b></b><i></i></span>)}
+        </div>
 
         <div class="voy__map">
           <svg viewBox={`0 0 ${MW} ${MH}`} role="img" aria-label={`航海地図。港は ${ports.map((p) => p.name).join('、')}`}>
             <rect class="voy__map-sea" x="0" y="0" width={MW} height={MH} />
             <path class="voy__map-line" d={`M${MW / 3} 0V${MH}M${(MW / 3) * 2} 0V${MH}M0 ${MH / 2}H${MW}`} />
+            <g data-mapship transform={`translate(${MW * 0.5} ${MH * 0.56}) rotate(-69)`}>
+              <path class="voy__map-ship" d="M10 0L-7 6.5L-3.5 0L-7 -6.5Z" />
+            </g>
             {ports.map((p) => (
               <g class:list={['voy__port', p.large && 'is-large']} data-mapport={p.id} transform={`translate(${p.x * MW} ${p.y * MH})`}>
                 <path class="voy__map-pole" d="M0 0V-19" />
@@ -65,9 +73,6 @@ const MW = 264, MH = 168;
                 <text class="voy__map-name" x="0" y={p.large ? -31 : -25} text-anchor="middle">{p.code}</text>
               </g>
             ))}
-            <g data-mapship transform={`translate(${MW * 0.5} ${MH * 0.56}) rotate(-69)`}>
-              <path class="voy__map-ship" d="M10 0L-7 6.5L-3.5 0L-7 -6.5Z" />
-            </g>
           </svg>
           <p class="voy__near" aria-hidden="true">近くの港<b data-near></b></p>
         </div>
@@ -152,6 +157,37 @@ const MW = 264, MH = 168;
       near.textContent = p.name;
     };
 
+    /* ── 海の縁の札 ── */
+    const signs = [...$('[data-signs]').children].map((el) => ({ el: el as HTMLElement, name: el.querySelector('b')!, arrow: el.querySelector('i')! }));
+    const chart = $('.voy__map');
+    const pointTo = (list: { id: string; angle: number }[], ship: { x: number; y: number }) => {
+      const W = stage.clientWidth, H = stage.clientHeight, gap = 12;
+      const taken = [chart, ...(hint.classList.contains('is-off') ? [] : [hint])]
+        .map((e) => ({ l: e.offsetLeft - gap, t: e.offsetTop - gap, r: e.offsetLeft + e.offsetWidth + gap, b: e.offsetTop + e.offsetHeight + gap }));
+      const boat = W < 720 ? 58 : 80;
+      const onBoat = { l: ship.x * W - boat, t: ship.y * H - boat, r: ship.x * W + boat, b: ship.y * H + boat };
+      let n = 0;
+      for (const { id, angle } of list) {
+        if (n === signs.length) break;
+        const { el, name, arrow } = signs[n];
+        const label = ports.find((p) => p.id === id)!.name;
+        if (name.textContent !== label) name.textContent = label;
+        el.hidden = false;
+        const w = el.offsetWidth, h = el.offsetHeight, c = Math.cos(angle), s = Math.sin(angle);
+        const k = Math.min((W / 2 - w / 2 - gap) / Math.abs(c || 1e-6), (H / 2 - h / 2 - gap) / Math.abs(s || 1e-6));
+        let l = W / 2 + c * k - w / 2, t = H / 2 + s * k - h / 2;
+        const hits = (b: (typeof taken)[number]) => l < b.r && l + w > b.l && t < b.b && t + h > b.t;
+        if (hits(taken[0])) { l = W - w - gap; t = taken[0].b; }                 // 海図の下へ
+        else if (taken[1] && hits(taken[1])) t = taken[1].t - h;                 // 案内文の上へ
+        if ([onBoat, ...taken].some((b) => l < b.r - 1 && l + w > b.l + 1 && t < b.b - 1 && t + h > b.t + 1)) continue; // 船や近い港の札に重なる札は出さん
+        taken.push({ l: l - 6, t: t - 6, r: l + w + 6, b: t + h + 6 });
+        el.style.transform = `translate(${l.toFixed(1)}px, ${t.toFixed(1)}px)`;
+        arrow.style.transform = `rotate(${angle.toFixed(2)}rad)`;
+        n++;
+      }
+      for (; n < signs.length; n++) signs[n].el.hidden = true;
+    };
+
     const launch = async () => {
       if (sea || loading) return;
       loading = true;
@@ -170,6 +206,7 @@ const MW = 264, MH = 168;
             // 動かし方が分かったら案内は引っ込める
             if (!hint.classList.contains('is-off') && Math.hypot((x - START.x) * SEA_W, (y - START.y) * SEA_H) > 4) hint.classList.add('is-off');
           },
+          onBearings: pointTo,
           onState: (s) => { stage.dataset.state = s; },
           onArrive: showCard,
         });
@@ -305,7 +342,7 @@ const MW = 264, MH = 168;
   .voy__map {
     position: absolute;
     top: 12px; right: 12px;
-    width: clamp(150px, 20vw, 236px);
+    width: clamp(150px, 21vw, 260px);
     padding: 5px;
     background: #faf0d6;
     border: 2px solid #0c1030;
@@ -319,13 +356,30 @@ const MW = 264, MH = 168;
   .voy__map-pole { stroke: #0c1030; stroke-width: 2; }
   .voy__map-flag { fill: #e2231a; stroke: #0c1030; stroke-width: 1.4; stroke-linejoin: round; }
   .voy__map-dot { fill: #e2231a; stroke: #0c1030; stroke-width: 1.6; }
-  .voy__map-name { font-family: var(--font-display); font-size: 14px; fill: #0c1030; }
+  .voy__map-name { font-family: var(--font-display); font-size: 16px; fill: #0c1030; stroke: #bcdcdf; stroke-width: 4; paint-order: stroke; stroke-linejoin: round; }
   .voy__port.is-large .voy__map-flag { transform: scale(1.35); }
   .voy__port.is-seen .voy__map-flag, .voy__port.is-seen .voy__map-dot { fill: #e59a22; }
+  /* いちばん近い港の旗は紺。下の「近くの港」の名前にも同じ色の旗を付けて、どの旗か分かるように */
   .voy__port.is-near .voy__map-dot { r: 5.5px; stroke-width: 2.4; }
-  .voy__near { margin: 5px 2px 1px; line-height: 1.3; font-size: 0.78rem; color: #1f2540; }
+  .voy__port.is-near :is(.voy__map-flag, .voy__map-dot) { fill: #2f6fd6; }
+  .voy__near b::before { content: ''; display: inline-block; width: 0.62em; height: 0.72em; margin-right: 0.3em; background: #2f6fd6; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .voy__near { margin: 5px 2px 1px; line-height: 1.3; font-size: 0.88rem; color: #1f2540; }
   .voy__near b { margin-left: 0.5em; font-size: 0.95rem; font-family: var(--font-display); font-weight: 400; }
   .voy__map-ship { fill: #0c1030; stroke: #faf0d6; stroke-width: 1.6; paint-order: stroke; stroke-linejoin: round; }
+
+  .voy__signs { position: absolute; inset: 0; pointer-events: none; }
+  .voy__stage:not([data-state='sailing']) .voy__signs { visibility: hidden; }
+  .voy__signs span {
+    position: absolute; left: 0; top: 0;
+    display: flex; align-items: center; gap: 0.5em;
+    padding: 0.3em 0.7em;
+    background: #faf0d6; color: #1f2540;
+    border: 2px solid #0c1030; border-radius: 6px;
+    white-space: nowrap;
+  }
+  .voy__signs span[hidden] { display: none; }
+  .voy__signs b { font-family: var(--font-display); font-weight: 400; font-size: 1rem; }
+  .voy__signs i { width: 15px; height: 14px; background: #e2231a; clip-path: polygon(0 0, 100% 50%, 0 100%, 25% 50%); }
 
   .voy__hint, .voy__load {
     position: absolute;
@@ -385,7 +439,9 @@ const MW = 264, MH = 168;
   .voy__card :global(.card__icon) { position: absolute; }
   .voy__card :global(.card__icon ~ .card__body .card__meta) { min-height: 64px; padding: 0 40px 0 78px; align-content: center; gap: 0.2rem 0.5rem; }
   .voy__card :global(.card__summary) { margin: 0.7rem 0 0.6rem; font-size: 1.08rem; line-height: 1.6; }
-  .shelfcard { padding: 0.9rem 0.9rem 1rem; background: var(--c-card); color: #1f2540; }
+  /* 下にまだ続きがある合図：下端の霧。一番下まで行くと余白に重なるだけ */
+  .shelfcard::after { content: ''; position: sticky; bottom: 0; display: block; height: 2.4rem; margin: 0 -0.9rem; background: linear-gradient(rgba(255, 253, 246, 0), #fffdf6 85%); pointer-events: none; }
+  .shelfcard { padding: 0.9rem 0.9rem 0; background: var(--c-card); color: #1f2540; }
   .shelfcard :is(ul, h3, h4) { margin: 0; padding: 0; list-style: none; }
   .shelfcard h3 { padding-right: 46px; font-family: var(--font-display); font-weight: 400; font-size: 1.35rem; line-height: 1.3; }
   .shelfcard h3 span { display: block; font-size: 0.86rem; letter-spacing: 0.08em; color: #2d5a96; }
@@ -396,11 +452,11 @@ const MW = 264, MH = 168;
   .shelfcard li a:hover b { text-decoration: underline; text-underline-offset: 0.2em; }
   .shelfcard a:focus-visible { outline: 3px solid #2d5a96; outline-offset: -2px; border-radius: 8px; }
   .shelfcard__pic { flex: none; width: 56px; height: 56px; border-radius: 12px; object-fit: cover; }
-  .shelfcard__text { min-width: 0; font-size: 0.86rem; line-height: 1.45; }
-  .shelfcard__text > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; color: #4a5170; }
+  .shelfcard__text { min-width: 0; font-size: 0.95rem; line-height: 1.45; }
+  .shelfcard__text > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; color: #3b4262; }
   .shelfcard__text small { display: block; color: #4a5170; }
-  .shelfcard__text b { display: block; font-size: 1rem; font-weight: 600; }
-  .shelfcard__text em { margin-left: 0.6em; padding: 0.1em 0.6em; border-radius: 99px; background: #e8eefb; color: #2d5a96; font-style: normal; font-weight: 400; font-size: 0.78rem; white-space: nowrap; }
+  .shelfcard__text b { display: block; font-size: 1.05rem; font-weight: 600; }
+  .shelfcard__text em { margin-left: 0.6em; padding: 0.1em 0.6em; border-radius: 99px; background: #e8eefb; color: #2d5a96; font-style: normal; font-weight: 400; font-size: 0.85rem; white-space: nowrap; }
   .shelfcard__more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0.6rem; color: #2d5a96; text-underline-offset: 0.2em; }
   .voy__foot { margin: 1rem 0 0; text-align: center; color: #fff; font-size: 1rem; text-shadow: 0 1px 3px #0c1030, 0 0 10px #0c1030; }
   .voy__foot button {
@@ -410,16 +466,19 @@ const MW = 264, MH = 168;
   .voy__foot button:focus-visible { outline: 3px solid #fff; }
 
   @media (max-width: 720px) {
-    .voy__map { top: 8px; right: 8px; width: 120px; padding: 4px; }
-    .voy__near b { display: block; margin: 0; white-space: nowrap; }
+    .voy__map { top: 8px; right: 8px; width: 106px; padding: 4px; }
+    .voy__near b { display: block; margin: 0; font-size: 0.88rem; white-space: nowrap; }
     /* 狭い画面の海図は旗だけ。名前は下の「近くの港」に出す */
     .voy__map-name { display: none; }
     .voy__map-flag, .voy__map-dot { transform: scale(1.5); }
     .voy__map-pole { transform: scale(1.5); }
     .voy__map-ship { transform: scale(1.7); }
+    .voy__port.is-near .voy__map-flag { transform: scale(2.2); }
     .voy__stage { height: clamp(400px, calc(100svh - 11rem), 640px); }
-    .voy__card :global(.card__summary) { font-size: 0.9rem; line-height: 1.5; }
+    /* 説明は 5 行まで（全文は一覧と紹介ページで読める）。港の門札がカードに隠れんように */
+    .voy__card :global(.card__summary) { font-size: 0.95rem; line-height: 1.5; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
     .voy__card { left: 12px; right: 12px; top: auto; bottom: 12px; translate: none; width: auto; max-height: 74%; }
+    .voy__card:has(.shelfcard) { max-height: 58%; } /* 棚は中でスクロールできるけん、港の絵を広く見せる */
   }
   @media (prefers-reduced-motion: reduce) {
     .voy__card { animation: none; }
