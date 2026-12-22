@@ -15,7 +15,8 @@ interface Props {
   moods?: string[];
 }
 const { title, summary, url, cta = '開く', handle, badge, icon, image, moods } = Astro.props;
-const external = /^https?:\/\//.test(url);
+// サイトの中のページ（bcnofne.com）は同じタブで開く。スマホの戻るで帰れるように（マスター 2026-12-22。旧：http で始まる物は全部新しいタブ 〜2026-12-21）
+const external = /^https?:\/\//.test(url) && !/^https:\/\/bcnofne\.com(\/|$)/.test(url);
 // サムネイルの縦横比: 正方形アートは切らずにそのまま、横長は16:9まで
 const thumbRatio = image
   ? Math.max(1, Math.min(16 / 9, image.width / image.height))
