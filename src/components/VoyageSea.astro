@@ -32,7 +32,10 @@ export interface SeaPortCard {
 interface Props { ports: SeaPortCard[] }
 const { ports } = Astro.props;
 const seaPorts = ports.map(({ id, sign, name, x, y, symbol, large }) => ({ id, label: sign, name, x, y, symbol, large }));
-const out = (u: string) => (/^https?:\/\//.test(u) ? { target: '_blank', rel: 'noopener noreferrer' } : {});
+// サイトの中のページは同じタブで開く（スマホの戻るで海へ帰れるように。マスター 2026-12-22）。外のサイトだけ新しいタブ
+const SITE = /^https:\/\/bcnofne\.com(?=\/|$)/;
+const out = (u: string) => (SITE.test(u) || !/^https?:\/\//.test(u) ? {} : { target: '_blank', rel: 'noopener noreferrer' });
+const here = (u: string) => u.replace(SITE, '') || '/';
 // 海図の大きさ（voyageSea.ts の SEA_W : SEA_H = 66 : 42）
 const MW = 264, MH = 168;
 ---
@@ -93,7 +96,7 @@ const MW = 264, MH = 168;
 
       {ports.map((p) => (
         <template data-port={p.id}>
-          {p.card && <Card {...p.card} />}
+          {p.card && <Card {...p.card} url={here(p.card.url)} />}
           {p.shelves && (
             <div class="shelfcard">
               <h3 class="shelfcard__name"><span>{p.sign}</span>{p.name}</h3>
@@ -103,7 +106,7 @@ const MW = 264, MH = 168;
                   <ul>
                     {sh.rows.map((r) => (
                       <li>
-                        <a href={r.url} {...out(r.url)}>
+                        <a href={here(r.url)} {...out(r.url)}>
                           {r.image && <Image class="shelfcard__pic" src={r.image} alt="" width={112} height={112} fit="cover" loading="lazy" />}
                           {r.src && <img class="shelfcard__pic" src={r.src} alt="" width="56" height="56" loading="lazy" />}
                           <span class="shelfcard__text">
@@ -139,6 +142,12 @@ const MW = 264, MH = 168;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     type Sea = Awaited<ReturnType<typeof import('../lib/voyageSea').mountSea>>;
     let sea: Sea | null = null, fx: ReturnType<typeof import('../lib/voyageFx').mountFx> | null = null, loading = false, open = false, seen = true;
+
+    /* ── 別のページへ行く前に、船の場所をとっておく（戻るで帰ってきたら同じ所から） ── */
+    const KEEP = 'voyage-from';
+    const keep = () => { if (sea) try { sessionStorage.setItem(KEEP, JSON.stringify(sea.snapshot())); } catch { /* 入れられん時は最初から */ } };
+    body.addEventListener('click', (e) => { if ((e.target as Element).closest('a[href]:not([href^="#"])')) keep(); });
+    addEventListener('pagehide', keep);
 
     /* ── 海を動かすのは、航海タブが開いとって画面に見えとる間だけ ── */
     const run = () => { if (!sea) return; if (open && seen && !document.hidden) sea.start(); else sea.stop(); };
@@ -208,6 +217,7 @@ const MW = 264, MH = 168;
           canvas: $<HTMLCanvasElement>('[data-sea]'),
           ports: ports as Parameters<typeof mountSea>[0]['ports'],
           reduced: () => reduce.matches,
+          from: (() => { try { return JSON.parse(sessionStorage.getItem(KEEP) ?? 'null'); } catch { return null; } })(),
           onPose: (x, y, deg) => {
             markNear(x * SEA_W, y * SEA_H, SEA_W, SEA_H);
             mapShip.setAttribute('transform', `translate(${(x * mw).toFixed(1)} ${(y * mh).toFixed(1)}) rotate(${deg.toFixed(0)})`);

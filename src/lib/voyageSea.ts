@@ -60,6 +60,8 @@ export interface SeaOptions {
   /** 画面の外にある港の方向（近い順。角度は画面の上での向き）と、船の画面の上での場所（0〜1） */
   onBearings?: (list: { id: string; angle: number }[], ship: { x: number; y: number }) => void;
   onState?: (s: SeaState) => void;
+  /** 前に寄った所から始める（カードのリンクで別のページへ行って、戻るで帰ってきた時）。port はその時着いとった港 */
+  from?: { x: number; y: number; h: number; port?: string } | null;
 }
 export type SeaState = 'sailing' | 'docking' | 'card';
 
@@ -310,6 +312,14 @@ export async function mountSea(o: SeaOptions) {
   let dockT = 0;
   const look = new Vector2(pos.x + 1, pos.y - 3); // 出航の時は、北の灯台の門札まで見せる
   let viewW = 20, viewD = 20, aspect = 1;
+  if (o.from && Number.isFinite(o.from.x) && Number.isFinite(o.from.y)) {
+    pos.set(clamp(o.from.x, -SEA_W / 2, SEA_W / 2), clamp(o.from.y, -SEA_H / 2, SEA_H / 2));
+    heading = Number.isFinite(o.from.h) ? o.from.h : heading;
+    look.set(pos.x, pos.y);
+    // 着いとった港は絵を立てたまま、カードは開かん（一度離れて入り直したら開く）
+    const p = ports.find((q) => q.id === o.from!.port);
+    if (p) { p.armed = false; p.want = 1; p.sym.up = p.ayn.up = 1; lastDock = p; }
+  }
 
   const setState = (s: SeaState) => { state = s; o.onState?.(s); };
 
@@ -555,6 +565,8 @@ export async function mountSea(o: SeaOptions) {
   };
 
   return {
+    /** 今の船の場所・向きと、着いとる港（別のページへ行く前にとっておく） */
+    snapshot() { return { x: pos.x, y: pos.y, h: heading, port: ports.find((p) => !p.armed)?.id }; },
     start() { if (!raf) { last = 0; fit(); raf = requestAnimationFrame(loop); } },
     /** 画面から外れた・タブを離れた。行き先も消す */
     stop() { cancelAnimationFrame(raf); raf = 0; target = null; speed = 0; },
