@@ -89,7 +89,7 @@ const SOCIAL = [
 // Harbor names and places are in STATIONS_EN (src/lib/voyage.ts). The words here are the same as the list.
 const HAKOBUNE = {
   title: 'Hakobune',
-  summary: 'Send copied text, photos and files from your iPhone to your computer with a tap. Directly on the same Wi-Fi, or from anywhere over your own Tailscale network (Pro / Hakobune Fleet). Nothing goes through BCNOFNe servers, and no account needed.',
+  summary: 'Send copied text, photos and files from your iPhone to your computer with a tap. Directly on the same Wi-Fi, or from anywhere over your own Tailscale network (Pro / Hakobune Fleet). Nothing goes through BCNOFNe servers, and no account needed. Now on the App Store for iPhone and iPad; the Mac app is in review. Windows and Linux apps are free.',
   url: `${base}/hakobune/#en`,
 };
 const SOROTTE_US = 'https://apps.apple.com/us/app/id6824176396';
@@ -102,7 +102,7 @@ const shelvesEn: Record<string, { title?: string; rows: ShelfRow[] }[]> = {
   log: [
     { rows: [
       { title: 'Ship’s Log of BCNOFNe', sub: 'A weekly build log on Substack, in English.', url: SUBSTACK, image: shipsLog?.data.image },
-      ...(note ? [{ title: 'note', sub: 'Longer build notes (Japanese, with automatic translation).', url: note.data.url, image: note.data.image }] : []),
+      ...(note ? [{ title: 'note', sub: 'Longer, behind-the-scenes build notes (Japanese, with automatic translation available).', url: note.data.url, image: note.data.image }] : []),
     ] },
     { title: 'Social', rows: SOCIAL.map((x) => ({ title: x.label, sub: x.handle, url: x.url })) },
   ],
@@ -126,7 +126,7 @@ const seaPorts: SeaPortCard[] = [
     ? [{ id: s.id, sign: s.harbor, code: s.code, name: s.name ?? s.label, ...s.sea, shelves: shelvesEn[s.id] }] : [])),
   ...(hakobune?.data.harbor ? [{
     id: 'apps-hakobune', sign: 'Hakobune', code: 'Hakobune', name: 'Hakobune', ...hakobune.data.harbor, large: true,
-    card: { ...HAKOBUNE, cta: 'See what it does', badge: 'Free to start', icon: hakobune.data.icon },
+    card: { ...HAKOBUNE, cta: 'See what it does', badge: 'Free to start · Now on iPhone & iPad', icon: hakobune.data.icon },
   }] : []),
 ];
 ---

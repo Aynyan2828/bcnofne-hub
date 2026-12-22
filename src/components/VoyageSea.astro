@@ -40,7 +40,7 @@ const T = lang === 'en' ? {
   map: 'Sea chart. Harbors: ', near: 'Nearest harbor', jump: 'Sail to a harbor', sailTo: 'Sail to ',
   card: 'Harbor card', closeCard: 'Close the card and return to the sea', of: (n: string) => `${n} card`,
   footA: 'No need to sail — every page is in the ', footB: ' view too.',
-  more: 'See this harbor in the card view', loading: 'Spreading out the sea…',
+  more: 'See this harbor in the card view', loading: 'Loading the sea…',
   fail: 'The sea could not open on this device. Every page is in the card view.',
 } : {
   tabs: '見かたの切り替え', list: 'カード一覧', voyage: '航海',
@@ -174,6 +174,7 @@ const MW = 264, MH = 168;
 
     /* ── 別のページへ行く前に、船の場所をとっておく（戻るで帰ってきたら同じ所から） ── */
     const KEEP = `voyage-from-${T.lang}`;
+    let pendingSail = ''; // 海の読み込み中に押された「港へ船を出す」
     const keep = () => { if (sea) try { sessionStorage.setItem(KEEP, JSON.stringify(sea.snapshot())); } catch { /* 入れられん時は最初から */ } };
     body.addEventListener('click', (e) => { if ((e.target as Element).closest('a[href]:not([href^="#"])')) keep(); });
     addEventListener('pagehide', keep);
@@ -263,6 +264,7 @@ const MW = 264, MH = 168;
         });
         stage.dataset.state = 'sailing';
         load.hidden = true;
+        if (pendingSail) { sea.sailTo(pendingSail); pendingSail = ''; hint.classList.add('is-off'); }
         run();
       } catch (err) {
         console.warn('[VoyageSea] 海を出せんかった', err);
@@ -283,7 +285,7 @@ const MW = 264, MH = 168;
       card.hidden = false;
       if (!reduce.matches) growFrom('spread');
       const nm = ports.find((p) => p.id === id)?.name ?? '';
-      card.setAttribute("aria-label", `${nm}${T.of}`);
+      card.setAttribute('aria-label', `${nm}${T.of}`);
       body.scrollTop = 0;
       hint.classList.add('is-off');
       card.focus({ preventScroll: true });
@@ -326,7 +328,7 @@ const MW = 264, MH = 168;
     /* ── キーボードで港へ船を出す ── */
     for (const b of voy.querySelectorAll<HTMLButtonElement>('[data-sail]')) {
       b.addEventListener('click', () => {
-        if (!sea) return;
+        if (!sea) { pendingSail = b.dataset.sail!; return; } // 海の読み込み中なら、出来たら向かう
         if (!card.hidden) closeCard(true, true);
         sea.sailTo(b.dataset.sail!);
         hint.classList.add('is-off');
@@ -566,7 +568,7 @@ const MW = 264, MH = 168;
 
   @media (max-width: 720px) {
     .voy__map { top: 8px; right: 8px; width: 106px; padding: 4px; }
-    .voy__near b { display: block; margin: 0; font-size: 0.88rem; white-space: nowrap; }
+    .voy__near b { display: block; margin: 0; font-size: 0.88rem; overflow-wrap: anywhere; } /* 英語の長い港名は折り返す */
     /* 狭い画面の海図は旗だけ。名前は下の「近くの港」に出す */
     .voy__map-name { display: none; }
     .voy__map-flag, .voy__map-dot { transform: scale(1.5); }

@@ -53,7 +53,7 @@ export const STATIONS_EN: Station[] = [
   { id: 'music', code: 'MUSIC', harbor: 'MUSIC HARBOR', label: 'Listen to the songs', note: 'Original English songs',
     name: 'Music', sea: { x: 0.38, y: 0.69, symbol: 'guitar' } },
   { id: 'log', code: 'LOG', harbor: "SHIP'S LOG", label: "Read the Ship's Log", note: 'Weekly build log in English',
-    name: "Ship's Log", sea: { x: 0.7, y: 0.67, symbol: 'signal' } },
+    name: 'Ship’s Log', sea: { x: 0.7, y: 0.67, symbol: 'signal' } },
   { id: 'apps', code: 'APPS', harbor: 'APPS HARBOR', label: 'See the apps', note: 'Small iOS apps',
     name: 'Apps', sea: { x: 0.27, y: 0.31, symbol: 'phone' } },
   { id: 'about', code: 'AYN', harbor: "AYN'S HARBOR", label: 'Meet AYN', note: 'The engineer and her ship',
