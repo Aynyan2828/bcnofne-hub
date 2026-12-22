@@ -397,21 +397,20 @@ export async function mountSea(o: SeaOptions) {
       gx = docked.px - (wide ? Math.max(2.6, viewW * 0.125) : 0.9) * docked.s;
       gz = docked.pz + (wide ? 1 - (docked.s - 1) * 4 : depth * 0.27 - (docked.s - 1) * 4);
     } else {
-      // 真ん中あたりでは画面を動かさん＝船がポインターの真下まで来られる
-      // 縦長の画面は、右上の海図の下に船が隠れんよう遊びを狭くする
+      // 横長（PC）：真ん中あたりでは画面を動かさん＝船がポインターの真下まで来られる
+      // 縦長（スマホ）は画面が狭いけん、いつも船を真ん中に置いて景色の方を動かす（マスター 2026-12-22。
+      // 旧：真ん中の遊びの中は画面を止め、港のそばでは港を真ん中に寄せる 〜2026-12-21）
       const tall = aspect < 1;
-      const dx = viewW * (tall ? 0.1 : 0.2), dz = depth * (tall ? 0.07 : 0.16);
-      gx = clamp(gx, pos.x - dx, pos.x + dx);
-      gz = clamp(gz, pos.y - dz, pos.y + dz);
-      // 縦長で港のそばにおる時は、港を左右の真ん中に寄せる（右上の海図の裏に入れん）
-      // 離れるほど寄せを弱めて、出て行く先の海を見せる
-      if (tall) for (const p of ports) {
-        const w = clamp((LEAVE * p.s + 1.5 - toPier(p, pos).d) / 1.5, 0, 1);
-        if (w) gx += (clamp(p.px, pos.x - viewW * 0.27, pos.x + viewW * 0.27) - gx) * w;
+      if (tall) { gx = pos.x; gz = pos.y - depth * 0.07; } // 帆の背丈ぶん少し上を見て、船体を真ん中に
+      else {
+        const dx = viewW * 0.2, dz = depth * 0.16;
+        gx = clamp(gx, pos.x - dx, pos.x + dx);
+        gz = clamp(gz, pos.y - dz, pos.y + dz);
       }
     }
     const lx = Math.max(0, SEA_W / 2 + 1.6 - viewW / 2), lz = Math.max(0, SEA_H / 2 + 2 - depth / 2);
-    if (state === 'sailing') { gx = clamp(gx, -lx, lx); gz = clamp(gz, -lz, lz); }
+    // 海の紙は行ける範囲より広く刷ってあるけん、縦長は端でも止めん（船が端で真ん中から外れんように）
+    if (state === 'sailing' && aspect >= 1) { gx = clamp(gx, -lx, lx); gz = clamp(gz, -lz, lz); }
     const k = dt < 0 ? 1 : damp(state === 'sailing' ? 3.2 : 2.6, dt);
     look.x += (gx - look.x) * k;
     look.y += (gz - look.y) * k;
