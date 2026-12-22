@@ -566,6 +566,13 @@ export async function mountSea(o: SeaOptions) {
 
   return {
     /** 今の船の場所・向きと、着いとる港（別のページへ行く前にとっておく） */
+    /** キーボードのボタンから：その港の桟橋の先へ向かう。もう着いとる港でも、もう一度カードを開く */
+    sailTo(id: string) {
+      const p = ports.find((q) => q.id === id);
+      if (!p || state !== 'sailing') return;
+      p.armed = true;
+      target = new Vector2(p.px, p.pz + (PIER + 1.6) * p.s);
+    },
     snapshot() { return { x: pos.x, y: pos.y, h: heading, port: ports.find((p) => !p.armed)?.id }; },
     start() { if (!raf) { last = 0; fit(); raf = requestAnimationFrame(loop); } },
     /** 画面から外れた・タブを離れた。行き先も消す */

@@ -19,7 +19,7 @@ export interface Station {
   label: string;
   /** AYN ナビの一言 */
   note: string;
-  /** 港の入口と「航海」タブに出す日本語の港名 */
+  /** 港の入口と「航海」タブに出す港名（英語ページは英語） */
   name?: string;
   /** 「航海」タブの海図での場所（左上 0,0 〜 右下 1,1）と、起き上がる絵（voyageSea.ts の SYMBOLS） */
   sea?: { x: number; y: number; symbol: string };
@@ -48,11 +48,16 @@ export const STATIONS: Station[] = [
  */
 export const STATIONS_EN: Station[] = [
   { id: 'top', code: 'PORT', harbor: 'HOME PORT', label: 'Back to the home port', note: 'The top of the page' },
-  { id: 'listen', code: 'RADIO', harbor: 'RADIO HARBOR', label: 'Sleep & focus music', note: 'Free BGM on YouTube' },
-  { id: 'music', code: 'MUSIC', harbor: 'MUSIC HARBOR', label: 'Listen to the songs', note: 'Original English songs' },
-  { id: 'log', code: 'LOG', harbor: "SHIP'S LOG", label: "Read the Ship's Log", note: 'Weekly build log in English' },
-  { id: 'apps', code: 'APPS', harbor: 'APPS HARBOR', label: 'See the apps', note: 'Small iOS apps' },
-  { id: 'about', code: 'AYN', harbor: "AYN'S HARBOR", label: 'Meet AYN', note: 'The engineer and her ship' },
+  { id: 'listen', code: 'RADIO', harbor: 'RADIO HARBOR', label: 'Sleep & focus music', note: 'Free BGM on YouTube',
+    name: 'Sleep & Focus', sea: { x: 0.73, y: 0.31, symbol: 'radio' } },
+  { id: 'music', code: 'MUSIC', harbor: 'MUSIC HARBOR', label: 'Listen to the songs', note: 'Original English songs',
+    name: 'Music', sea: { x: 0.38, y: 0.69, symbol: 'guitar' } },
+  { id: 'log', code: 'LOG', harbor: "SHIP'S LOG", label: "Read the Ship's Log", note: 'Weekly build log in English',
+    name: "Ship's Log", sea: { x: 0.7, y: 0.67, symbol: 'signal' } },
+  { id: 'apps', code: 'APPS', harbor: 'APPS HARBOR', label: 'See the apps', note: 'Small iOS apps',
+    name: 'Apps', sea: { x: 0.27, y: 0.31, symbol: 'phone' } },
+  { id: 'about', code: 'AYN', harbor: "AYN'S HARBOR", label: 'Meet AYN', note: 'The engineer and her ship',
+    name: 'Meet AYN', sea: { x: 0.11, y: 0.62, symbol: 'helm' } },
 ];
 
 export const stationsFor = (lang: 'ja' | 'en' = 'ja'): Station[] => (lang === 'en' ? STATIONS_EN : STATIONS);

@@ -25,6 +25,8 @@ import HScroll from '../../components/HScroll.astro';
 import Footer from '../../components/Footer.astro';
 import AynNavigator from '../../components/AynNavigator.astro';
 import Reveal from '../../components/Reveal.astro';
+import VoyageSea, { type SeaPortCard, type ShelfRow } from '../../components/VoyageSea.astro';
+import { STATIONS_EN } from '../../lib/voyage';
 import aynNight from '../../assets/ayn/ayn-night.png';
 import aynExcited from '../../assets/ayn/ayn-excited.png';
 import aynThinking from '../../assets/ayn/ayn-thinking.png';
@@ -82,6 +84,51 @@ const SOCIAL = [
   { label: 'Bluesky', handle: 'aynyan.bsky.social', url: 'https://bsky.app/profile/aynyan.bsky.social' },
   { label: 'GitHub', handle: 'Aynyan2828', url: 'https://github.com/Aynyan2828' },
 ];
+
+// ── "Voyage" tab (2026-12-22, master): the same cards as the list below, found by sailing between harbors.
+// Harbor names and places are in STATIONS_EN (src/lib/voyage.ts). The words here are the same as the list.
+const HAKOBUNE = {
+  title: 'Hakobune',
+  summary: 'Send copied text, photos and files from your iPhone to your computer with a tap. Directly on the same Wi-Fi, or from anywhere over your own Tailscale network (Pro / Hakobune Fleet). Nothing goes through BCNOFNe servers, and no account needed.',
+  url: `${base}/hakobune/#en`,
+};
+const SOROTTE_US = 'https://apps.apple.com/us/app/id6824176396';
+const shelvesEn: Record<string, { title?: string; rows: ShelfRow[] }[]> = {
+  listen: [{ rows: bgm.map((c) => ({ title: c.title, sub: c.summary, url: c.url, image: c.image })) }],
+  music: [{ title: 'Singles', rows: [
+    ...singlesEn.map((m) => ({ title: m.data.title, sub: m.data.summaryEn ?? m.data.summary, url: m.data.url, image: m.data.image })),
+    { title: 'Spotify (artist page)', sub: 'Follow BCNOFNe to get new songs as soon as they drop.', url: SPOTIFY },
+  ] }],
+  log: [
+    { rows: [
+      { title: 'Ship’s Log of BCNOFNe', sub: 'A weekly build log on Substack, in English.', url: SUBSTACK, image: shipsLog?.data.image },
+      ...(note ? [{ title: 'note', sub: 'Longer build notes (Japanese, with automatic translation).', url: note.data.url, image: note.data.image }] : []),
+    ] },
+    { title: 'Social', rows: SOCIAL.map((x) => ({ title: x.label, sub: x.handle, url: x.url })) },
+  ],
+  apps: [
+    { rows: [
+      { title: 'Hakobune', sub: 'Send text, photos and files from iPhone to your computer.', url: HAKOBUNE.url, image: hakobune?.data.icon },
+      ...(shiftwake ? [{ title: 'ShiftWake', sub: 'Automatic alarms for shift workers.', url: SHIFTWAKE_US, image: shiftwake.data.icon }] : []),
+      { title: 'Sorotte', sub: 'Customize your whole iPhone Home Screen.', url: SOROTTE_US, image: sorotte?.data.icon },
+      { title: 'Angleon', sub: 'Spin a scribble until a drawing appears (browser demo).', url: `${base}/angleon/play.html?lang=en`, image: angleon?.data.icon },
+    ] },
+    { title: 'Besides apps', rows: [
+      { title: 'Kaizu', sub: 'A free prompt book for AI image generation.', url: `${base}/en/prompts/`, src: `${base}/prompts/icons/logo-180.png` },
+    ] },
+  ],
+  about: [{ rows: [
+    { title: 'Meet AYN', sub: 'The engineer in the engine room, and where the name BCNOFNe comes from.', url: '#about', image: aynSmile },
+  ] }],
+};
+const seaPorts: SeaPortCard[] = [
+  ...STATIONS_EN.flatMap((s) => (s.sea && shelvesEn[s.id]
+    ? [{ id: s.id, sign: s.harbor, code: s.code, name: s.name ?? s.label, ...s.sea, shelves: shelvesEn[s.id] }] : [])),
+  ...(hakobune?.data.harbor ? [{
+    id: 'apps-hakobune', sign: 'Hakobune', code: 'Hakobune', name: 'Hakobune', ...hakobune.data.harbor, large: true,
+    card: { ...HAKOBUNE, cta: 'See what it does', badge: 'Free to start', icon: hakobune.data.icon },
+  }] : []),
+];
 ---
 <BaseLayout
   lang="en"
@@ -94,8 +141,11 @@ const SOCIAL = [
   ]}
 >
   <LangSwitch lang="en" />
+  <VoyageSea lang="en" ports={seaPorts} />
   <VoyageRail lang="en" />
   <GlassStrings lang="en" />
+  {/* From here to </main> is the "Cards" view. Hidden while the Voyage tab is open */}
+  <div id="view-list" role={seaPorts.length > 0 ? 'tabpanel' : undefined} aria-labelledby={seaPorts.length > 0 ? 'tab-list' : undefined}>
   <Hero lang="en" />
   <VoyagerCounter lang="en" />
   <main id="main">
@@ -280,7 +330,7 @@ const SOCIAL = [
           title="Sorotte"
           badge="Free · in-app purchases"
           summary="Customize your whole iPhone: arrange app icons in shapes, turn your Home Screen into one picture, and add moving Lock Screen wallpapers and charging animations. Open a set made by an artist and your Home Screen matches their art."
-          url="https://apps.apple.com/us/app/id6824176396"
+          url={SOROTTE_US}
           icon={sorotte?.data.icon}
           cta="View on the App Store"
         />
@@ -318,6 +368,7 @@ const SOCIAL = [
       </p>
     </Section>
   </main>
+  </div>
   <Footer lang="en" />
   <AynNavigator lang="en" />
   <Reveal />

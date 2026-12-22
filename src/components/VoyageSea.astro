@@ -29,8 +29,32 @@ export interface SeaPortCard {
   /** 一覧と同じカード 1 枚（専用の港） */
   card?: { title: string; summary: string; url: string; cta?: string; badge?: string; handle?: string; icon?: ImageMetadata; image?: ImageMetadata };
 }
-interface Props { ports: SeaPortCard[] }
-const { ports } = Astro.props;
+interface Props { ports: SeaPortCard[]; lang?: 'ja' | 'en' }
+const { ports, lang = 'ja' } = Astro.props;
+// 画面の言葉。英語は書き下ろし（博多弁の機微は載せん）。2026-12-22 英語トップにも航海タブ（マスター）
+const T = lang === 'en' ? {
+  tabs: 'Choose a view', list: 'Cards', voyage: 'Voyage',
+  sr: 'Voyage: sail a ship between harbors to find the cards',
+  hintMouse: 'Move your mouse over the sea and the ship will sail there. The arrows point to harbors.',
+  hintTouch: 'Tap the sea and the ship will sail there. The arrows point to harbors.',
+  map: 'Sea chart. Harbors: ', near: 'Nearest harbor', jump: 'Sail to a harbor', sailTo: 'Sail to ',
+  card: 'Harbor card', closeCard: 'Close the card and return to the sea', of: (n: string) => `${n} card`,
+  footA: 'No need to sail — every page is in the ', footB: ' view too.',
+  more: 'See this harbor in the card view', loading: 'Spreading out the sea…',
+  fail: 'The sea could not open on this device. Every page is in the card view.',
+} : {
+  tabs: '見かたの切り替え', list: 'カード一覧', voyage: '航海',
+  sr: '航海：船で港を巡って、カードを見つける',
+  hintMouse: '海の上でマウスを動かすと、船がそこへ進むばい。矢印の先に港があるよ。',
+  hintTouch: '海をタップすると、船がそこへ進むばい。矢印の先に港があるよ。',
+  map: '航海地図。港は ', near: '近くの港', jump: '港へ船を出す', sailTo: '船を出す：',
+  card: '港の紹介カード', closeCard: 'カードを閉じて海へ', of: (n: string) => `${n}の紹介カード`,
+  footA: '船を動かさんでも、', footB: 'から全部のページに行けるばい。',
+  more: 'この港をカード一覧で見る', loading: '海を広げよる…',
+  fail: 'この端末では海を出せんかった。カード一覧からは全部見られるばい。',
+};
+const sep = lang === 'en' ? ', ' : '、';
+const scriptT = { of: T.of(''), loading: T.loading, fail: T.fail, lang };
 const seaPorts = ports.map(({ id, sign, name, x, y, symbol, large }) => ({ id, label: sign, name, x, y, symbol, large }));
 // サイトの中のページは同じタブで開く（スマホの戻るで海へ帰れるように。マスター 2026-12-22）。外のサイトだけ新しいタブ
 const SITE = /^https:\/\/bcnofne\.com(?=\/|$)/;
@@ -41,19 +65,19 @@ const MW = 264, MH = 168;
 ---
 {ports.length > 0 && (
   <Fragment>
-    <div class="vtabs" role="tablist" aria-label="見かたの切り替え" data-vtabs hidden>
-      <button type="button" role="tab" id="tab-list" aria-controls="view-list" aria-selected="true">カード一覧</button>
-      <button type="button" role="tab" id="tab-voyage" aria-controls="view-voyage" aria-selected="false" tabindex="-1">航海</button>
+    <div class="vtabs" role="tablist" aria-label={T.tabs} data-vtabs hidden>
+      <button type="button" role="tab" id="tab-list" aria-controls="view-list" aria-selected="true">{T.list}</button>
+      <button type="button" role="tab" id="tab-voyage" aria-controls="view-voyage" aria-selected="false" tabindex="-1">{T.voyage}</button>
     </div>
 
-    <section class="voy" id="view-voyage" role="tabpanel" aria-labelledby="tab-voyage" data-voyage data-ports={JSON.stringify(seaPorts)} hidden>
-      <h2 class="voy__sr">航海：船で港を巡って、カードを見つける</h2>
+    <section class="voy" id="view-voyage" role="tabpanel" aria-labelledby="tab-voyage" data-voyage data-ports={JSON.stringify(seaPorts)} data-t={JSON.stringify(scriptT)} hidden>
+      <h2 class="voy__sr">{T.sr}</h2>
       <div class="voy__stage" data-stage tabindex="-1">
         <canvas class="voy__sea" data-sea aria-hidden="true"></canvas>
 
         <p class="voy__hint" data-hint>
-          <span class="voy__hint-mouse">海の上でマウスを動かすと、船がそこへ進むばい。矢印の先に港があるよ。</span>
-          <span class="voy__hint-touch">海をタップすると、船がそこへ進むばい。矢印の先に港があるよ。</span>
+          <span class="voy__hint-mouse">{T.hintMouse}</span>
+          <span class="voy__hint-touch">{T.hintTouch}</span>
         </p>
 
         {/* 海の縁の札：画面の外にある港の方向（近い 3 つ）。押す物やなくて案内 */}
@@ -62,7 +86,7 @@ const MW = 264, MH = 168;
         </div>
 
         <div class="voy__map">
-          <svg viewBox={`0 0 ${MW} ${MH}`} role="img" aria-label={`航海地図。港は ${ports.map((p) => p.name).join('、')}`}>
+          <svg viewBox={`0 0 ${MW} ${MH}`} role="img" aria-label={T.map + ports.map((p) => p.name).join(sep)}>
             <rect class="voy__map-sea" x="0" y="0" width={MW} height={MH} />
             <path class="voy__map-line" d={`M${MW / 3} 0V${MH}M${(MW / 3) * 2} 0V${MH}M0 ${MH / 2}H${MW}`} />
             <g data-mapship transform={`translate(${MW * 0.5} ${MH * 0.56}) rotate(-69)`}>
@@ -77,22 +101,26 @@ const MW = 264, MH = 168;
               </g>
             ))}
           </svg>
-          <p class="voy__near" aria-hidden="true">近くの港<b data-near></b></p>
+          <p class="voy__near" aria-hidden="true">{T.near}<b data-near></b></p>
         </div>
 
         {/* 粒の演出（Bridge アプリと同じ動き）。海とカードの上に重ねるだけで、触れん */}
         <canvas class="voy__fx" data-fx aria-hidden="true"></canvas>
 
-        <p class="voy__load" data-load role="status">海を広げよる…</p>
+        <p class="voy__load" data-load role="status">{T.loading}</p>
 
-        <div class="voy__card" data-card role="dialog" aria-label="港の紹介カード" tabindex="-1" hidden>
-          <button class="voy__close" type="button" data-close aria-label="カードを閉じて海へ">
+        <div class="voy__card" data-card role="dialog" aria-modal="true" aria-label={T.card} tabindex="-1" hidden>
+          <button class="voy__close" type="button" data-close aria-label={T.closeCard}>
             <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
           </button>
           <div class="voy__cardbody" data-cardbody></div>
         </div>
       </div>
-      <p class="voy__foot">船を動かさんでも、<button type="button" data-tolist>カード一覧</button>から全部のページに行けるばい。</p>
+      {/* キーボード（Tab）で来た人用：港へ船を出すボタン。マウス・指では見えん（フォーカスが来た時だけ出る）。品質保証部 2026-12-22 */}
+      <nav class="voy__jump" aria-label={T.jump}>
+        {ports.map((p) => <button type="button" data-sail={p.id}><span class="voy__sr">{T.sailTo}</span>{p.name}</button>)}
+      </nav>
+      <p class="voy__foot">{T.footA}<button type="button" data-tolist>{T.list}</button>{T.footB}</p>
 
       {ports.map((p) => (
         <template data-port={p.id}>
@@ -120,7 +148,7 @@ const MW = 264, MH = 168;
                   </ul>
                 </Fragment>
               ))}
-              <a class="shelfcard__more" href={`#${p.id}`}>この港をカード一覧で見る</a>
+              <a class="shelfcard__more" href={`#${p.id}`}>{T.more}</a>
             </div>
           )}
         </template>
@@ -140,11 +168,12 @@ const MW = 264, MH = 168;
     const stage = $('[data-stage]'), card = $('[data-card]'), body = $('[data-cardbody]');
     const load = $('[data-load]'), hint = $('[data-hint]'), mapShip = $<SVGGElement>('[data-mapship]');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const T: { of: string; loading: string; fail: string; lang: string } = JSON.parse(voy.dataset.t!);
     type Sea = Awaited<ReturnType<typeof import('../lib/voyageSea').mountSea>>;
     let sea: Sea | null = null, fx: ReturnType<typeof import('../lib/voyageFx').mountFx> | null = null, loading = false, open = false, seen = true;
 
     /* ── 別のページへ行く前に、船の場所をとっておく（戻るで帰ってきたら同じ所から） ── */
-    const KEEP = 'voyage-from';
+    const KEEP = `voyage-from-${T.lang}`;
     const keep = () => { if (sea) try { sessionStorage.setItem(KEEP, JSON.stringify(sea.snapshot())); } catch { /* 入れられん時は最初から */ } };
     body.addEventListener('click', (e) => { if ((e.target as Element).closest('a[href]:not([href^="#"])')) keep(); });
     addEventListener('pagehide', keep);
@@ -208,7 +237,7 @@ const MW = 264, MH = 168;
       if (sea || loading) return;
       loading = true;
       load.hidden = false;
-      load.textContent = '海を広げよる…';
+      load.textContent = T.loading;
       try {
         const [{ mountSea, SEA_W, SEA_H, START, GATHER }, { mountFx }] = await Promise.all([import('../lib/voyageSea'), import('../lib/voyageFx')]);
         fx = mountFx($<HTMLCanvasElement>('[data-fx]'));
@@ -237,7 +266,7 @@ const MW = 264, MH = 168;
         run();
       } catch (err) {
         console.warn('[VoyageSea] 海を出せんかった', err);
-        load.textContent = 'この端末では海を出せんかった。カード一覧からは全部見られるばい。';
+        load.textContent = T.fail;
       }
       loading = false;
     };
@@ -253,7 +282,8 @@ const MW = 264, MH = 168;
       card.classList.remove('is-closing');
       card.hidden = false;
       if (!reduce.matches) growFrom('spread');
-      card.setAttribute('aria-label', `${ports.find((p) => p.id === id)?.name}の紹介カード`);
+      const nm = ports.find((p) => p.id === id)?.name ?? '';
+      card.setAttribute("aria-label", `${nm}${T.of}`);
       body.scrollTop = 0;
       hint.classList.add('is-off');
       card.focus({ preventScroll: true });
@@ -283,6 +313,25 @@ const MW = 264, MH = 168;
     };
     $('[data-close]').addEventListener('click', (e) => closeCard(e.detail === 0));
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) closeCard(); });
+    // カードが開いとる間は、Tab の行き先をカードの中だけで回す（aria-modal）
+    card.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const f = [...card.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')].filter((el) => el.offsetParent !== null);
+      if (!f.length) return;
+      const [first, last] = [f[0], f[f.length - 1]];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === card)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    /* ── キーボードで港へ船を出す ── */
+    for (const b of voy.querySelectorAll<HTMLButtonElement>('[data-sail]')) {
+      b.addEventListener('click', () => {
+        if (!sea) return;
+        if (!card.hidden) closeCard(true, true);
+        sea.sailTo(b.dataset.sail!);
+        hint.classList.add('is-off');
+      });
+    }
 
     /* ── 切り替え ── */
     const setHash = (h: string) => history.replaceState(history.state, '', location.pathname + location.search + h);
@@ -500,6 +549,14 @@ const MW = 264, MH = 168;
   .shelfcard__text b { display: block; font-size: 1.05rem; font-weight: 600; }
   .shelfcard__text em { margin-left: 0.6em; padding: 0.1em 0.6em; border-radius: 99px; background: #e8eefb; color: #2d5a96; font-style: normal; font-weight: 400; font-size: 0.85rem; white-space: nowrap; }
   .shelfcard__more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0.6rem; color: #2d5a96; text-underline-offset: 0.2em; }
+  /* 港へ船を出すボタン：Tab で来た時だけ海の下に並ぶ */
+  .voy__jump:not(:focus-within) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .voy__jump:focus-within { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 0.8rem 0 0; }
+  .voy__jump button {
+    min-height: 44px; padding: 0 1em; border: 2px solid #0c1030; border-radius: 10px;
+    background: #faf0d6; color: #0c1030; font: inherit; font-size: 0.95rem; cursor: pointer;
+  }
+  .voy__jump button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
   .voy__foot { margin: 1rem 0 0; text-align: center; color: #fff; font-size: 1rem; text-shadow: 0 1px 3px #0c1030, 0 0 10px #0c1030; }
   .voy__foot button {
     padding: 0.55em 0.2em; border: 0; background: none; color: inherit; font: inherit;
