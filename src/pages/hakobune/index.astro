@@ -5,6 +5,7 @@
 // 2026-12-16：iPhone・iPad 版の配信開始（2026-12-16 承認）に合わせて App Store のリンク・スマートバナーを足した。Mac 版は審査中の表記（旧：近日公開 〜2026-12-16）
 // 2026-12-14：iPhone と Mac だけの書き方を、iPhone・iPad・Mac・Windows・Linux とパソコンどうしに広げた（未公開）。
 // 2026-12-16：Linux 版の公開に合わせて、ストアの下に Linux 版の入れ方へのリンクを足した。
+// 2026-12-24：Mac 版の配信開始（審査通過・READY_FOR_SALE）に合わせて Mac App Store のボタンを足した（旧：「Mac 版は審査中です。」〜2026-12-24）。iPhone と同じアプリ（同じ ID）なので ?platform=mac で Mac の表示を開く
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Footer from '../../components/Footer.astro';
@@ -36,6 +37,8 @@ const pageUrl = new URL(`${base}/hakobune/`, Astro.site).href;
 const APP_ID = '6842447216';
 const storeJa = `https://apps.apple.com/jp/app/id${APP_ID}`;
 const storeEn = `https://apps.apple.com/us/app/id${APP_ID}`;
+const macStoreJa = `${storeJa}?platform=mac`;
+const macStoreEn = `${storeEn}?platform=mac`;
 // 2026-12-16：Windows 版（Microsoft Store・2026-12-15 公開）のリンクを足した
 const msStoreJa = 'https://apps.microsoft.com/detail/9NB19Z512QKQ?hl=ja-jp&gl=JP';
 const msStoreEn = 'https://apps.microsoft.com/detail/9NB19Z512QKQ?hl=en-us&gl=US';
@@ -106,8 +109,9 @@ const T = {
     zuOpen: '図を拡大（別タブ）',
     eyebrow: '基本無料\u00a0・ 配信中',
     store: 'App Store でダウンロード（iPhone・iPad）',
+    storeMac: 'Mac App Store でダウンロード（Mac）',
     storeWin: 'Microsoft Store で入手（Windows）',
-    storeNote: 'Mac 版は審査中です。',
+    storeNote: '',
     demoHead: '30 秒で見る Hakobune',
     demoNote: 'iPhone でコピーした文を、押して送って、Windows のパソコンにそのまま貼るまで。',
     demoTitle: 'Hakobune のデモ動画（30 秒）',
@@ -169,8 +173,9 @@ const T = {
     zuOpen: 'Enlarge (new tab)',
     eyebrow: 'Free to start\u00a0· Available\u00a0now',
     store: 'Download on the App Store (iPhone, iPad)',
+    storeMac: 'Download on the Mac App Store (Mac)',
     storeWin: 'Get it from Microsoft Store (Windows)',
-    storeNote: 'The Mac app is in review.',
+    storeNote: '',
     demoHead: 'See Hakobune in 30 seconds',
     demoNote: 'Copy text on an iPhone, tap to send, and paste it straight into a Windows PC.',
     demoTitle: 'Hakobune demo video (30 seconds)',
@@ -248,7 +253,7 @@ const shotOf = (l, k) => ({ copy: shotCopy, sent: shotSent, ipad: shotIpad, win:
             <a class="hk-lang-link" href={t.id === 'ja' ? '#en' : '#ja'} lang={t.id === 'ja' ? 'en' : 'ja'}>{t.toEn}</a>
           </div>
           <p class="hk-lead">{t.lead}</p>
-          <p class="hk-store"><a class="btn" href={t.id === 'ja' ? storeJa : storeEn}>{t.store}</a><a class="btn" href={t.id === 'ja' ? msStoreJa : msStoreEn}>{t.storeWin}</a><span class="hk-sub">{t.storeNote} <a href={`${base}/hakobune/windows/${t.id === 'ja' ? '' : '#en'}`}>{t.winGuide}</a> ・ <a href={`${base}/hakobune/linux/${t.id === 'ja' ? '' : '#en'}`}>{t.linux}</a></span></p>
+          <p class="hk-store"><a class="btn" href={t.id === 'ja' ? storeJa : storeEn}>{t.store}</a><a class="btn" href={t.id === 'ja' ? macStoreJa : macStoreEn}>{t.storeMac}</a><a class="btn" href={t.id === 'ja' ? msStoreJa : msStoreEn}>{t.storeWin}</a><span class="hk-sub">{t.storeNote && <>{t.storeNote} </>}<a href={`${base}/hakobune/windows/${t.id === 'ja' ? '' : '#en'}`}>{t.winGuide}</a> ・ <a href={`${base}/hakobune/linux/${t.id === 'ja' ? '' : '#en'}`}>{t.linux}</a></span></p>
           {ZU[t.id]?.devices && <figure class="hk-zu-fig"><Image src={ZU[t.id].devices} alt={ZU_ALT[t.id].devices} widths={[640, 960, 1440]} sizes="(max-width: 880px) 100vw, 840px" class="hk-zu" loading="eager" /><figcaption><a class="hk-zu-more" href={ZU[t.id].devices.src} target="_blank" rel="noopener">{t.zuOpen}</a></figcaption></figure>}
           {ZU[t.id]?.devices && <p class="hk-sub">{t.devNote}</p>}
         </header>
