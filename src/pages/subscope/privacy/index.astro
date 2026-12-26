@@ -22,7 +22,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <p>アプリがインターネットにつなぐのは、次の場合だけです。どの場合も、登録したサブスクの一覧や個人を特定する情報は送りません。</p>
       <ul>
         <li><strong>ロゴを探す時</strong>：入力したアプリ名と国のコードを Apple の公開検索（iTunes Search API）に送り、候補のアイコンを受け取ります。選んだロゴの画像は Apple のサーバーから取得し、iPhone の中に保存します。</li>
-        <li><strong>外貨を円などにまとめる時</strong>：為替レートを Frankfurter（欧州中央銀行の公開レート）から取得します。送るのは「どの通貨のレートが欲しいか」だけです。</li>
+        <li><strong>為替レートの取得（アプリを開いた時など）</strong>：外貨を円などにまとめるための為替レートを、Frankfurter（欧州中央銀行の公開レート）から取得します。送るのは合計に使う通貨だけです。</li>
         <li><strong>購入状態の確認（起動時など）と SubScope Pro の購入・復元</strong>：下の「アプリ内課金」をご覧ください。</li>
       </ul>
       <p>どの通信でも、通信の仕組み上、接続先のサーバーにお使いの IP アドレスが届きます。</p>
@@ -64,7 +64,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <p>The app connects to the internet only in the cases below. In none of them does it send your list of subscriptions or any information that identifies you.</p>
         <ul>
           <li><strong>Searching for a logo</strong>: the app name you type and your country code are sent to Apple's public search (iTunes Search API) to get candidate icons. The logo you choose is downloaded from Apple's servers and stored on your iPhone.</li>
-          <li><strong>Combining foreign currencies into one total</strong>: exchange rates are fetched from Frankfurter (public rates from the European Central Bank). Only the currencies requested are sent.</li>
+          <li><strong>Fetching exchange rates (for example, when you open the app)</strong>: exchange rates for combining foreign currencies into one total are fetched from Frankfurter (public rates from the European Central Bank). Only the currency used for your total is sent.</li>
           <li><strong>Checking your purchase status (for example at launch) and buying or restoring SubScope Pro</strong>: see "In-app purchases" below.</li>
         </ul>
         <p>As with any internet connection, the servers you connect to receive your IP address.</p>
