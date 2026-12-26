@@ -1,4 +1,5 @@
 ---
+// 2026-12-27：年齢層の確認と端末の識別子（IDFV）を書き足し、RevenueCat に送る物の一覧をそろえた（TASK-8ba503）。
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Footer from '../../../components/Footer.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -10,7 +11,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <span class="eyebrow">Privacy</span>
         <h2>Sorotte プライバシーポリシー</h2>
       </div>
-      <p>最終更新：2026-12-02（課金のために送る情報の書き方を App Store の申告と揃えました）<br /><a href="#en">English version below</a></p>
+      <p>最終更新：2026-12-27（年齢層の確認と、RevenueCat に送る端末の識別子について書き足しました）<br /><a href="#en">English version below</a></p>
 
       <h3>1. 本ポリシーの対象</h3>
       <p>このポリシーは、BCNOFNe（運営者：aynyan）が提供する iPhone・iPad 向けアプリ「Sorotte（ソロッテ）」と、そのウィジェット・ロック画面の表示・ショートカットに適用されます。</p>
@@ -22,12 +23,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <ul>
         <li><strong>iPhone の中だけにある情報</strong>：並べるアプリの名前・バンドル ID・開くための呼び出し名、アイコンの画像、ウィジェットやテンプレートの設定、ご自身で選んだ写真・動画・壁紙のスクリーンショット、作った一枚絵・充電アニメ・マイコレクション、ひとことのメッセージ。</li>
         <li><strong>着せ替えセットを作る時に入れる情報</strong>：セット名・作者名・SNS のハンドル（入れた時だけ）。作ったセットのファイルに入ります。</li>
-        <li><strong>このアプリを入れた端末の印</strong>：初めて使う時に作るランダムな番号（名前や端末の情報は含みません）。自分の端末で作ったセットかどうかを見分けるために、作ったセットのファイルに入れ、iPhone のキーチェーンに保存します。</li>
-        <li><strong>課金のために外部へ送る情報</strong>：匿名の利用者 ID、購入した商品、購入日時、端末の種類と OS の版数（8. を参照）。</li>
+        <li><strong>このアプリを入れた端末の印</strong>：初めて使う時に作るランダムな番号（名前や端末の情報は含みません。下の「端末の識別子（IDFV）」とは別の物です）。自分の端末で作ったセットかどうかを見分けるために、作ったセットのファイルに入れ、iPhone のキーチェーンに保存します。</li>
+        <li><strong>課金のために外部へ送る情報</strong>：匿名の利用者 ID、購入した商品、購入日時、端末の識別子（IDFV）、端末の種類と OS の版数（8. を参照）。</li>
         <li><strong>アプリ名の検索・アイコン取得のために送る情報</strong>：入力したアプリ名と国のコード、またはアプリのバンドル ID。</li>
         <li><strong>お問い合わせの情報</strong>：お問い合わせいただいた時の内容と連絡先。</li>
       </ul>
       <p>氏名・メールアドレス・位置情報・連絡先・写真ライブラリ全体などは取得しません。アカウント登録もありません。</p>
+      <h4>年齢層の確認</h4>
+      <p>お住まいの地域の法律で必要な場合、アプリは Apple の仕組みを使って、年齢層（13 歳未満、13〜15 歳、16〜17 歳、18 歳以上）を問い合わせます。生年月日は受け取りません。受け取った年齢層は保存せず、第三者にも渡しません。端末の中に残すのは、問い合わせた日と、結果の区分（答えあり・不明・断られた・失敗）だけです。Mac で使う場合は、州を見分けられないため、米国の App Store をお使いの方に問い合わせます。この項目は、版 1.0.3 以降のアプリに当てはまります。</p>
+      <h4>端末の識別子</h4>
+      <p>購入の確認と購入状況の集計のために、RevenueCat に購入履歴、匿名の番号、端末の識別子（IDFV）を送ります。これらは購入機能の提供、不正の防止、購入状況の集計だけに使います。広告、利用者の追跡、特定の個人への連絡には使いません。氏名やメールアドレスは送りません。</p>
 
       <h3>4. 取得方法</h3>
       <ul>
@@ -72,7 +77,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <ul>
         <li><strong>Apple（iTunes Search API・App Store の画像配信）</strong>：アプリ名の検索とアイコン画像の取得。送るのは入力したアプリ名と国のコード、またはバンドル ID です。<a href="https://www.apple.com/legal/privacy/" rel="noopener" target="_blank">Apple のプライバシーポリシー</a></li>
         <li><strong>Apple（App Store のアプリ内課金）</strong>：購入・支払い。支払い情報は Apple が処理し、BCNOFNe には渡りません。</li>
-        <li><strong>RevenueCat（RevenueCat, Inc.）</strong>：購入状態の確認・復元と売上の集計。匿名の利用者 ID・購入した商品・購入日時・端末の種類と OS の版数が送られます。匿名の利用者 ID はアプリが自動で作る番号です。アプリからお名前やメールアドレスを送ることはなく、こちらから結びつけることもありません。お問い合わせでこの ID（サポート用 ID）を知らせていただいた時だけ、その対応に使います。トラッキング（ほかの会社のアプリやサイトをまたいだ追跡・広告）には使いません。<a href="https://www.revenuecat.com/privacy" rel="noopener" target="_blank">RevenueCat のプライバシーポリシー</a></li>
+        <li><strong>RevenueCat（RevenueCat, Inc.）</strong>：購入状態の確認・復元と売上の集計。匿名の利用者 ID・購入した商品・購入日時・端末の識別子（IDFV）・端末の種類と OS の版数が送られます。匿名の利用者 ID はアプリが自動で作る番号です。アプリからお名前やメールアドレスを送ることはなく、こちらから結びつけることもありません。お問い合わせでこの ID（サポート用 ID）を知らせていただいた時だけ、その対応に使います。トラッキング（ほかの会社のアプリやサイトをまたいだ追跡・広告）には使いません。<a href="https://www.revenuecat.com/privacy" rel="noopener" target="_blank">RevenueCat のプライバシーポリシー</a></li>
       </ul>
       <p>利用状況を調べるアクセス解析・広告・トラッキングは入れていません（RevenueCat による購入・売上の集計だけがあります）。利用規約は <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener" target="_blank">Apple 標準の使用許諾契約（EULA）</a>に従います。</p>
 
@@ -85,7 +90,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       </ul>
 
       <h3>10. 未成年者の利用</h3>
-      <p>年齢による利用の制限はありません。未成年の方がアプリ内課金を行う場合は、保護者の方の同意のうえでご利用ください。購入の制限は、iPhone の「スクリーンタイム」や「ファミリー共有」の「承認と購入のリクエスト」で設定できます。</p>
+      <p>年齢による利用の制限はありません。お住まいの地域の法律で必要な場合だけ、Apple の仕組みを使って年齢層を問い合わせます（3. の「年齢層の確認」を参照）。未成年の方がアプリ内課金を行う場合は、保護者の方の同意のうえでご利用ください。購入の制限は、iPhone の「スクリーンタイム」や「ファミリー共有」の「承認と購入のリクエスト」で設定できます。</p>
 
       <h3>11. 本ポリシーの変更</h3>
       <p>このポリシーを変える時は、このページを更新し、最終更新日とあわせてお知らせします。</p>
@@ -100,7 +105,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           <span class="eyebrow">Privacy</span>
           <h2>Sorotte Privacy Policy</h2>
         </div>
-        <p>Last updated: December 2, 2026 (aligned the description of information sent for purchases with the App Store privacy details)</p>
+        <p>Last updated: December 27, 2026 (added the age range request and the device identifier sent to RevenueCat)</p>
 
         <h3>1. Scope</h3>
         <p>This policy applies to "Sorotte", the iPhone and iPad app provided by BCNOFNe (operator: aynyan), including its widgets, Lock Screen displays and Shortcuts.</p>
@@ -112,12 +117,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <ul>
           <li><strong>Information kept only on your iPhone</strong>: the names, bundle IDs and launch schemes of the apps you arrange, icon images, widget and template settings, photos, videos and wallpaper screenshots you choose, the pictures, charging animations and collections you create, and your short message.</li>
           <li><strong>Information you enter when making a set</strong>: the set name, creator name and social handle (only if you enter one). These are included in the set file you create.</li>
-          <li><strong>A device ID for this installation</strong>: a random number created the first time you use the app (it contains no name or device information). It is included in the sets you make so the app can tell whether a set was made on your own device, and it is stored in your iPhone's Keychain.</li>
-          <li><strong>Information sent for purchases</strong>: an anonymous user ID, the product purchased, the purchase date, and your device model and OS version (see section 8).</li>
+          <li><strong>A device ID for this installation</strong>: a random number created the first time you use the app (it contains no name or device information, and it is separate from the device identifier (IDFV) described below). It is included in the sets you make so the app can tell whether a set was made on your own device, and it is stored in your iPhone's Keychain.</li>
+          <li><strong>Information sent for purchases</strong>: an anonymous user ID, the product purchased, the purchase date, a device identifier (IDFV), and your device model and OS version (see section 8).</li>
           <li><strong>Information sent to search apps and fetch icons</strong>: the app name you type and your country code, or an app's bundle ID.</li>
           <li><strong>Contact information</strong>: the content and contact details you provide when you contact us.</li>
         </ul>
         <p>We do not collect your name, email address, location, contacts or your whole photo library. No account is required.</p>
+        <h4>Age range</h4>
+        <p>Where the law in your region requires it, the app asks for your age range (under 13, 13–15, 16–17, or 18 and over) through a system provided by Apple. We do not receive your date of birth. We do not store the age range or share it with third parties. The only things kept on your device are the date it asked and the type of result (answered, unknown, declined, or failed). On Mac, the app cannot tell which state you are in, so it asks everyone who uses the U.S. App Store. This section applies to version 1.0.3 and later.</p>
+        <h4>Device identifier</h4>
+        <p>To verify purchases and produce purchase statistics, the app sends your purchase history, an anonymous ID, and a device identifier (IDFV) to RevenueCat. These are used only to provide purchases, prevent fraud, and measure purchases. They are not used for advertising, for tracking you, or to contact any specific person. We do not send your name or email address.</p>
 
         <h3>4. How we obtain it</h3>
         <ul>
@@ -162,7 +171,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <ul>
           <li><strong>Apple (iTunes Search API and App Store image delivery)</strong>: searching app names and fetching icon images. Only the app name you type and your country code, or a bundle ID, are sent. <a href="https://www.apple.com/legal/privacy/" rel="noopener" target="_blank">Apple Privacy Policy</a></li>
           <li><strong>Apple (App Store in-app purchases)</strong>: purchases and payments. Payment details are processed by Apple and are not shared with BCNOFNe.</li>
-          <li><strong>RevenueCat (RevenueCat, Inc.)</strong>: confirming and restoring purchases and totaling sales. It receives an anonymous user ID, the product purchased, the purchase date, and your device model and OS version. The anonymous user ID is a number the app creates automatically. The app never sends your name or email address, and we do not link the ID to you on our side. We use it only to handle an inquiry when you share this ID (your Support ID) with us. It is never used for tracking (following you across other companies' apps or websites, or for advertising). <a href="https://www.revenuecat.com/privacy" rel="noopener" target="_blank">RevenueCat Privacy Policy</a></li>
+          <li><strong>RevenueCat (RevenueCat, Inc.)</strong>: confirming and restoring purchases and totaling sales. It receives an anonymous user ID, the product purchased, the purchase date, a device identifier (IDFV), and your device model and OS version. The anonymous user ID is a number the app creates automatically. The app never sends your name or email address, and we do not link the ID to you on our side. We use it only to handle an inquiry when you share this ID (your Support ID) with us. It is never used for tracking (following you across other companies' apps or websites, or for advertising). <a href="https://www.revenuecat.com/privacy" rel="noopener" target="_blank">RevenueCat Privacy Policy</a></li>
         </ul>
         <p>The app contains no usage analytics, advertising or tracking (only purchase and sales totals through RevenueCat). The <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener" target="_blank">Apple Standard EULA</a> applies as the terms of use.</p>
 
@@ -175,7 +184,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </ul>
 
         <h3>10. Use by minors</h3>
-        <p>There is no age restriction. Minors should make in-app purchases with a parent's or guardian's consent. Purchases can be restricted with Screen Time or Family Sharing's "Ask to Buy" on iPhone.</p>
+        <p>There is no age restriction. Only where the law in your region requires it, the app asks for your age range through a system provided by Apple (see "Age range" in section 3). Minors should make in-app purchases with a parent's or guardian's consent. Purchases can be restricted with Screen Time or Family Sharing's "Ask to Buy" on iPhone.</p>
 
         <h3>11. Changes to this policy</h3>
         <p>If this policy changes, we will update this page along with the "Last updated" date.</p>
