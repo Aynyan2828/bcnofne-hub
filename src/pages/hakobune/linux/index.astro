@@ -65,7 +65,7 @@ const T = {
     pairAlt: 'Hakobune の「iPhone・iPad とつなぐ」画面。QR コードの場所と、照合の 4 文字が出ている',
     pairSteps: [
       ['QR を出す', 'Hakobune の窓の左下の「iPhone・iPad とつなぐ」を押すと、この画面が出ます。'],
-      ['iPhone で読む', 'iPhone の Hakobune の「パソコンを足す」で QR を読みます（同じ Wi-Fi で）。'],
+      ['iPhone で読む', 'iPhone の Hakobune を開いて、「パソコン」カードの「QR を読む」で読みます（同じ Wi-Fi で。2 台目からは「パソコンを足す」）。'],
       ['4 文字を見比べる', 'iPhone に出る 4 文字が、パソコンの画面と同じなら完了です。違う時はつながずに閉じます。'],
     ],
     qrSample: 'ここに QR が出ます（このページでは伏せています）',
@@ -94,7 +94,7 @@ const T = {
       ['GNOME（Ubuntu など）', 'マークを出す拡張（AppIndicator）が無いと出ません。アプリ一覧から開けば同じことができます'],
     ],
     pcHead: 'パソコン同士で送る',
-    pcLead: 'Hakobune の入ったパソコン同士（Linux・Windows・Mac。Mac は Mac 版の公開後）でも送れます。同じ Wi-Fi でつなぎます。',
+    pcLead: 'Hakobune の入ったパソコン同士（Linux・Windows・Mac）でも送れます。同じ Wi-Fi でつなぎます。',
     pcAlt: 'Hakobune の「PC とつなぐ」画面。8 文字の番号が大きく出ている',
     pcSteps: [
       ['番号を出す', '受け取るパソコンで「そのほか」→「PC：番号を出す…」。8 文字の番号が出ます（10 分）。'],
@@ -125,7 +125,7 @@ const T = {
       { id: 'headless', s: '画面の無い Raspberry Pi で使う', b: [
         'モニターをつながない Raspberry Pi でも、窓の無い受け取り役（hakobune-recv）で受け取れます。.deb を入れると一緒に入っています。ほかのパソコンから ssh でつないで進めます。',
         '1. 上の「Raspberry Pi」のコマンドで .deb を入れます。',
-        '2. iPhone とつなぎます。次を実行すると端末に QR が出ます。iPhone の Hakobune で「パソコンを足す」を押して読み、照合の 4 文字が同じか確かめたら、Ctrl+C で止めます（常に受け取る形で動かしている時は、先に <code>systemctl --user stop hakobune-recv</code> で止めます）。',
+        '2. iPhone とつなぎます。次を実行すると端末に QR が出ます。iPhone の Hakobune の「パソコン」カードで「QR を読む」（2 台目からは「パソコンを足す」）を押して読み、照合の 4 文字が同じか確かめたら、Ctrl+C で止めます（常に受け取る形で動かしている時は、先に <code>systemctl --user stop hakobune-recv</code> で止めます）。',
         { cmd: 'hakobune-recv --pair-window --qr' },
         '3. 常に受け取れるようにします。',
         { cmd: 'systemctl --user enable --now hakobune-recv' },
@@ -181,7 +181,7 @@ const T = {
     pairAlt: 'The "Connect iPhone/iPad" screen in Hakobune, with the place for the QR code and a 4-character check code',
     pairSteps: [
       ['Show the QR code', 'Click "Connect iPhone/iPad" at the bottom left of the Hakobune window to open this screen.'],
-      ['Scan it on your iPhone', 'In Hakobune on your iPhone, tap "Add a Computer" and scan it (on the same Wi-Fi).'],
+      ['Scan it on your iPhone', 'Open Hakobune on your iPhone and tap "Scan QR Code" in the Computers card (on the same Wi-Fi; from the second computer on, it is "Add a Computer").'],
       ['Compare 4 characters', 'If the 4 characters on your iPhone match the computer, you are done. If not, close it without connecting.'],
     ],
     qrSample: 'The QR code appears here (hidden on this page)',
@@ -210,7 +210,7 @@ const T = {
       ['GNOME (Ubuntu and similar)', 'The icon needs the AppIndicator extension. Without it, open Hakobune from your app list to do the same things'],
     ],
     pcHead: 'Send between computers',
-    pcLead: 'Computers with Hakobune (Linux, Windows and Mac, once the Mac app is released) can send to each other. Connect on the same Wi-Fi.',
+    pcLead: 'Computers with Hakobune (Linux, Windows and Mac) can send to each other. Connect on the same Wi-Fi.',
     pcAlt: 'The "Connect a PC" screen in Hakobune, showing a large 8-character code',
     pcSteps: [
       ['Show a code', 'On the receiving computer, choose More → "PC: Show Code…". An 8-character code appears (for 10 minutes).'],
@@ -241,7 +241,7 @@ const T = {
       { id: 'en-headless', s: 'Use a Raspberry Pi without a screen', b: [
         'On a Raspberry Pi with no monitor, use the windowless receiver (hakobune-recv), which comes with the .deb. Connect from another computer over ssh.',
         '1. Install the .deb with the Raspberry Pi commands above.',
-        '2. Pair your iPhone. Run this and a QR code appears in the terminal. In Hakobune on your iPhone, tap "Add a Computer", scan it, check that the 4-character code matches, then stop it with Ctrl+C (if it is already set to keep receiving, stop it first with <code>systemctl --user stop hakobune-recv</code>).',
+        '2. Pair your iPhone. Run this and a QR code appears in the terminal. In Hakobune on your iPhone, tap "Scan QR Code" in the Computers card ("Add a Computer" from the second computer on), scan it, check that the 4-character code matches, then stop it with Ctrl+C (if it is already set to keep receiving, stop it first with <code>systemctl --user stop hakobune-recv</code>).',
         { cmd: 'hakobune-recv --pair-window --qr' },
         '3. Keep it receiving:',
         { cmd: 'systemctl --user enable --now hakobune-recv' },

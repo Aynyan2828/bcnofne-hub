@@ -5,6 +5,7 @@
 // 2026-12-16：iPhone・iPad 版の配信開始（2026-12-16 承認）に合わせて App Store のリンク・スマートバナーを足した。Mac 版は審査中の表記（旧：近日公開 〜2026-12-16）
 // 2026-12-14：iPhone と Mac だけの書き方を、iPhone・iPad・Mac・Windows・Linux とパソコンどうしに広げた（未公開）。
 // 2026-12-16：Linux 版の公開に合わせて、ストアの下に Linux 版の入れ方へのリンクを足した。
+// 2026-12-26：マーケの見直し案 4（スマホで開いた人に「パソコンでも開いてね」とリンクを自分に送るボタン・料金に無料の回数と値段）
 // 2026-12-24：Mac 版の配信開始（審査通過・READY_FOR_SALE）に合わせて Mac App Store のボタンを足した（旧：「Mac 版は審査中です。」〜2026-12-24）。iPhone と同じアプリ（同じ ID）なので ?platform=mac で Mac の表示を開く
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -119,6 +120,10 @@ const T = {
     demoPlay: 'Hakobune のデモ動画を再生',
     demoWatch: 'YouTube で見る',
     linux: 'Linux 版（無料）の入れ方',
+    onPcHead: 'スマホで見ている方へ',
+    onPcText: 'Hakobune は、パソコンにも入れて使います。このページをパソコンでも開いてください。',
+    onPcBtn: 'このページを自分に送る',
+    onPcCopied: 'リンクをコピーしました。パソコンで開いてください。',
     winGuide: 'Windows 版の使い方',
     lead: 'iPhone・iPad と Mac・Windows・Linux のパソコンのあいだで、写真・ファイル・コピーした文を、押して送り合うアプリです。',
     toEn: 'English',
@@ -160,11 +165,11 @@ const T = {
     devNote: 'iPhone・iPad とパソコン、iPhone・iPad どうし、パソコンどうしで送り合えます。Windows は 10・11 の 64 ビット。Windows 版・Linux 版は無料です。',
     priceHead: '料金',
     plans: [
-      ['基本無料', 'iPhone・iPad の画面の下におしらせ枠が出ます。1 日に送れる回数に上限あり。iPhone・iPad から送る先のパソコンや iPad は 1 台まで。'],
-      ['Hakobune Pro', '買い切り。回数の上限とおしらせ枠がなくなります。送り先は 1 台。'],
-      ['Hakobune Fleet', '年額・月額・買い切り。Pro の全部に加えて、送り先を何台でもつなげます。年額・月額は最初の 2 週間が無料のお試しです。'],
+      ['基本無料', 'iPhone・iPad の画面の下におしらせ枠が出ます。iPhone・iPad から送れるのは 1 日に写真・ファイル 10 回、文 20 回まで（毎日 0 時に戻ります）。送る先のパソコンや iPad は 1 台まで。'],
+      ['Hakobune Pro', '買い切り 2,000 円。回数の上限とおしらせ枠がなくなります。送り先は 1 台。'],
+      ['Hakobune Fleet', '年額 2,400 円・月額 300 円・買い切り 6,000 円。Pro の全部に加えて、送り先を何台でもつなげます。年額・月額は最初の 2 週間が無料のお試しです。'],
     ],
-    priceNote: '有料プランは iPhone・iPad の Hakobune（App Store）で購入できます。同じ Apple アカウントの Mac にも反映されます。Windows 版・Linux 版は無料で、課金の機能はありません。',
+    priceNote: '値段は日本の App Store の税込みの値段です。有料プランは iPhone・iPad の Hakobune（App Store）で購入できます。同じ Apple アカウントの Mac にも反映されます。Windows 版・Linux 版は無料で、課金の機能はありません。',
     faqHead: 'よくある質問',
     contactHead: 'お問い合わせ',
   },
@@ -183,6 +188,10 @@ const T = {
     demoPlay: 'Play the Hakobune demo video',
     demoWatch: 'Watch on YouTube',
     linux: 'Get the Linux app (free)',
+    onPcHead: 'Reading this on your phone?',
+    onPcText: 'Hakobune also goes on your computer. Open this page on your computer too.',
+    onPcBtn: 'Send this page to yourself',
+    onPcCopied: 'Link copied. Open it on your computer.',
     winGuide: 'How to use the Windows app',
     lead: 'Send photos, files and copied text between your iPhone or iPad and your Mac, Windows or Linux computer with a tap.',
     toEn: '日本語',
@@ -224,11 +233,11 @@ const T = {
     devNote: 'Between an iPhone or iPad and a computer, between iPhones and iPads, and between computers. Windows 10 and 11 (64-bit). The Windows and Linux apps are free.',
     priceHead: 'Pricing',
     plans: [
-      ['Free to start', 'A small promo banner at the bottom of the iPhone/iPad screen. A daily send limit. From an iPhone or iPad, one destination computer or iPad.'],
+      ['Free to start', 'A small promo banner at the bottom of the iPhone/iPad screen. From an iPhone or iPad, up to 10 photo/file sends and 20 text sends a day (resets at midnight). One destination computer or iPad.'],
       ['Hakobune Pro', 'One-time purchase. No daily limit and no promo banner. One destination.'],
       ['Hakobune Fleet', 'Yearly, monthly or lifetime. Everything in Pro, plus any number of destinations. Yearly and monthly start with a 2-week free trial.'],
     ],
-    priceNote: 'Paid plans are bought in Hakobune on iPhone or iPad (App Store) and also apply to a Mac signed in with the same Apple Account. The Windows and Linux apps are free and have no purchase features.',
+    priceNote: 'Prices depend on your country and are shown in the app. Paid plans are bought in Hakobune on iPhone or iPad (App Store) and also apply to a Mac signed in with the same Apple Account. The Windows and Linux apps are free and have no purchase features.',
     faqHead: 'FAQ',
     contactHead: 'Contact',
   },
@@ -254,6 +263,12 @@ const shotOf = (l, k) => ({ copy: shotCopy, sent: shotSent, ipad: shotIpad, win:
           </div>
           <p class="hk-lead">{t.lead}</p>
           <p class="hk-store"><a class="btn" href={t.id === 'ja' ? storeJa : storeEn}>{t.store}</a><a class="btn" href={t.id === 'ja' ? macStoreJa : macStoreEn}>{t.storeMac}</a><a class="btn" href={t.id === 'ja' ? msStoreJa : msStoreEn}>{t.storeWin}</a><span class="hk-sub">{t.storeNote && <>{t.storeNote} </>}<a href={`${base}/hakobune/windows/${t.id === 'ja' ? '' : '#en'}`}>{t.winGuide}</a> ・ <a href={`${base}/hakobune/linux/${t.id === 'ja' ? '' : '#en'}`}>{t.linux}</a></span></p>
+          {/* スマホで開いた人だけ（JS で出す）：パソコンでも開いてもらう。送る先は共有シート、無い時はリンクをコピー */}
+          <div class="hk-onpc" data-hk-onpc hidden>
+            <p><strong>{t.onPcHead}</strong>{t.onPcText}</p>
+            <button type="button" class="btn" data-hk-onpc-btn data-url={t.id === 'en' ? `${pageUrl}#en` : pageUrl} data-copied={t.onPcCopied}>{t.onPcBtn}</button>
+            <p class="hk-sub" data-hk-onpc-note aria-live="polite"></p>
+          </div>
           {ZU[t.id]?.devices && <figure class="hk-zu-fig"><Image src={ZU[t.id].devices} alt={ZU_ALT[t.id].devices} widths={[640, 960, 1440]} sizes="(max-width: 880px) 100vw, 840px" class="hk-zu" loading="eager" /><figcaption><a class="hk-zu-more" href={ZU[t.id].devices.src} target="_blank" rel="noopener">{t.zuOpen}</a></figcaption></figure>}
           {ZU[t.id]?.devices && <p class="hk-sub">{t.devNote}</p>}
         </header>
@@ -390,6 +405,22 @@ const shotOf = (l, k) => ({ copy: shotCopy, sent: shotSent, ipad: shotIpad, win:
     else { el.setAttribute('tabindex', '0'); el.setAttribute('role', 'region'); el.setAttribute('aria-label', el.dataset.hkLabel); }
   });
   hkShots(); hkMq.addEventListener('change', hkShots);
+
+  // スマホ（指で触る・幅の狭い画面）で開いた時だけ「パソコンでも開いてね」を出す
+  if (window.matchMedia('(pointer: coarse) and (max-width: 820px)').matches) {
+    document.querySelectorAll('[data-hk-onpc]').forEach((box) => {
+      box.hidden = false;
+      const btn = box.querySelector('[data-hk-onpc-btn]');
+      const note = box.querySelector('[data-hk-onpc-note]');
+      btn?.addEventListener('click', async () => {
+        const url = btn.dataset.url || location.href;
+        if (navigator.share) {
+          try { await navigator.share({ title: 'Hakobune', url }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+        }
+        try { await navigator.clipboard.writeText(url); if (note) note.textContent = btn.dataset.copied || ''; } catch { if (note) note.textContent = url; }
+      });
+    });
+  }
 </script>
 
 <style>
@@ -413,6 +444,10 @@ const shotOf = (l, k) => ({ copy: shotCopy, sent: shotSent, ipad: shotIpad, win:
   .hk .hk-lead { margin-bottom: 1.25rem; }
   .hk-store { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; margin: 0 0 1.25rem; }
   .hk-store .hk-sub { margin: 0; }
+  .hk-onpc { margin: 0 0 1.25rem; padding: 14px 16px; border-radius: 14px; background: var(--hk-cyan-soft); border: 2px solid var(--hk-cyan); color: var(--hk-navy); }
+  .hk-onpc p { margin: 0 0 0.6rem; line-height: 1.7; }
+  .hk-onpc strong { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.05rem; }
+  .hk-onpc .btn { min-height: 44px; }
   .hk-lang[lang="ja"] :is(p, li, figcaption, summary) { word-break: auto-phrase; }
   .hk-zu { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 2px 10px rgba(19, 41, 77, 0.12); }
   .hk-zu-fig { margin: 0; }
