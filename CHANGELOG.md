@@ -1,5 +1,10 @@
 # CHANGELOG — bcnofne-hub
 
+## 未公開 — 4 アプリのプライバシーポリシー：年齢層の確認と端末の識別子（下書き 2026-12-26・TASK-8ba503）
+- Sorotte・ShiftWake・SubScope（日英）とにゃんコール（日本語だけ）に「年齢層の確認」「端末の識別子」の 2 段を足す。文は法務部の正本
+- 食い違う文を直す：RevenueCat に送る物の一覧に端末の識別子（IDFV）。にゃんコールは「個人情報を収集しません」「利用者を識別する情報は送信しません」「匿名の識別子のみ」をやめる
+- 最終更新は【公開日】のまま。公開する時に日付を入れる
+
 ## 2026-12-22 (2) — 英語トップ（/en/）にも「航海」タブ・キーボードで港へ（マスター OK・TASK-f82c0e）
 - 英語トップに航海タブ。港は英語ページの並びどおり 5 つ（Sleep & Focus・Music・Ship's Log・Apps・Meet AYN）＋Hakobune の灯台。棚の中身は英語ページのカードと同じ文言・同じ行き先（`src/pages/en/index.astro` の shelvesEn、港の名前と場所は `voyage.ts` の STATIONS_EN）
 - `VoyageSea.astro` に `lang`。画面の言葉は英語を書き下ろし（タブ・案内・海図・カード・閉じる・読み込み中）。戻った時の船の場所は言語ごとに分けてとっておく（`voyage-from-ja` / `voyage-from-en`）
