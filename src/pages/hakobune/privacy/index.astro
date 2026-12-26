@@ -155,7 +155,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               <li>Windows 版には課金・利用状況の解析・クラッシュ報告・更新確認の外部送信がなく、Hakobune には BCNOFNe・Apple・RevenueCat・Microsoft へ情報を送る処理を入れていません。通信は、同じネットワーク内の探索と、つないだ端末との暗号化した送受信と、上の Tailscale への問い合わせだけです。「外から送る」を使う場合は 3. のとおりです。</li>
               <li>Windows 版は Microsoft Store から入手します。入手に伴い Microsoft が扱う情報や、Windows そのものが集める情報は、Microsoft のプライバシーに関する声明に従います。BCNOFNe は Microsoft Store の購入者・利用者の個人を特定できる情報を受け取りません。</li>
               <li>画面の表示に使う部品（Microsoft Edge WebView2）は、外へ通信しないよう設定して使っています（部品の更新は Windows 側の仕組みで行われます）。案内のページ（bcnofne.com）は、ご自身が押した時だけ既定のブラウザで開きます。</li>
-              <li>年齢層の問い合わせ：お住まいの地域の法律で必要な場合、アプリは Windows の仕組みを使って年齢層を問い合わせます。生年月日は受け取りません。受け取った年齢層は保存せず、第三者にも渡しません。端末の中に残すのは、問い合わせた日と、答えがあったかどうかだけです。問い合わせは Windows の仕組みを呼ぶだけで、Windows がご利用の Microsoft アカウントの情報をもとに答える場合があります。Hakobune が BCNOFNe や Microsoft へ情報を送ることはありません。</li>
+              <li>年齢層の問い合わせ：お住まいの地域の法律で必要な場合、アプリは Windows の仕組みを使って年齢層を問い合わせます。生年月日は受け取りません。受け取った年齢層は保存せず、第三者にも渡しません。端末の中に残すのは、問い合わせた日と、答えがあったかどうかだけです。問い合わせは Windows の仕組みを呼ぶだけで、Windows がご利用の Microsoft アカウントの情報をもとに答える場合があります。この問い合わせのために、Hakobune が BCNOFNe や Microsoft へ直接情報を送ることはありません。</li>
             </ul>
             <h5>ご自身でできること</h5>
             <ul>
@@ -382,7 +382,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
               <li>The Windows app has no in-app purchases, usage analytics, crash reports or update checks sent outside, and Hakobune does not include any feature that sends information to BCNOFNe, Apple, RevenueCat or Microsoft. It communicates only through discovery on your local network, encrypted transfers with your connected devices, and the Tailscale query above. If you use Send from anywhere, it works as described in section 3.</li>
               <li>You get the Windows app from the Microsoft Store. Information Microsoft handles in providing the Store, and information collected by Windows itself, is governed by the Microsoft Privacy Statement. BCNOFNe does not receive information that identifies Store purchasers or users.</li>
               <li>The component used to draw windows (Microsoft Edge WebView2) is configured not to connect to the internet (the component itself is updated by Windows). The guide page (bcnofne.com) opens in your default browser only when you click it.</li>
-              <li>Age range check: where the law of your region requires it, the app asks Windows for your age range using a Windows feature. It does not receive your date of birth. It does not store the age range it receives or share it with third parties. The only things kept on your device are the date it asked and whether an answer was returned. The app only calls this Windows feature; Windows may answer based on your Microsoft account. Hakobune itself does not send information to BCNOFNe or Microsoft.</li>
+              <li>Age range check: where the law of your region requires it, the app asks Windows for your age range using a Windows feature. It does not receive your date of birth. It does not store the age range it receives or share it with third parties. The only things kept on your device are the date it asked and whether an answer was returned. The app only calls this Windows feature; Windows may answer based on your Microsoft account. Hakobune itself does not send any information directly to BCNOFNe or Microsoft for this request.</li>
             </ul>
             <h5>What you can do</h5>
             <ul>
