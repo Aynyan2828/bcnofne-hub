@@ -21,6 +21,7 @@
   .updated { color:var(--sub); font-size:.85rem; margin-bottom:20px; }
   a { color:var(--brand-deep); filter:brightness(.8); }
   footer { text-align:center; color:var(--sub); font-size:.8rem; padding:24px; }
+  .card + .card { margin-top:28px; }
   .note { background:#fff2f8; border-radius:12px; padding:12px 14px; font-size:.88rem; color:#8a5470; }
 </style>
 </head>
@@ -30,8 +31,8 @@
     <p>プライバシーポリシー</p>
   </div>
   <main>
-    <div class="card">
-      <p class="updated">最終更新日：【公開日】（年齢層の確認と、RevenueCat に送る端末の識別子について書き足しました）</p>
+    <div class="card" id="ja">
+      <p class="updated">最終更新日：【公開日】（年齢層の確認と、RevenueCat に送る端末の識別子について書き足しました）<br><a href="#en">English version below</a></p>
       <p>本プライバシーポリシーは、iOSアプリ「にゃんコール」（以下「本アプリ」）における利用者の情報の取り扱いについて定めるものです。</p>
 
       <h2>1. 取り扱う情報</h2>
@@ -41,6 +42,7 @@
         <li>登録した猫の名前、鳴いた記録などの入力データは、すべて利用者の端末内にのみ保存されます。</li>
         <li>開発者を含む第三者が、これらのデータにアクセスすることはできません。アプリを削除するとデータも削除されます。</li>
       </ul>
+      <p>購入に関する記録は RevenueCat が保持します。削除を希望する場合は、購入日と購入した商品を添えてお問い合わせください。</p>
 
       <h2>2. マイクの利用について</h2>
       <p>本アプリには「声→猫語あそび」という機能があり、この機能を使うときだけマイクを利用します。</p>
@@ -58,7 +60,7 @@
       </ul>
       <p>広告ネットワークや、利用状況を調べるアクセス解析サービスは利用していません（RevenueCat による購入状況の集計だけがあります）。</p>
       <h3>年齢層の確認</h3>
-      <p>お住まいの地域の法律で必要な場合、アプリは Apple の仕組みを使って、年齢層（13 歳未満、13〜15 歳、16〜17 歳、18 歳以上）を問い合わせます。生年月日は受け取りません。受け取った年齢層は保存せず、第三者にも渡しません。端末の中に残すのは、問い合わせた日と、結果の区分（答えあり・不明・断られた・失敗）だけです。</p>
+      <p>お住まいの地域の法律で必要な場合、アプリは Apple の仕組みを使って、年齢層（13 歳未満、13〜15 歳、16〜17 歳、18 歳以上）を問い合わせます。生年月日は受け取りません。受け取った年齢層は保存せず、第三者にも渡しません。端末の中に残すのは、問い合わせた日と、結果の区分（答えあり・不明・断られた・失敗）だけです。この項目は、版 1.0.1 以降のアプリに当てはまります。</p>
       <h3>端末の識別子</h3>
       <p>購入の確認と購入状況の集計のために、RevenueCat に購入履歴、匿名の番号、端末の識別子（IDFV）を送ります。これらは購入機能の提供、不正の防止、購入状況の集計だけに使います。広告、利用者の追跡、特定の個人への連絡には使いません。氏名やメールアドレスは送りません。</p>
 
@@ -77,6 +79,56 @@
       <h2>8. お問い合わせ</h2>
       <p>本アプリおよび本ポリシーに関するお問い合わせは、以下までご連絡ください。<br>
       メール：<a href="mailto:nyanyanyah@gmail.com">nyanyanyah@gmail.com</a></p>
+    </div>
+    <div class="card" lang="en" id="en">
+      <h2>NyanCall (にゃんコール) Privacy Policy</h2>
+      <p class="updated">Last updated: [publication date] (added the age range request and the device identifier sent to RevenueCat) / <a href="#ja">日本語</a></p>
+      <p>This Privacy Policy explains how the iOS app "NyanCall" (にゃんコール, "the app") handles your information.</p>
+
+      <h2>1. Information we handle</h2>
+      <p>The app <strong>does not collect</strong> your name, email address, contacts or location. For the information sent to verify purchases, see "3. External communication".</p>
+      <ul>
+        <li>No account or sign-in is required.</li>
+        <li>What you enter, such as your cat's name and meow records, is stored only on your device.</li>
+        <li>No third party, including the developer, can access this data. Deleting the app also deletes the data.</li>
+      </ul>
+      <p>Purchase records are kept by RevenueCat. If you would like them deleted, please contact us with the purchase date and the product you purchased.</p>
+
+      <h2>2. Use of the microphone</h2>
+      <p>The app has a feature that playfully turns your voice into "cat talk" (声→猫語あそび). The microphone is used only while you use this feature.</p>
+      <ul>
+        <li>Recordings are <strong>processed and played only on your device</strong> and are never sent outside it.</li>
+        <li>A recording is kept in temporary storage on your device and is overwritten by the next one. It is not stored permanently, and the developer does not obtain it.</li>
+        <li>You can turn off microphone access at any time in the iOS Settings app.</li>
+      </ul>
+
+      <h2>3. External communication</h2>
+      <p>The app communicates externally only in the cases below. In none of them does it send your name or email address.</p>
+      <ul>
+        <li><strong>List of other apps</strong>: to show "More BCNOFNe" (もっと BCNOFNe) in Settings, the app downloads the app list and icon images from bcnofne.com.</li>
+        <li><strong>Purchases</strong>: Pro and sound packs are purchased through Apple's App Store, and RevenueCat is used to manage purchase status. For the information sent to RevenueCat, see "Device identifier" below. Your name, email address and payment details are not shared with the developer.</li>
+      </ul>
+      <p>The app does not use ad networks or analytics services that study how you use it (only purchase statistics through RevenueCat).</p>
+      <h3>Age range</h3>
+      <p>Where the law in your region requires it, the app asks for your age range (under 13, 13–15, 16–17, or 18 and over) through a system provided by Apple. We do not receive your date of birth. We do not store the age range or share it with third parties. The only things kept on your device are the date it asked and the type of result (answered, unknown, declined, or failed). This section applies to version 1.0.1 and later.</p>
+      <h3>Device identifier</h3>
+      <p>To verify purchases and produce purchase statistics, the app sends your purchase history, an anonymous ID, and a device identifier (IDFV) to RevenueCat. These are used only to provide purchases, prevent fraud, and measure purchases. They are not used for advertising, for tracking you, or to contact any specific person. We do not send your name or email address.</p>
+
+      <h2>4. Sharing with third parties</h2>
+      <p>We do not provide information to third parties, except when it is sent to the external services in "3. External communication" for their stated purposes, or when required by law.</p>
+
+      <h2>5. Children's privacy</h2>
+      <p>There is no age restriction on using the app. Only where the law in your region requires it, the app asks for your age range through a system provided by Apple (see "Age range"). Minors should have a parent or guardian's consent before making in-app purchases.</p>
+
+      <h2>6. Using the app with your cat</h2>
+      <p class="note">The app does not guarantee that your cat will meow. Whether a cat meows depends on its personality, and quiet cats are perfectly healthy too. The app cannot "translate" cat language. Avoid loud volume and long sessions, and stop right away if your cat dislikes it. If your cat seems unlike its usual self, please consult a veterinarian.</p>
+
+      <h2>7. Changes to this policy</h2>
+      <p>This policy may be changed when necessary. We will announce important changes in the app or on this page.</p>
+
+      <h2>8. Contact</h2>
+      <p>For questions about the app or this policy, please contact:<br>
+      Email: <a href="mailto:nyanyanyah@gmail.com">nyanyanyah@gmail.com</a></p>
     </div>
   </main>
   <footer>開発：Crypto Ark</footer>

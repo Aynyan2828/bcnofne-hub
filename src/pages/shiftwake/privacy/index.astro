@@ -31,7 +31,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 </ul>
 <p>本アプリに氏名・住所・メールアドレスを登録するアカウント作成機能はありません。このことは、購入情報や任意入力の情報を一切扱わないという意味ではありません。</p>
 <h4>年齢層の確認</h4>
-<p>お住まいの地域の法律で必要な場合、アプリは Apple の仕組みを使って、年齢層（13 歳未満、13〜15 歳、16〜17 歳、18 歳以上）を問い合わせます。生年月日は受け取りません。受け取った年齢層は保存せず、第三者にも渡しません。端末の中に残すのは、問い合わせた日と、結果の区分（答えあり・不明・断られた・失敗）だけです。</p>
+<p>お住まいの地域の法律で必要な場合、アプリは Apple の仕組みを使って、年齢層（13 歳未満、13〜15 歳、16〜17 歳、18 歳以上）を問い合わせます。生年月日は受け取りません。受け取った年齢層は保存せず、第三者にも渡しません。端末の中に残すのは、問い合わせた日と、結果の区分（答えあり・不明・断られた・失敗）だけです。この項目は、版 1.2.1 以降のアプリに当てはまります。</p>
 <h4>端末の識別子</h4>
 <p>購入の確認と購入状況の集計のために、RevenueCat に購入履歴、匿名の番号、端末の識別子（IDFV）を送ります。これらは購入機能の提供、不正の防止、購入状況の集計だけに使います。広告、利用者の追跡、特定の個人への連絡には使いません。氏名やメールアドレスは送りません。</p>
 <h3>4. 取得方法</h3>
@@ -76,7 +76,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 <h3>3. Information handled</h3>
 <p>The app handles event titles, start times and calendar information needed for matching and scheduling; rules, alarm times, sounds and reservation state; local counters for setup dates, elapsed scheduled times, review requests and Pro-screen appearances; optional recipient phone numbers and message text; anonymous RevenueCat app user identifiers, a device identifier (IDFV), purchase history and purchase/subscription status; and email addresses and message contents submitted for support. Elapsed reservation times do not confirm that someone woke up. The app has no account registration requiring a name, postal address or email; this does not mean no other information is processed.</p>
 <h4>Age range</h4>
-<p>Where the law in your region requires it, the app asks for your age range (under 13, 13–15, 16–17, or 18 and over) through a system provided by Apple. We do not receive your date of birth. We do not store the age range or share it with third parties. The only things kept on your device are the date it asked and the type of result (answered, unknown, declined, or failed).</p>
+<p>Where the law in your region requires it, the app asks for your age range (under 13, 13–15, 16–17, or 18 and over) through a system provided by Apple. We do not receive your date of birth. We do not store the age range or share it with third parties. The only things kept on your device are the date it asked and the type of result (answered, unknown, declined, or failed). This section applies to version 1.2.1 and later.</p>
 <h4>Device identifier</h4>
 <p>To verify purchases and produce purchase statistics, the app sends your purchase history, an anonymous ID, and a device identifier (IDFV) to RevenueCat. These are used only to provide purchases, prevent fraud, and measure purchases. They are not used for advertising, for tracking you, or to contact any specific person. We do not send your name or email address.</p>
 <h3>4. How information is obtained</h3>
