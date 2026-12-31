@@ -32,7 +32,11 @@ const apps = defineCollection({
   schema: ({ image }) =>
     z.object({
       ...cardBase,
-      price: z.string().default('無料'),
+      // 値段の表記は決まった言葉だけ。書き忘れ・ほかの言葉は組む時に止まる（2026-12-31）。
+      // 旧：z.string().default('無料') 〜2026-12-31。課金のあるアプリが「無料」と出る間違いが 2 回あった（扶養メーター・SubScope）。
+      price: z.enum(['基本無料', '制作中', '近日公開'], {
+        errorMap: () => ({ message: 'price は「基本無料」「制作中」「近日公開」のどれか。アプリ内課金があるアプリは「基本無料」（「無料」とは書かん）' }),
+      }),
       platform: z.string().default('iOS'),
       icon: image().optional(),
       image: image().optional(), // カード上部のサムネイル（横長推奨）
