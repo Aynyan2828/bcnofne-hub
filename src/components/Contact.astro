@@ -12,6 +12,8 @@ const EDGE = 'https://bcnofne-edge.aynbcnofne.workers.dev';
     </div>
 
     <form class="contactform" data-reveal="up" data-contact data-endpoint={EDGE} novalidate>
+      <!-- アプリの「ご意見・ご要望」から来た時（?app=…&v=…）だけ、どのアプリの話かを見せて一緒に送る -->
+      <p class="contactform__app" data-app-note hidden></p>
       <div class="contactform__row">
         <label class="contactform__field">
           <span>お名前（任意）</span>
@@ -39,11 +41,41 @@ const EDGE = 'https://bcnofne-edge.aynbcnofne.workers.dev';
 </section>
 
 <script>
+  // #contact で直接開いた時（アプリの「ご意見・ご要望」など）、後から上の中身が伸びて着く場所がずれるけん、
+  // ページの長さが変わるたびに合わせ直す。触られたらすぐやめる（読みよる人を引き戻さん）
+  if (location.hash === '#contact') {
+    const section = document.getElementById('contact');
+    const align = () => section.scrollIntoView({ behavior: 'instant', block: 'start' });
+    const ro = new ResizeObserver(align);
+    const inputs = ['touchstart', 'wheel', 'pointerdown', 'keydown'];
+    const stop = () => {
+      ro.disconnect();
+      removeEventListener('load', align);
+      for (const n of inputs) removeEventListener(n, stop);
+    };
+    for (const n of inputs) addEventListener(n, stop, { passive: true });
+    addEventListener('load', align);
+    ro.observe(document.body);
+    setTimeout(stop, 8000);
+  }
+
   const form = document.querySelector('[data-contact]');
   if (form) {
     const EP = form.getAttribute('data-endpoint');
     const statusEl = form.querySelector('[data-status]');
     const btn = form.querySelector('[data-submit]');
+    // 決まったアプリの名前だけ通す（住所に書かれた文をそのまま画面に出さん）
+    const APPS = { hakobune: 'Hakobune', shiftwake: 'ShiftWake', subscope: 'SubScope', 'fuyou-meter': '扶養メーター', sorotte: 'Sorotte', nyancall: 'にゃんコール' };
+    const q = new URLSearchParams(location.search);
+    const appKey = q.get('app') || '';
+    const appName = Object.hasOwn(APPS, appKey) ? APPS[appKey] : '';
+    const ver = /^[0-9.]{1,12}$/.test(q.get('v') || '') ? q.get('v') : '';
+    const fromApp = appName ? [appName, ver].filter(Boolean).join(' ') : '';
+    if (fromApp) {
+      const note = form.querySelector('[data-app-note]');
+      note.textContent = `${fromApp} についてのご意見として届きます。`;
+      note.hidden = false;
+    }
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const fd = new FormData(form);
@@ -52,6 +84,7 @@ const EDGE = 'https://bcnofne-edge.aynbcnofne.workers.dev';
         email: fd.get('email') || '',
         message: (fd.get('message') || '').toString().trim(),
         website: fd.get('website') || '',
+        app: fromApp,
       };
       if (payload.message.length < 2) {
         statusEl.textContent = '本文を入力してほしか。';
@@ -103,10 +136,11 @@ const EDGE = 'https://bcnofne-edge.aynbcnofne.workers.dev';
     gap: 1rem;
   }
   .contactform__row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  .contactform__field { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.86rem; color: var(--c-ink-soft); }
+  .contactform__field { min-width: 0; display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.86rem; color: var(--c-ink-soft); }
   .contactform__field em { color: var(--c-pink); font-style: normal; }
   .contactform__field input,
   .contactform__field textarea {
+    width: 100%;
     font-family: inherit;
     font-size: 0.98rem;
     color: var(--c-ink);
@@ -123,6 +157,7 @@ const EDGE = 'https://bcnofne-edge.aynbcnofne.workers.dev';
     box-shadow: 0 0 0 3px rgba(106, 169, 224, 0.2);
   }
   .contactform__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .contactform__app { margin: 0; font-size: 0.86rem; color: var(--c-ink-soft); }
   .contactform__foot { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
   .contactform__status { margin: 0; font-size: 0.88rem; }
   .contactform__status.is-ok { color: var(--c-blue-deep); }
